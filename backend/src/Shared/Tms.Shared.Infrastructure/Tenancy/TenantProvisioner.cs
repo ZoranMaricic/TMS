@@ -157,8 +157,11 @@ public sealed class TenantProvisioner(
             check.Parameters.AddWithValue("r", role);
             var exists = await check.ExecuteScalarAsync(ct) is not null;
             // Password is hex (generated), safe to inline; CREATE/ALTER ROLE does not accept parameters.
+            // ALTER only resets LOGIN and the password: on PostgreSQL 16+ a non-superuser owner (production runs as a
+            // CREATEDB CREATEROLE role, not a superuser) may not even name the SUPERUSER attribute, and the role was
+            // created without SUPERUSER/CREATEDB/CREATEROLE anyway.
             var sql = exists
-                ? $"ALTER ROLE \"{role}\" WITH LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE PASSWORD '{password}'"
+                ? $"ALTER ROLE \"{role}\" WITH LOGIN PASSWORD '{password}'"
                 : $"CREATE ROLE \"{role}\" WITH LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE PASSWORD '{password}'";
             await using var cmd = new NpgsqlCommand(sql, conn);
             try { await cmd.ExecuteNonQueryAsync(ct); }
