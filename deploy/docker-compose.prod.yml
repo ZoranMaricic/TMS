@@ -21,11 +21,11 @@ services:
       # Demo company for partner demos, reached on the app and driver hosts
       Tenancy__EnsureDemoTenant: ${DEMO_ENABLED:-true}
       Tenancy__DemoTenantHosts__0: app.svercer.com
-      Tenancy__DemoTenantHosts__1: vozac.svercer.com
+      Tenancy__DemoTenantHosts__1: driver.svercer.com
       Seed__DemoUsersFile: ${DEMO_USERS_FILE:-/app/seed/demo-users.json}
       # Same-origin app (Caddy sends /api to this container), so CORS only needs the two hosts
       Cors__Origins__0: https://app.svercer.com
-      Cors__Origins__1: https://vozac.svercer.com
+      Cors__Origins__1: https://driver.svercer.com
       ReverseProxy__Enabled: "true"
       ApiDocs__Enabled: "false"
       DataProtection__KeysPath: /keys

@@ -6,7 +6,7 @@ Production runs on the Hetzner server (2.29.145.243) next to the shared Caddy + 
 |---|---|
 | https://svercer.com, https://www.svercer.com | presentational website (`website/`), static, on Hetzner konsoleH |
 | https://app.svercer.com | office app; `/api/*` goes to the API |
-| https://vozac.svercer.com | driver PWA; `/api/*` goes to the API |
+| https://driver.svercer.com | driver PWA; `/api/*` goes to the API |
 
 The API has no public host of its own: each app calls `/api` on its own origin, because cookie login with antiforgery needs that. `/platform/*` (create companies, reset demo) is not routed by Caddy and is reachable from the server only. Swagger/ReDoc are off in production.
 
@@ -17,7 +17,7 @@ Every push to `main` (except website/docs-only changes) builds `tms-api` and `tm
 1. **DNS at GoDaddy** (svercer.com → DNS → Manage DNS): delete the default "Parked" `@` record, then add A records:
    - `@` → konsoleH IP of your web hosting (shown in konsoleH), `www` → same (or CNAME `www` → `svercer.com`)
    - `app` → `2.29.145.243`
-   - `vozac` → `2.29.145.243`
+   - `driver` → `2.29.145.243`
 2. **Server:** `scp deploy/server-init.sh deploy@2.29.145.243:~/tms-init.sh && ssh deploy@2.29.145.243 "bash ~/tms-init.sh <github-user>"`
 3. **Deploy key** (on your Mac):
    ```bash
@@ -32,7 +32,7 @@ Every push to `main` (except website/docs-only changes) builds `tms-api` and `tm
 
 ## Demo for partners
 
-`DEMO_ENABLED=true` in `/opt/apps/tms/.env` creates the demo company "Primer firma d.o.o." on app/vozac.svercer.com with the users from `backend/seed/demo-users.json`. Their password is in the repo, so treat it as a public demo only. For real customers set `DEMO_ENABLED=false` and `DEMO_RESET_ENABLED=false`, and create companies through the platform API.
+`DEMO_ENABLED=true` in `/opt/apps/tms/.env` creates the demo company "Primer firma d.o.o." on app/driver.svercer.com with the users from `backend/seed/demo-users.json`. Their password is in the repo, so treat it as a public demo only. For real customers set `DEMO_ENABLED=false` and `DEMO_RESET_ENABLED=false`, and create companies through the platform API.
 
 Reset the demo data (drops and reseeds `tms_demo` only):
 

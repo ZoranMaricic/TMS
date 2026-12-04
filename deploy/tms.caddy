@@ -17,7 +17,7 @@ app.svercer.com {
 	}
 }
 
-vozac.svercer.com {
+driver.svercer.com {
 	encode zstd gzip
 	import tms_api
 	handle {
