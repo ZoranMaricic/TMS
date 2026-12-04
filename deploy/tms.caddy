@@ -41,11 +41,16 @@ admin.svercer.com {
 }
 
 # Companies: <key>.svercer.com → office app, <key>-driver.svercer.com → driver app.
-# The named hosts above take precedence over this wildcard.
-*.svercer.com {
+# This is a catch-all HTTPS site, not a `*.svercer.com` site on purpose: a wildcard address makes Caddy
+# manage `*.svercer.com` as a certificate subject, which broke the handshake for app/driver/admin too.
+# Explicit hosts (above, and izdah/xplat) still take precedence. A certificate is only issued for a
+# host the API's ask endpoint accepts (an active company), so unknown hosts fail the TLS handshake.
+https:// {
 	tls {
 		on_demand
 	}
+	@other not header_regexp host Host ^[a-z0-9-]+\.svercer\.com$
+	abort @other
 	encode zstd gzip
 	import tms_api
 	@driver header_regexp host Host ^[a-z0-9-]+-driver\.svercer\.com$
