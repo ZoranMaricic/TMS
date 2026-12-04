@@ -1,0 +1,173 @@
+{
+  "layout": {
+    "product": "TMS Platform",
+    "subtitle": "Platform administration",
+    "breadcrumb": "Breadcrumb"
+  },
+  "nav": {
+    "rail": "Platform menu",
+    "label": "Main navigation",
+    "menu": "Menu",
+    "companies": "Companies",
+    "demo": "Demo company",
+    "admins": "Platform admins"
+  },
+  "signIn": {
+    "title": "Platform administration",
+    "hint": "For platform administrators only. Company users sign in at their company’s address."
+  },
+  "profile": {
+    "label": "Profile: {{name}}",
+    "role": "Platform admin",
+    "scope": "Access: all companies",
+    "signOut": "Sign out",
+    "signingOut": "Signing out…",
+    "signOutFailed": "Could not sign out. Try again."
+  },
+  "password": {
+    "change": "Change my password",
+    "changeTitle": "Change your password",
+    "changeHint": "You stay signed in on this device.",
+    "current": "Current password",
+    "currentRequired": "Enter your current password.",
+    "new": "New password",
+    "repeat": "Repeat the new password",
+    "mismatch": "The passwords don’t match.",
+    "save": "Change password",
+    "changed": "Your password is changed.",
+    "generate": "Generate",
+    "typeOwn": "Type my own",
+    "generatedHint": "Generated. Copy it now: it won’t be shown again after you leave.",
+    "strength": {
+      "empty": "At least 10 characters, with letters and digits.",
+      "weak": "Weak: use at least 10 characters with letters and digits.",
+      "fair": "Fair: longer, or add a symbol, to make it strong.",
+      "strong": "Strong password."
+    },
+    "tooWeak": "Use at least 10 characters, with letters and digits."
+  },
+  "copy": {
+    "label": "Copy {{what}}",
+    "short": "Copy",
+    "done": "Copied",
+    "copied": "{{what}} copied."
+  },
+  "newWindow": "(opens in a new tab)",
+  "status": {
+    "active": "Active",
+    "deactivated": "Deactivated"
+  },
+  "companies": {
+    "title": "Companies",
+    "subtitle_one": "{{count}} company · {{active}} active",
+    "subtitle_other": "{{count}} companies · {{active}} active",
+    "new": "New company",
+    "searchLabel": "Search companies",
+    "searchPlaceholder": "Name, key or address",
+    "found_one": "{{count}} company found.",
+    "found_other": "{{count}} companies found.",
+    "noMatch": "No company matches “{{q}}”",
+    "noMatchBody": "Search by name, key or address.",
+    "empty": "No companies yet",
+    "emptyBody": "Create the first company with New company.",
+    "cols": {
+      "company": "Company",
+      "hosts": "Addresses",
+      "status": "Status",
+      "users": "Users",
+      "created": "Created"
+    }
+  },
+  "newCompany": {
+    "title": "New company",
+    "subtitle": "Creates the company’s database, its two addresses and its first admin.",
+    "company": "Company",
+    "name": "Company name",
+    "key": "Key",
+    "keyHint": "Used in the addresses. Lowercase letters, digits and hyphens, 2–30 characters. Can’t be changed later.",
+    "keyRequired": "Enter a key.",
+    "addresses": "Addresses",
+    "office": "Office",
+    "driver": "Driver app",
+    "addressesPending": "Enter a valid key to see the final addresses.",
+    "admin": "First admin",
+    "adminHint": "This person signs in at the office address and invites the rest of the company.",
+    "email": "Email",
+    "adminName": "Full name",
+    "password": "Password",
+    "nameRequired": "Enter the company name.",
+    "emailInvalid": "Enter a valid email address.",
+    "adminNameRequired": "Enter the admin’s name.",
+    "creating": "Creating…",
+    "submit": "Create company",
+    "createdTitle": "{{name}} is ready",
+    "createdBody": "{{name}} is created. Send these addresses and the sign-in details to its admin.",
+    "firstAdmin": "First admin",
+    "passwordOnce": "Copy the password now. It isn’t stored in readable form and won’t be shown again.",
+    "httpsNote": "The first visit to a new address can take a few seconds while its HTTPS certificate is issued.",
+    "openCompany": "Open the company",
+    "another": "Create another",
+    "keyPlaceholder": "key"
+  },
+  "company": {
+    "addresses": "Addresses",
+    "extraHost": "Other",
+    "edit": "Name and addresses",
+    "hosts": "Addresses (hosts)",
+    "hostsHint": "One per line. The address that starts with {{key}}-driver. opens the driver app, the others open the office app.",
+    "saved": "{{name}} is saved.",
+    "save": "Save",
+    "discard": "Discard changes",
+    "details": "Details",
+    "key": "Key",
+    "database": "Database",
+    "deactivatedAt": "Deactivated",
+    "access": "Access",
+    "activeHint": "Users can sign in and drivers can use the app.",
+    "deactivatedHint": "Nobody from this company can sign in. Data is kept.",
+    "deactivate": "Deactivate",
+    "activate": "Activate",
+    "deactivateTitle": "Deactivate {{name}}?",
+    "activateTitle": "Activate {{name}}?",
+    "deactivateBody": "Nobody from {{name}} can sign in until you activate it again: office users and drivers are signed out. The data stays.",
+    "activateBody": "Users of {{name}} can sign in again.",
+    "deactivated": "{{name}} is deactivated.",
+    "activated": "{{name}} is active again.",
+    "usersActive": "{{count}} ({{active}} active)"
+  },
+  "demo": {
+    "title": "Demo company",
+    "subtitle": "The shared demo company (key demo) used for presentations and tests.",
+    "resetTitle": "Reset the demo data",
+    "point1": "Deletes everything in the demo company: orders, trips, invoices, users’ changes.",
+    "point2": "Loads the original demo data again. Demo users keep their seeded passwords.",
+    "point3": "Other companies aren’t touched. Anyone signed in to the demo is signed out.",
+    "confirmLabel": "Type {{word}} to confirm",
+    "confirmMismatch": "Type {{word}} exactly to confirm.",
+    "reset": "Reset demo data",
+    "resetting": "Resetting…",
+    "done": "The demo data is reset ({{seconds}} s).",
+    "disabled": "Resetting the demo is turned off on this server."
+  },
+  "admins": {
+    "title": "Platform admins",
+    "subtitle": "People who can create and manage companies.",
+    "add": "Add admin",
+    "cols": {
+      "name": "Name",
+      "email": "Email",
+      "created": "Added",
+      "lastSignIn": "Last sign-in"
+    },
+    "you": "You",
+    "never": "Never",
+    "addTitle": "Add a platform admin",
+    "addHint": "They can manage every company. Share the password in person or over a secure channel.",
+    "addSubmit": "Add admin",
+    "added": "{{email}} is a platform admin.",
+    "addedTitle": "Admin added",
+    "addedBody": "{{email}} can now sign in at this address.",
+    "done": "Done",
+    "locked": "Locked"
+  }
+}

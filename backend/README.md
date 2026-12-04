@@ -65,6 +65,9 @@ All demo users have the password **`Demo123!`**. The only place where credential
 | milos.petrovic@primer.example | Miloš Petrović | `driver` (fleet driver M. Petrović) |
 | dragan.nikolic@primer.example | Dragan Nikolić | `driver` (fleet driver D. Nikolić) |
 
+The platform admin for the admin app (`/api/platform/*`, not a company user) is **platform@primer.example** / `Demo123!`.
+It is created at startup from `Platform:BootstrapAdmin` in `appsettings.Development.json` (Development and compose only).
+
 ## Demo data (matches the design screens; 1 Dec 2026 = the seeding day)
 
 Company **Primer firma d.o.o.** (host `localhost`).
@@ -214,8 +217,11 @@ Design-time factories do not need a database. Generating a SQL script with `dotn
 | `DataProtection:KeysPath` | persistent cookie keys (a volume in compose) |
 | `Modules:{name}:Enabled` / `module.{name}.json` | disable a module (Inflow convention) |
 | `Tenancy:UseRestrictedRole` | runtime connections use `tms_app_<tenant>` (default true) |
-| `Platform:AdminKey` | key for `/platform/tenants` (empty = disabled; `dev-platform-key` in Development and compose) |
-| `Platform:AllowDemoReset` | enables `POST /platform/demo/reset` (true in Development and compose) |
+| `Platform:AdminKey` | key for the script API `/platform/tenants` and `/platform/demo/reset` (empty = disabled; `dev-platform-key` in Development and compose) |
+| `Platform:AllowDemoReset` | enables the demo reset, both `POST /platform/demo/reset` and `POST /api/platform/demo/reset` (true in Development and compose) |
+| `Platform:AdminHosts` | hosts that serve the platform admin API `/api/platform/*` (404 on any other host; empty = disabled). Development and compose: `localhost`, `127.0.0.1`, `admin.localhost`; production `admin.svercer.com` |
+| `Platform:TenantHostSuffix` | default hosts of a new company: `{key}.{suffix}` and `{key}-driver.{suffix}` (empty = hosts are required). Development: `localhost`; production `svercer.com` |
+| `Platform:BootstrapAdmin:Email`, `:Password`, `:DisplayName` | creates the first platform admin at startup when none exists (only the e-mail is logged) |
 | `Security:LoginRateLimit:PermitPerMinute` | login attempts per host + IP per minute (10) |
 | `Security:Lockout:MaxFailedAttempts`, `Security:Lockout:Minutes` | account lockout (5 attempts, 15 minutes) |
 | `Reporting:MaxStalenessSeconds`, `Reporting:RefreshMinutes`, `Reporting:BackgroundRefresh` | read-model freshness (300 s, 5 min, on) |
@@ -270,12 +276,28 @@ resolved lines; VAT requests HU (previous quarter, draft) and HR/AT/SI/HU (first
 rejected with an open appeal window); excise: current quarter open (148 domestic fuel receipts, 3 without the plate),
 previous quarter submitted, the one before paid.
 
+## Platform admin (fifth pass)
+
+The admin app (admin.svercer.com) manages companies without SSH. The routes and shapes are in `openapi.json` under the tag
+"Platform admin".
+
+| Feature | How it works | API |
+| --- | --- | --- |
+| **Platform admins** | Stored in `tms_platform.platform_admins`, separate from company users. Same password hasher, password rule (min. 8), lockout (`Security:Lockout:*`) and `login` rate limit as company sign-in. Cookie `tms_platform` (HttpOnly, SameSite=Strict, Secure=SameAsRequest, 12 h sliding) under its own auth scheme. The default scheme picks it by path for `/api/platform/*`; everything else uses the company cookie `tms_session`. Company policies accept only the company cookie and the platform policy only the platform cookie, so neither authorizes the other. A session ends when its admin is gone or after a password change (security stamp). Antiforgery is the same as for the company API. | `platformLogin`, `platformLogout`, `getPlatformMe`, `getPlatformAntiforgeryToken`, `changePlatformPassword`, `listPlatformAdmins`, `createPlatformAdmin` |
+| **Companies** | List and detail show hosts, status, creation and deactivation dates, database name, demo flag and user counts (read from the company DB). Create: key 2–30 characters of `a-z0-9-`. Reserved keys are `admin, app, driver, www, api, mail, ftp` and `*-driver`. Hosts default to `{key}.{suffix}` and `{key}-driver.{suffix}`, and are unique across companies and the admin hosts. The database is `tms_{key, - → _}` and the role `tms_app_{same}`; then migrations and the first admin (role `manager`). PATCH renames and/or replaces the hosts. **Deactivate** keeps the data: its hosts answer 403 `tenant_deactivated` on every `/api` call (no sign-in), background workers skip it and TLS stops being issued. **Activate** applies pending migrations first. The host cache is cleared on every change. | `listPlatformAdminTenants`, `getPlatformAdminTenant`, `createPlatformAdminTenant`, `updatePlatformAdminTenant`, `deactivatePlatformAdminTenant`, `activatePlatformAdminTenant` |
+| **Host binding** | `/api/platform/*` is not a company API. It skips tenant resolution and is served only on `Platform:AdminHosts`; other hosts get 404 `not_found`. | — |
+| **Demo reset** | The same reset as the script endpoint, for a signed-in platform admin (404 unless `Platform:AllowDemoReset`). | `platformAdminResetDemo` |
+| **TLS ask** | `GET /platform/tls/allowed?domain=` for Caddy on-demand certificates. It returns 200 for an admin host, a demo host or a host of an active company, and 404 otherwise. No auth: Caddy calls it inside the Docker network through the API container's alias (`http://tms-api:8080/platform/tls/allowed` in production) and never routes `/platform/*` publicly. Host lookups are cached (60 s hit, 5 s miss). | `tlsAllowed` |
+
+Everything above also runs under a non-superuser owner role (`RestrictedOwnerTests`). The key-based `/platform/*` script
+endpoints are unchanged; they still accept `_` in keys.
+
 ## Not done / deviations
 
 * **Saga compensation is transactional.** All modules share one tenant database, so the cancellation steps are compensated
   by rolling back the shared transaction. Goods already loaded are not reversed automatically; they are reported for
   operational handling. There is no credit-note flow, so invoiced orders cannot be cancelled.
-* There is no backup/restore tooling and no tenant deactivation endpoint.
+* There is no backup/restore tooling. Companies and platform admins cannot be deleted (only deactivated / not at all).
 * There is no e-mail sending of invoices.
 * **Draft trips** keep the last confirmed reservations until they are confirmed again. After a confirmed plan is edited
   (back to draft), the driver API shows the current trip data, not the last confirmed snapshot.

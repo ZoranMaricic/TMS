@@ -26,6 +26,9 @@ public static class InfrastructureExtensions
     public static IServiceCollection AddTmsInfrastructure(this IServiceCollection services, IConfiguration configuration, bool runBackgroundWorkers)
     {
         services.Configure<TenancyOptions>(configuration.GetSection("Tenancy"));
+        services.Configure<Platform.PlatformOptions>(configuration.GetSection("Platform"));
+        services.AddSingleton<Platform.PlatformAdminStore>();
+        services.AddSingleton<Platform.PlatformTenantService>();
         services.AddMemoryCache();
         services.AddSingleton<IClock, SystemClock>();
         services.AddSingleton<PlatformStore>();

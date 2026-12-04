@@ -7,6 +7,7 @@ import { defineConfig, devices } from '@playwright/test';
  */
 const OFFICE = 5283;
 const DRIVER = 5284;
+const ADMIN = 5285;
 const API = process.env.TMS_API_URL ?? 'http://localhost:5090';
 
 export default defineConfig({
@@ -32,8 +33,15 @@ export default defineConfig({
       reuseExistingServer: !process.env.CI,
       env: { VITE_API_MOCKS: 'false', VITE_API_PROXY_TARGET: API },
     },
+    {
+      command: `pnpm --filter @tms/admin exec vite --port ${ADMIN} --strictPort --bypass-lock`,
+      port: ADMIN,
+      reuseExistingServer: !process.env.CI,
+      env: { VITE_API_MOCKS: 'false', VITE_API_PROXY_TARGET: API },
+    },
   ],
 });
 
 export const DRIVER_URL = `http://localhost:${DRIVER}`;
+export const ADMIN_URL = `http://localhost:${ADMIN}`;
 export const API_URL = API;

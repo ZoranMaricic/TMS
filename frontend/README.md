@@ -1,15 +1,16 @@
 # TMS frontend
 
-pnpm monorepo for the TMS office app and the driver PWA. Design source: `../docs/design/elevacija/*.dc.html`
+pnpm monorepo for the TMS office app, the driver PWA and the platform admin app. Design source: `../docs/design/elevacija/*.dc.html`
 ("Elevacija": `Elevacija.dc.html` for Today / Orders / Trips, `MainElevacija.dc.html` for the whole app);
 the earlier `../docs/design/*.dc.html` still describe the detail screens. UX rules: `../docs/arhitektura.md`.
 
 ```
 apps/office          React office app (Today, Orders, Trips + 10 detail screens) · http://localhost:5173
 apps/driver          Driver PWA (3 screens + trip timeline) · http://localhost:5174
+apps/admin           Platform admin (admin.svercer.com): companies, demo reset, platform admins · http://localhost:5175
 packages/ui          design tokens (light + dark), i18n setup, theme, shared components
 packages/api-client  fetch layer, TanStack Query hooks, MSW mocks, orval output (src/generated)
-e2e                  Playwright smoke tests (both apps × sr/en × light/dark), mock API
+e2e                  Playwright smoke tests (all apps × sr/en × light/dark), mock API
 e2e-live             Playwright flows against the real backend
 ```
 
@@ -25,7 +26,7 @@ pnpm install
 ```
 
 ```bash
-pnpm dev            # both apps, with mocks (MSW in the browser)
+pnpm dev            # all apps, with mocks (MSW in the browser)
 ```
 
 ```bash
@@ -34,14 +35,39 @@ pnpm dev:office     # or one app
 
 | Command | What it does |
 | --- | --- |
-| `pnpm build` | typechecks every package and builds both apps (`apps/*/dist`) |
+| `pnpm build` | typechecks every package and builds all apps (`apps/*/dist`) |
 | `pnpm test` | Vitest unit/component tests (jsdom + MSW in Node) |
-| `pnpm test:e2e` | Playwright tests in mock mode (both apps × sr/en × light/dark); own dev servers on 5273/5274; screenshots in `screenshots/` |
-| `pnpm test:e2e:live` | Playwright flows against the **real** backend on :5090 with every write (see “Live-API end-to-end tests”); own dev servers on 5283/5284 |
+| `pnpm test:e2e` | Playwright tests in mock mode (both apps × sr/en × light/dark); own dev servers on 5273/5274/5275; screenshots in `screenshots/` |
+| `pnpm test:e2e:live` | Playwright flows against the **real** backend on :5090 with every write (see “Live-API end-to-end tests”); own dev servers on 5283/5284/5285 |
 | `pnpm lint` | ESLint, zero warnings allowed |
 | `pnpm api:generate` | regenerates `packages/api-client/src/generated` from `../backend/openapi.json` with orval |
 
 If a port is taken, `PORT=5180 pnpm dev:office` (the Vite config reads `PORT`).
+
+## Platform admin app (apps/admin)
+
+Served at `admin.svercer.com` (production: `:8083` in `Caddyfile.static`, `X-Robots-Tag: noindex`). Platform admins have
+their own accounts and cookie session (`/api/platform/auth/*`), separate from company users; the API answers
+`/api/platform/*` only on the admin host.
+
+* **Companies**: list with search (name, key, address), create (name, key checked live against the server's rules, first
+  admin with a typed or generated password shown once), detail (edit name and hosts, deactivate / activate with
+  confirmation, copy links). New companies get `{key}.<suffix>` (office) and `{key}-driver.<suffix>` (driver), where the
+  suffix comes from `GET /api/platform/auth/me` (`svercer.com` in production, `localhost` locally). The first visit to a
+  new address takes a few seconds while HTTPS is issued.
+* **Demo company**: reset with a typed confirmation (hidden when the server has demo reset off).
+* **Platform admins**: list, add, change your own password (also in the profile menu, with language, theme, sign out).
+
+```bash
+pnpm dev:admin      # http://localhost:5175, mock sign-in admin@svercer.example / Platforma-2026! (MSW only)
+```
+
+```bash
+VITE_API_MOCKS=false pnpm dev:admin   # real API via the /api proxy; local seed admin: see ../backend/README.md
+```
+
+A company deactivated here gets 403 `tenant_deactivated` on its hosts; the office and driver apps then show a
+“Company deactivated” notice instead of the sign-in form.
 
 ## Mocks vs real API
 
@@ -79,7 +105,7 @@ To support a new code: add it to both locale files under the matching group.
 | Screen / feature | Backend operations | Live e2e |
 | --- | --- | --- |
 | Sign-in, me | `getAntiforgeryToken`, `login`, `getMe` (+ token refresh/retry on `antiforgery_invalid`; 423 `account_locked` / 429 `too_many_requests` explained) | yes |
-| Sign-out (office) | `POST /api/auth/logout` from the profile menu (click the user card at the bottom of the sidebar; works collapsed and by keyboard). Clears the query cache, the notification read-state and the platform key, then the sign-in form shows (also in mock mode) | yes |
+| Sign-out (office) | `POST /api/auth/logout` from the profile menu (click the user card at the bottom of the sidebar; works collapsed and by keyboard). Clears the query cache and the notification read-state, then the sign-in form shows (also in mock mode) | yes |
 | Danas (Today) | `getWorkOverview`, `listTrips` (date), `getWeeklyResults`, `getMonthSummary` | read |
 | Nalozi (Orders list) | `listOrders` (enriched fields + filters, `pageSize`), `listAssignableUsers`, `bulkChangeOrderOwner` | filters, bulk owner |
 | Ture (Trips list) | `listTrips` (`now`/`next`, `orderNumbers`, `problem`, `carrierType`) | read |
@@ -94,7 +120,7 @@ To support a new code: add it to both locale files under the matching group.
 | Faktura | `previewFinalInvoice` (tax breakdown, optional `taxRateCode`), `issueFinalInvoice` | yes |
 | Naplata | `getInvoiceByNumber`, `getInvoicePayments`, `getInvoicePdf` (sr/en), `listPayments`, `recordPayment`, `allocatePayment` | yes (+ PDF 200 in both languages) |
 | Podešavanja → firma | `getIssuerProfile`/`updateIssuerProfile` (PDF language), `listTaxRates`/`createTaxRate`/`updateTaxRate` | yes |
-| Platforma (`/platform`) | `listPlatformTenants`, `createPlatformTenant` with `X-Platform-Key` (outside any company; proxied as `^/platform/tenants`) | list + create |
+| Platform admin (`apps/admin`) | `/api/platform/auth/*`, `/api/platform/tenants` (+ `/{key}`, `/{key}/activate`, `/{key}/deactivate`), `/api/platform/admins`, `/api/platform/demo/reset` | sign in, create, sign in on the new host, deactivate |
 | Driver PWA | `listMyTrips`, `getMyTrip`, `acknowledgeMyTripPlan`, `recordMyStopEvent`, `uploadMyTripDocument` | ack, 3 events, POD retry with same key |
 
 ### Live-API end-to-end tests
@@ -102,8 +128,11 @@ To support a new code: add it to both locale files under the matching group.
 `e2e-live/` drives both apps in real mode (`VITE_API_MOCKS=false`) through every write: quote → order → hand over, blank
 order (N) → cancel (saga), planner conflict → split lot / move lot / swap vehicle → confirm, driver acknowledge + events
 + POD upload retried with the same Idempotency-Key, document review, cost, carrier invoice, tax lines + PDF, payment,
-revenue allocation, tax rates, company profile and platform company creation. Users and the password come from
-`../backend/seed/demo-users.json`; the platform key defaults to `dev-platform-key` (`TMS_PLATFORM_KEY`).
+revenue allocation, tax rates, company profile, and the platform admin flow (sign in → create company → its admin signs in
+on `{key}.localhost` → deactivate → the host shows “Company deactivated”). Users and the password come from
+`../backend/seed/demo-users.json`; the platform admin defaults to the local seed `platform@primer.example`
+(`TMS_PLATFORM_ADMIN_EMAIL` / `TMS_PLATFORM_ADMIN_PASSWORD`). The reset below still uses the platform key
+(`TMS_PLATFORM_KEY`, default `dev-platform-key`). Each run of `e2e-live/admin.spec.ts` leaves a deactivated `e2e-…` company.
 
 The flows change demo data (T-0415 gets confirmed, F-2026-0104 is issued …), so a repeat run needs a fresh seed.
 `TMS_E2E_RESET=1` makes `e2e-live/global-setup.ts` call the backend's dev/test endpoint
@@ -115,9 +144,6 @@ TMS_E2E_RESET=1 pnpm test:e2e:live
 ```
 
 Without `TMS_E2E_RESET` the suite runs against the current state and warns.
-
-The platform page (`/platform`) exists only in dev builds or builds made with `VITE_PLATFORM_ADMIN=true`, because the
-platform key is a server secret.
 
 ### Mock scenarios (edge states)
 

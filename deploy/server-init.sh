@@ -1,18 +1,22 @@
 #!/usr/bin/env bash
 # One-time preparation of the server for TMS. Run as the deploy user:
-#   scp deploy/server-init.sh deploy@2.29.145.243:~/tms-init.sh
-#   ssh deploy@2.29.145.243 "bash ~/tms-init.sh <github-user>"
+#   scp deploy/server-init.sh deploy/caddy-on-demand.sh deploy@2.29.145.243:~/
+#   ssh deploy@2.29.145.243 "bash ~/server-init.sh <github-user> <platform-admin-email>"
 #
 # - creates the "tms" role in the shared Postgres. Unlike izdah/xplat it may create databases and roles,
 #   because TMS keeps one database and one restricted login role per company (tms_platform, tms_demo, ...).
-# - writes /opt/apps/tms/.env with generated secrets
+# - writes /opt/apps/tms/.env with generated secrets and the first platform admin (password printed ONCE)
+# - enables on-demand TLS in the shared Caddy for company hosts (caddy-on-demand.sh)
+# A server that already runs TMS uses platform-admin-init.sh instead.
 # Needs the shared Caddy set up for per-app configs (izdah's server-init.sh did that).
 set -euo pipefail
 
 GH_OWNER="${1:-}"
-if [[ -z "$GH_OWNER" ]]; then
-  echo "Usage: bash tms-init.sh <github-user-or-org>  (owner of the TMS repo)"; exit 1
+ADMIN_EMAIL="${2:-}"
+if [[ -z "$GH_OWNER" || -z "$ADMIN_EMAIL" ]]; then
+  echo "Usage: bash server-init.sh <github-user-or-org> <platform-admin-email>"; exit 1
 fi
+HERE="$(cd "$(dirname "$0")" && pwd)"
 GH_OWNER="$(echo "$GH_OWNER" | tr '[:upper:]' '[:lower:]')"
 
 cd /opt/apps
@@ -27,6 +31,7 @@ fi
 
 DB_PASS="$(openssl rand -hex 24)"
 PLATFORM_KEY="$(openssl rand -hex 32)"
+ADMIN_PASS="$(openssl rand -base64 18 | tr -d '/+=' | cut -c1-16)Aa1!"
 
 echo "==> Postgres: create the tms role (CREATEDB, CREATEROLE)"
 docker compose exec -T postgres psql -U postgres -v ON_ERROR_STOP=1 \
@@ -41,10 +46,21 @@ PLATFORM_ADMIN_KEY=$PLATFORM_KEY
 # For real customers set both to false.
 DEMO_ENABLED=true
 DEMO_RESET_ENABLED=true
+# First platform admin (admin.svercer.com). Created at API startup only while no platform admin exists;
+# change the password in the admin app after the first sign-in.
+PLATFORM_ADMIN_EMAIL=$ADMIN_EMAIL
+PLATFORM_ADMIN_PASSWORD=$ADMIN_PASS
 EOF
 chmod 600 tms/.env
 
+bash "$HERE/caddy-on-demand.sh"
+
 echo
 echo "==> Done. Server is ready for the first TMS deploy."
+echo
+echo "First platform admin (save this now, it is shown only once):"
+echo "  URL:      https://admin.svercer.com"
+echo "  Email:    $ADMIN_EMAIL"
+echo "  Password: $ADMIN_PASS"
 echo "Reset the demo data later with:"
 echo "  cd /opt/apps/tms && docker compose exec -T web wget -qO- --post-data= --header=\"X-Platform-Key: \$(grep PLATFORM_ADMIN_KEY .env | cut -d= -f2)\" http://tms-api:8080/platform/demo/reset"

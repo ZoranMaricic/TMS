@@ -43,7 +43,9 @@
     "noPermissionTitle": "You don't have access to this view",
     "noPermissionBody": "Required permission: {{permission}}. Your company administrator grants permissions.",
     "notFoundTitle": "Not found",
-    "notFoundBody": "This page or record doesn't exist or isn't available to you."
+    "notFoundBody": "This page or record doesn't exist or isn't available to you.",
+    "deactivatedTitle": "Company deactivated",
+    "deactivatedBodyNamed": "{{company}} is deactivated, so nobody can sign in. Contact the platform administrator."
   },
   "conflict": {
     "title": "Someone changed this data in the meantime",
@@ -114,7 +116,7 @@
     "invalid_tax_percent": "Rate {{percent}} % is invalid.",
     "tenant_exists": "A company with key {{key}} already exists.",
     "host_taken": "Host {{host}} is already taken.",
-    "invalid_tenant_key": "Key “{{key}}” is invalid.",
+    "invalid_tenant_key": "Key “{{key}}” isn’t valid: use 2–30 lowercase letters, digits or hyphens, not starting or ending with a hyphen.",
     "hosts_required": "Enter at least one host for the company.",
     "order_already_invoiced": "Order {{order}} is already on invoice {{invoice}}.",
     "cost_required": "Record the cost the invoice belongs to first.",
@@ -202,7 +204,13 @@
     "file_required": "Choose a file.",
     "file_empty": "The file is empty.",
     "csv_no_valid_rows": "No row in the file could be imported.",
-    "csv_empty": "The file has no rows."
+    "csv_empty": "The file has no rows.",
+    "tenant_key_reserved": "“{{key}}” is reserved. Choose another key.",
+    "tenant_deactivated": "This company is deactivated. Contact the platform administrator.",
+    "email_taken": "{{email}} is already used by another account.",
+    "current_password_invalid": "The current password is incorrect.",
+    "reset_in_progress": "A demo reset is already running. Wait a moment and reload.",
+    "invalid_host": "“{{host}}” isn’t a valid host name."
   },
   "closePanel": "Close {{name}}"
 }

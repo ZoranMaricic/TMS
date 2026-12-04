@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next';
 import { CompanySettings } from '../components/CompanySettings';
 import { PageHeader } from '../components/PageHeader';
 import { useMe } from '@tms/api-client';
-import { Link } from 'react-router';
 
 export function SettingsPage() {
   const { t } = useTranslation();
@@ -41,11 +40,6 @@ export function SettingsPage() {
           ))}
         </dl>
       </Card>
-      {(import.meta.env.DEV || import.meta.env.VITE_PLATFORM_ADMIN === 'true') && (
-        <p className="m-0 text-xs text-muted">
-          <Link to="/platform">{t('platform.link')}</Link>
-        </p>
-      )}
     </>
   );
 }

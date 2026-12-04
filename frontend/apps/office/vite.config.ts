@@ -10,9 +10,9 @@ export default defineConfig(({ mode }) => {
     server: {
       port: Number(process.env.PORT) || 5173,
       strictPort: true,
-      proxy: { '/api': { target, changeOrigin: false }, '^/platform/tenants': { target, changeOrigin: false } },
+      proxy: { '/api': { target, changeOrigin: false } },
     },
-    preview: { port: 4173, proxy: { '/api': { target, changeOrigin: false }, '^/platform/tenants': { target, changeOrigin: false } } },
+    preview: { port: 4173, proxy: { '/api': { target, changeOrigin: false } } },
     build: {
       sourcemap: true,
       rolldownOptions: {

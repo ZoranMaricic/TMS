@@ -8,11 +8,6 @@ const page = <K extends string>(load: () => Promise<Record<K, React.ComponentTyp
 });
 
 export const routes: RouteObject[] = [
-  // Platform administration: outside any company (no company sign-in). It uses the platform key, a server
-  // secret, so it exists only in dev builds or builds made with VITE_PLATFORM_ADMIN=true.
-  ...(import.meta.env.DEV || import.meta.env.VITE_PLATFORM_ADMIN === 'true'
-    ? [{ path: 'platform', lazy: page(() => import('./pages/PlatformPage'), 'PlatformShell') }]
-    : []),
   {
     element: <AppLayout />,
     children: [

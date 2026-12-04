@@ -596,26 +596,6 @@ export const handlers = [
     return new HttpResponse(pdf, { headers: { 'Content-Type': 'application/pdf' } });
   }),
 
-  http.get('/platform/tenants', async ({ request }) => {
-    await wait();
-    if (request.headers.get('X-Platform-Key') !== 'dev-platform-key') return problem(401, { title: 'Invalid platform key', code: 'platform_key_invalid' });
-    return ok(db.tenants);
-  }),
-
-  http.post('/platform/tenants', async ({ request }) => {
-    await wait();
-    if (request.headers.get('X-Platform-Key') !== 'dev-platform-key') return problem(401, { title: 'Invalid platform key', code: 'platform_key_invalid' });
-    const v = (await request.json()) as { key: string; name: string; hosts: string[] };
-    if (!/^[a-z0-9_]{2,32}$/.test(v.key)) return problem(422, { title: 'Invalid key', code: 'invalid_tenant_key', params: { key: v.key } });
-    if (!v.hosts.length) return problem(422, { title: 'Hosts required', code: 'hosts_required' });
-    if (db.tenants.some((t) => t.key === v.key)) return problem(409, { title: 'Tenant exists', code: 'tenant_exists', params: { key: v.key } });
-    const taken = v.hosts.find((h) => db.tenants.some((t) => t.hosts.includes(h)));
-    if (taken) return problem(409, { title: 'Host taken', code: 'host_taken', params: { host: taken } });
-    const t = { id: `t-${v.key}`, key: v.key, name: v.name, databaseName: `tms_${v.key.replace(/-/g, '_')}`, hosts: v.hosts };
-    db.tenants.push(t);
-    return ok(t, 201);
-  }),
-
   http.get('/api/orders/:number', async ({ params }) => {
     await wait();
     const n = String(params.number);

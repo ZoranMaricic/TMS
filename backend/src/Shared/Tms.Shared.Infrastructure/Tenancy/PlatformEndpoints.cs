@@ -19,6 +19,8 @@ public static class PlatformEndpoints
 
     public static void MapPlatformEndpoints(this IEndpointRouteBuilder app, IConfiguration configuration)
     {
+        Platform.PlatformAdminEndpoints.MapPlatformAdminEndpoints(app);
+
         var g = app.MapGroup("/platform/tenants").WithTags("Platform")
             .ProducesProblem(400).ProducesProblem(401).ProducesProblem(404).ProducesProblem(409).ProducesProblem(422)
             .AddEndpointFilter(async (ctx, next) =>

@@ -5,7 +5,13 @@ namespace Tms.Shared.Infrastructure.Tenancy;
 /// <param name="ConnectionString">Runtime connection (restricted role tms_app_&lt;tenant&gt;: DML only).</param>
 /// <param name="OwnerConnectionString">Owner connection used for migrations and provisioning (DDL).</param>
 public sealed record TenantInfo(Guid Id, string Key, string Name, string DatabaseName, string ConnectionString, bool SeedDemo,
-    string OwnerConnectionString, string? DbRole);
+    string OwnerConnectionString, string? DbRole, string Status = "active")
+{
+    public bool IsActive => Status == "active";
+}
+
+/// <summary>A tenant with its hosts and lifecycle dates (platform admin views).</summary>
+public sealed record TenantRecord(TenantInfo Info, IReadOnlyList<string> Hosts, DateTimeOffset CreatedAt, DateTimeOffset? DeactivatedAt);
 
 /// <summary>Scoped tenant context, set by the host middleware or by background workers before touching a tenant DB.</summary>
 public sealed class TenantContext : ITenantContext

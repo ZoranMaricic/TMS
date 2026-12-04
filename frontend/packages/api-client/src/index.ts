@@ -11,3 +11,4 @@ export { isRealApi, workToday } from './mode';
 export { ensureAntiforgery, login, logout } from './real/adapters';
 export { loadPreference, storePreference } from './prefs';
 export * from './queries/modules';
+export * from './platform';

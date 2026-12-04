@@ -1,6 +1,11 @@
 # Caddy config for TMS. Copied to /opt/apps/caddy/sites/tms.caddy by GitHub Actions.
 # HTTPS certificates are created and renewed automatically once DNS points at the server.
 # The presentational website (svercer.com, www) is on Hetzner konsoleH, not here.
+#
+# Company hosts use on-demand TLS: Caddy issues a certificate for <key>.svercer.com the first time it is
+# visited, after asking the API whether that host belongs to an active company. That needs the global
+# option `on_demand_tls { ask http://tms-api:8080/platform/tls/allowed }` in /opt/apps/caddy/Caddyfile
+# (added by deploy/platform-admin-init.sh / server-init.sh).
 
 (tms_api) {
 	# API on the same origin as the app: cookie login + antiforgery need that.
@@ -9,6 +14,7 @@
 	}
 }
 
+# Demo company
 app.svercer.com {
 	encode zstd gzip
 	import tms_api
@@ -22,5 +28,31 @@ driver.svercer.com {
 	import tms_api
 	handle {
 		reverse_proxy tms-web:8082
+	}
+}
+
+# Platform admin app; the API only serves /api/platform/* on this host.
+admin.svercer.com {
+	encode zstd gzip
+	import tms_api
+	handle {
+		reverse_proxy tms-web:8083
+	}
+}
+
+# Companies: <key>.svercer.com → office app, <key>-driver.svercer.com → driver app.
+# The named hosts above take precedence over this wildcard.
+*.svercer.com {
+	tls {
+		on_demand
+	}
+	encode zstd gzip
+	import tms_api
+	@driver header_regexp host Host ^[a-z0-9-]+-driver\.svercer\.com$
+	handle @driver {
+		reverse_proxy tms-web:8082
+	}
+	handle {
+		reverse_proxy tms-web:8081
 	}
 }

@@ -7,8 +7,11 @@ Production runs on the Hetzner server (2.29.145.243) next to the shared Caddy + 
 | https://svercer.com, https://www.svercer.com | presentational website (`website/`), static, on Hetzner konsoleH |
 | https://app.svercer.com | office app; `/api/*` goes to the API |
 | https://driver.svercer.com | driver PWA; `/api/*` goes to the API |
+| https://admin.svercer.com | platform admin app (companies, platform admins, demo reset); `/api/platform/*` is served only here |
+| https://&lt;key&gt;.svercer.com | office app of company `<key>` (created in the admin app) |
+| https://&lt;key&gt;-driver.svercer.com | driver app of company `<key>` |
 
-The API has no public host of its own: each app calls `/api` on its own origin, because cookie login with antiforgery needs that. `/platform/*` (create companies, reset demo) is not routed by Caddy and is reachable from the server only. Swagger/ReDoc are off in production.
+The API has no public host of its own: each app calls `/api` on its own origin, because cookie login with antiforgery needs that. Company hosts need no DNS or Caddy change per company: a wildcard DNS record points them at the server, and Caddy issues a certificate on the first visit after asking the API (`/platform/tls/allowed`) whether the host belongs to an active company. The key-based `/platform/*` endpoints are never routed by Caddy and are reachable from the server only. Swagger/ReDoc are off in production.
 
 Every push to `main` (except website/docs-only changes) builds `tms-api` and `tms-web` in GitHub Actions, pushes them to `ghcr.io`, and restarts them on the server.
 
@@ -16,9 +19,9 @@ Every push to `main` (except website/docs-only changes) builds `tms-api` and `tm
 
 1. **DNS at GoDaddy** (svercer.com → DNS → Manage DNS): delete the default "Parked" `@` record, then add A records:
    - `@` → konsoleH IP of your web hosting (shown in konsoleH), `www` → same (or CNAME `www` → `svercer.com`)
-   - `app` → `2.29.145.243`
-   - `driver` → `2.29.145.243`
-2. **Server:** `scp deploy/server-init.sh deploy@2.29.145.243:~/tms-init.sh && ssh deploy@2.29.145.243 "bash ~/tms-init.sh <github-user>"`
+   - `app`, `driver`, `admin` → `2.29.145.243`
+   - `*` (wildcard, for company hosts) → `2.29.145.243`
+2. **Server:** `scp deploy/server-init.sh deploy/caddy-on-demand.sh deploy@2.29.145.243:~/ && ssh deploy@2.29.145.243 "bash ~/server-init.sh <github-user> <platform-admin-email>"`. It prints the first platform admin's password once.
 3. **Deploy key** (on your Mac):
    ```bash
    ssh-keygen -t ed25519 -f ~/.ssh/tms_deploy -N "" -C "github-actions-tms"
@@ -30,9 +33,20 @@ Every push to `main` (except website/docs-only changes) builds `tms-api` and `tm
 5. Push to `main`, or run **Deploy** from the Actions tab.
 6. **Website on konsoleH:** `cd website && pnpm install && pnpm build`, then in konsoleH add svercer.com to the hosting, upload the contents of `website/dist` over SFTP into its document root, and enable the free Let's Encrypt certificate.
 
+## Upgrading a server that already runs TMS (platform admin)
+
+Do this **before** pushing the platform admin release; the deploy refuses a Caddy config that needs on-demand TLS until it is enabled (and restores the previous one):
+
+```bash
+scp deploy/platform-admin-init.sh deploy/caddy-on-demand.sh deploy@2.29.145.243:~/
+ssh deploy@2.29.145.243 "bash ~/platform-admin-init.sh <admin-email>"
+```
+
+It adds the first platform admin to `/opt/apps/tms/.env` (password printed once) and adds `on_demand_tls { ask http://tms-api:8080/platform/tls/allowed }` to the shared `/opt/apps/caddy/Caddyfile`, keeping a backup and restoring it if Caddy rejects the change. Then add the `admin` and `*` DNS records and push.
+
 ## Demo for partners
 
-`DEMO_ENABLED=true` in `/opt/apps/tms/.env` creates the demo company "Primer firma d.o.o." on app/driver.svercer.com with the users from `backend/seed/demo-users.json`. Their password is in the repo, so treat it as a public demo only. For real customers set `DEMO_ENABLED=false` and `DEMO_RESET_ENABLED=false`, and create companies through the platform API.
+`DEMO_ENABLED=true` in `/opt/apps/tms/.env` creates the demo company "Primer firma d.o.o." on app/driver.svercer.com with the users from `backend/seed/demo-users.json`. Their password is in the repo, so treat it as a public demo only. For real customers set `DEMO_ENABLED=false` and `DEMO_RESET_ENABLED=false`, and create companies in the admin app.
 
 Reset the demo data (drops and reseeds `tms_demo` only):
 

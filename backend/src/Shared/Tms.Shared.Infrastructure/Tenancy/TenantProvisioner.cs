@@ -47,6 +47,8 @@ public sealed class TenantProvisioner(
     {
         var o = options.Value;
         await platform.EnsurePlatformAsync(ct);
+        await using (var bootstrap = scopes.CreateAsyncScope())
+            await bootstrap.ServiceProvider.GetRequiredService<Platform.PlatformAdminStore>().EnsureBootstrapAdminAsync(ct);
         if (o.EnsureDemoTenant)
             await platform.UpsertTenantAsync(o.DemoTenantKey, o.DemoTenantName, o.DemoTenantDatabase, o.DemoTenantHosts, seedDemo: true, ct);
         if (!o.MigrateOnStartup) return;
@@ -60,13 +62,13 @@ public sealed class TenantProvisioner(
         PlatformStore.ValidateKey(input.Key);
         if (string.IsNullOrWhiteSpace(input.Name)) throw new ValidationException("name_required", "Company name is required.");
         if (input.Hosts.Count == 0) throw new ValidationException("hosts_required", "At least one host name is required.");
-        if (await platform.KeyTakenAsync(input.Key, ct))
+        if (await platform.KeyTakenAsync(input.Key, ct) || await platform.DatabaseTakenAsync($"tms_{PlatformStore.Ident(input.Key)}", ct))
             throw new ConflictException("tenant_exists", $"Company '{input.Key}' already exists.").P("key", input.Key);
         foreach (var host in input.Hosts)
             if (await platform.HostTakenAsync(host, ct))
                 throw new ConflictException("host_taken", $"Host '{host}' already belongs to a company.").P("host", host);
 
-        var tenant = await platform.UpsertTenantAsync(input.Key, input.Name.Trim(), $"tms_{input.Key}", input.Hosts, seedDemo: false, ct);
+        var tenant = await platform.UpsertTenantAsync(input.Key, input.Name.Trim(), $"tms_{PlatformStore.Ident(input.Key)}", input.Hosts, seedDemo: false, ct);
         await ProvisionAsync(tenant, ct);
 
         await using var scope = scopes.CreateAsyncScope();

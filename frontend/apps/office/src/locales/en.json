@@ -1106,33 +1106,6 @@
     "edit": "Edit",
     "addTax": "Add rate"
   },
-  "platform": {
-    "title": "Platform administration",
-    "subtitle": "Companies on the platform and creating a new company",
-    "signIn": "Platform access",
-    "key": "Platform key",
-    "keyHint": "The platform administrator keeps this key; it isn't shared with companies.",
-    "continue": "Continue",
-    "companies": "Companies",
-    "tenantMeta": "Database {{db}} · hosts {{hosts}}",
-    "create": "New company",
-    "fields": {
-      "key": "Company key",
-      "keyHint": "lowercase letters, digits and underscores, e.g. prevoz_nis",
-      "name": "Company name",
-      "hosts": "Hosts (domains)",
-      "hostsHint": "Separate with spaces or commas, e.g. prevoz-nis.tms.example",
-      "adminEmail": "First admin's email",
-      "adminName": "Admin's full name",
-      "adminPassword": "Initial password",
-      "passwordHint": "The admin changes it at first sign-in."
-    },
-    "createButton": "Create company",
-    "creating": "Creating company…",
-    "created": "Company {{name}} created",
-    "signOut": "Forget key",
-    "link": "Platform administration"
-  },
   "tripnow": {
     "unknown": "",
     "trip_now_not_started": "Not started",

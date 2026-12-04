@@ -25,3 +25,10 @@
 	root * /srv/driver
 	import spa
 }
+
+:8083 {
+	root * /srv/admin
+	import spa
+	# Platform administration: never indexed.
+	header X-Robots-Tag "noindex, nofollow"
+}

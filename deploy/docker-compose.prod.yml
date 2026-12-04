@@ -23,13 +23,22 @@ services:
       Tenancy__DemoTenantHosts__0: app.svercer.com
       Tenancy__DemoTenantHosts__1: driver.svercer.com
       Seed__DemoUsersFile: ${DEMO_USERS_FILE:-/app/seed/demo-users.json}
-      # Same-origin app (Caddy sends /api to this container), so CORS only needs the two hosts
+      # Every app calls /api on its own host (Caddy sends it here), so CORS is not needed for them;
+      # the named hosts are listed for completeness.
       Cors__Origins__0: https://app.svercer.com
       Cors__Origins__1: https://driver.svercer.com
+      Cors__Origins__2: https://admin.svercer.com
       ReverseProxy__Enabled: "true"
       ApiDocs__Enabled: "false"
       DataProtection__KeysPath: /keys
-      # Platform API (/platform/*) is not routed by Caddy; reach it from the server only.
+      # Companies get <key>.svercer.com (office) and <key>-driver.svercer.com (driver)
+      Platform__TenantHostSuffix: svercer.com
+      # Platform admin app: /api/platform/* is served only on this host
+      Platform__AdminHosts__0: admin.svercer.com
+      # First platform admin, created at startup only while none exists
+      Platform__BootstrapAdmin__Email: ${PLATFORM_ADMIN_EMAIL:-}
+      Platform__BootstrapAdmin__Password: ${PLATFORM_ADMIN_PASSWORD:-}
+      # Key-based platform API (/platform/*) for server scripts; Caddy never routes it.
       Platform__AdminKey: ${PLATFORM_ADMIN_KEY:?}
       Platform__AllowDemoReset: ${DEMO_RESET_ENABLED:-true}
     volumes:

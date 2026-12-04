@@ -480,19 +480,6 @@ export interface IssuerProfile {
   bankAccount: string | null;
   documentLanguage: 'sr' | 'en';
 }
-export interface PlatformTenant {
-  id: string;
-  key: string;
-  name: string;
-  databaseName: string;
-  hosts: string[];
-}
-export interface NewTenantInput {
-  key: string;
-  name: string;
-  hosts: string[];
-  admin: { email: string; displayName: string; password: string };
-}
 export interface IncomingInvoiceInput {
   file?: File;
   /** Cost the invoice settles; the backend picks one when omitted. */

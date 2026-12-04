@@ -43,6 +43,8 @@ export interface ApiConfig {
   /** Name of the antiforgery cookie and header (ASP.NET Core antiforgery). */
   csrfCookie: string;
   csrfHeader: string;
+  /** GET that sets a fresh antiforgery cookie; used to retry a write after `antiforgery_invalid`. */
+  antiforgeryPath: string;
 }
 
 const config: ApiConfig = {
@@ -50,6 +52,7 @@ const config: ApiConfig = {
   getLanguage: () => (typeof document !== 'undefined' ? document.documentElement.lang || 'sr-Latn' : 'sr-Latn'),
   csrfCookie: 'XSRF-TOKEN',
   csrfHeader: 'X-XSRF-TOKEN',
+  antiforgeryPath: '/api/auth/antiforgery',
 };
 
 export function configureApi(partial: Partial<ApiConfig>) {
@@ -94,7 +97,7 @@ async function send(url: string, init: SendInit, retried = false): Promise<{ dat
   } catch (e) {
     // Antiforgery token rotated/expired (e.g. API restart): fetch a fresh one and retry the write once.
     if (!retried && e instanceof ApiError && e.status === 400 && e.problem.code === 'antiforgery_invalid' && !SAFE.has(init.method)) {
-      await sendOnce('/api/auth/antiforgery', { method: 'GET', headers: {} });
+      await sendOnce(config.antiforgeryPath, { method: 'GET', headers: {} });
       return send(url, init, true);
     }
     throw e;

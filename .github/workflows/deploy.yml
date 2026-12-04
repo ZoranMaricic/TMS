@@ -78,7 +78,19 @@ jobs:
       - name: Copy compose and Caddy config
         run: |
           scp deploy/docker-compose.prod.yml "deploy@$HOST:/opt/apps/tms/docker-compose.yml"
-          scp deploy/tms.caddy "deploy@$HOST:/opt/apps/caddy/sites/tms.caddy"
+          # The shared Caddy also serves izdah and xplat: only keep the new TMS config if Caddy accepts it,
+          # otherwise put the previous one back (a broken file would stop Caddy on its next restart).
+          scp deploy/tms.caddy "deploy@$HOST:/opt/apps/tms/tms.caddy.new"
+          ssh "deploy@$HOST" 'set -e
+            cd /opt/apps
+            [ -f caddy/sites/tms.caddy ] && cp caddy/sites/tms.caddy tms/tms.caddy.prev
+            cp tms/tms.caddy.new caddy/sites/tms.caddy
+            if ! docker exec apps-caddy-1 caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile >/tmp/tms-caddy-validate.log 2>&1; then
+              if [ -f tms/tms.caddy.prev ]; then cp tms/tms.caddy.prev caddy/sites/tms.caddy; else rm -f caddy/sites/tms.caddy; fi
+              tail -3 /tmp/tms-caddy-validate.log
+              echo "::error::Caddy rejected deploy/tms.caddy; the previous config was restored. If the error mentions on-demand TLS, run deploy/platform-admin-init.sh on the server first (see deploy/README.md)."
+              exit 1
+            fi'
 
       - name: Log the server in to the registry (token is valid only during this run)
         run: echo "${{ secrets.GITHUB_TOKEN }}" | ssh "deploy@$HOST" "docker login ghcr.io -u ${{ github.actor }} --password-stdin"

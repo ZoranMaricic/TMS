@@ -7,6 +7,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Tms.Shared.Abstractions.Auth;
 using Tms.Shared.Abstractions.Tenancy;
+using Tms.Shared.Infrastructure.Platform;
 
 namespace Tms.Shared.Infrastructure.Auth;
 
@@ -20,14 +21,19 @@ public static class AuthSetup
 {
     public const string AntiforgeryHeader = "X-XSRF-TOKEN";
     public const string AntiforgeryCookieForJs = "XSRF-TOKEN";
+    public const string DefaultScheme = "tms";
 
     public static IServiceCollection AddTmsAuth(this IServiceCollection services, IConfiguration configuration)
     {
         services.AddHttpContextAccessor();
         services.AddScoped<ICurrentUser, HttpCurrentUser>();
 
-        services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
-            .AddCookie(o =>
+        // Default "tms" policy scheme: /api/platform/* uses the platform admin cookie, everything else the company cookie.
+        services.AddAuthentication(DefaultScheme)
+            .AddPolicyScheme(DefaultScheme, "Company or platform", o => o.ForwardDefaultSelector = http =>
+                Platform.PlatformAuth.IsPlatformPath(http) ? Platform.PlatformAuth.Scheme : CookieAuthenticationDefaults.AuthenticationScheme)
+            .AddPlatformCookie(WriteProblem)
+            .AddCookie(CookieAuthenticationDefaults.AuthenticationScheme, o =>
             {
                 o.Cookie.Name = "tms_session";
                 o.Cookie.HttpOnly = true;
@@ -53,8 +59,11 @@ public static class AuthSetup
 
         services.AddAuthorization(o =>
         {
+            // Company policies only accept the company cookie; the platform policy only the platform cookie.
             foreach (var (policy, roles) in Policies.RolesByPolicy)
-                o.AddPolicy(policy, p => p.RequireAuthenticatedUser().RequireRole(roles));
+                o.AddPolicy(policy, p => p.AddAuthenticationSchemes(CookieAuthenticationDefaults.AuthenticationScheme).RequireAuthenticatedUser().RequireRole(roles));
+            o.AddPolicy(Platform.PlatformAuth.Policy, p => p.AddAuthenticationSchemes(Platform.PlatformAuth.Scheme)
+                .RequireAuthenticatedUser().RequireClaim(Platform.PlatformAuth.AdminClaim, "true"));
         });
 
         services.AddAntiforgery(o =>
@@ -70,7 +79,7 @@ public static class AuthSetup
     private static Task SignOutAsyncSafe(this HttpContext ctx) =>
         Microsoft.AspNetCore.Authentication.AuthenticationHttpContextExtensions.SignOutAsync(ctx, CookieAuthenticationDefaults.AuthenticationScheme);
 
-    private static async Task WriteProblem(HttpContext http, int status, string code, string detail)
+    internal static async Task WriteProblem(HttpContext http, int status, string code, string detail)
     {
         http.Response.StatusCode = status;
         var problems = http.RequestServices.GetRequiredService<IProblemDetailsService>();
@@ -127,7 +136,7 @@ public sealed class AntiforgeryValidationMiddleware(RequestDelegate next, IConfi
                     {
                         Status = 400,
                         Title = "Bad request",
-                        Detail = $"Send the token from GET /api/auth/antiforgery in the {AuthSetup.AntiforgeryHeader} header.",
+                        Detail = $"Send the token from GET {(Platform.PlatformAuth.IsPlatformPath(context) ? "/api/platform/auth/antiforgery" : "/api/auth/antiforgery")} in the {AuthSetup.AntiforgeryHeader} header.",
                         Extensions = { ["code"] = "antiforgery_invalid" },
                     },
                 });

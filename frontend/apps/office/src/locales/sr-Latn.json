@@ -1125,33 +1125,6 @@
     "edit": "Izmeni",
     "addTax": "Dodaj stopu"
   },
-  "platform": {
-    "title": "Administracija platforme",
-    "subtitle": "Firme na platformi i otvaranje nove firme",
-    "signIn": "Pristup platformi",
-    "key": "Ključ platforme",
-    "keyHint": "Ključ čuva administrator platforme; ne deli se sa firmama.",
-    "continue": "Nastavi",
-    "companies": "Firme",
-    "tenantMeta": "Baza {{db}} · adrese {{hosts}}",
-    "create": "Nova firma",
-    "fields": {
-      "key": "Oznaka firme",
-      "keyHint": "mala slova, brojevi i donja crta; npr. prevoz_nis",
-      "name": "Naziv firme",
-      "hosts": "Adrese (domeni)",
-      "hostsHint": "Odvoj razmakom ili zarezom; npr. prevoz-nis.tms.example",
-      "adminEmail": "E-pošta prvog administratora",
-      "adminName": "Ime i prezime administratora",
-      "adminPassword": "Početna lozinka",
-      "passwordHint": "Administrator je menja pri prvoj prijavi."
-    },
-    "createButton": "Otvori firmu",
-    "creating": "Otvaram firmu…",
-    "created": "Firma {{name}} otvorena",
-    "signOut": "Zaboravi ključ",
-    "link": "Administracija platforme"
-  },
   "tripnow": {
     "unknown": "",
     "trip_now_not_started": "Nije počela",

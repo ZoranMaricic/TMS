@@ -28,6 +28,19 @@
       "autoPort": true
     },
     {
+      "name": "admin",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "--dir",
+        "frontend",
+        "--filter",
+        "@tms/admin",
+        "dev"
+      ],
+      "port": 5175,
+      "autoPort": true
+    },
+    {
       "name": "website",
       "runtimeExecutable": "pnpm",
       "runtimeArgs": [

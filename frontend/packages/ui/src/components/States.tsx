@@ -105,3 +105,16 @@ export function NotFound({ className, action }: { className?: string; action?: R
   const { t } = useTranslation('common');
   return <EmptyState className={className} title={t('states.notFoundTitle')} body={t('states.notFoundBody')} action={action} />;
 }
+
+/** Full-page notice on the hosts of a deactivated company (the server answers 403 tenant_deactivated to every request). */
+export function CompanyDeactivated({ company, className }: { company?: string; className?: string }) {
+  const { t } = useTranslation('common');
+  return (
+    <main id="main" className={cn('flex-1 px-4', className)}>
+      <div role="alert" className="mx-auto mt-16 flex w-full max-w-sm flex-col gap-2 rounded-xl border border-border bg-surface p-6">
+        <h1 className="m-0 font-display text-2xl font-semibold">{t('states.deactivatedTitle')}</h1>
+        <p className="m-0 text-[14px] text-muted">{company ? t('states.deactivatedBodyNamed', { company }) : t('errors.tenant_deactivated')}</p>
+      </div>
+    </main>
+  );
+}

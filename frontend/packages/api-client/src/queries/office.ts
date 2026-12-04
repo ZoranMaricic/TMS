@@ -11,10 +11,8 @@ import type {
   IncomingInvoiceInput,
   IssuerProfile,
   LegDocuments,
-  NewTenantInput,
   OrderProcess,
   Party,
-  PlatformTenant,
   RevenueAllocation,
   RevenueRule,
   TaxRate,
@@ -50,7 +48,6 @@ export const keys = {
   clients: (q: string) => ['clients', q] as const,
   taxRates: ['tax-rates'] as const,
   issuer: ['issuer-profile'] as const,
-  tenants: ['platform-tenants'] as const,
 };
 
 const enc = encodeURIComponent;
@@ -427,19 +424,3 @@ export function useSaveIssuerProfile() {
   });
 }
 
-// ---- platform administration (key-protected, outside the tenant API)
-export const usePlatformTenants = (key: string) =>
-  useQuery({
-    queryKey: [...keys.tenants, key],
-    enabled: !!key,
-    retry: false,
-    queryFn: ({ signal }) => request<PlatformTenant[]>('/platform/tenants', { signal, headers: { 'X-Platform-Key': key } }),
-  });
-
-export function useCreateTenant(key: string) {
-  const qc = useQueryClient();
-  return useMutation({
-    mutationFn: (v: NewTenantInput) => request<PlatformTenant>('/platform/tenants', { method: 'POST', body: v, headers: { 'X-Platform-Key': key } }),
-    onSuccess: () => void qc.invalidateQueries({ queryKey: keys.tenants }),
-  });
-}

@@ -7,7 +7,9 @@
     ".": "./src/index.ts",
     "./mocks/browser": "./src/mocks/browser.ts",
     "./mocks/node": "./src/mocks/node.ts",
-    "./mocks/handlers": "./src/mocks/handlers.ts"
+    "./mocks/handlers": "./src/mocks/handlers.ts",
+    "./mocks/platform-browser": "./src/mocks/platformBrowser.ts",
+    "./mocks/platform-node": "./src/mocks/platformNode.ts"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",

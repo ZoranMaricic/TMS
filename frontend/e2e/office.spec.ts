@@ -110,7 +110,7 @@ test('no-permission state on Fleet', async ({ page }) => {
   await expect(page.getByText(eo('permissions.fleetRead'), { exact: false })).toBeVisible();
 });
 
-test('mock parity: blank order, cancel saga, revenue, tax + PDF, company settings, carrier invoice, platform', async ({ page }) => {
+test('mock parity: blank order, cancel saga, revenue, tax + PDF, company settings, carrier invoice', async ({ page }) => {
   await seedPrefs(page, { lang: 'en', theme: 'light' });
   const toast = (text: string) => expect(page.locator('div.fixed[role="status"]').getByText(text).first()).toBeVisible();
 
@@ -148,11 +148,6 @@ test('mock parity: blank order, cancel saga, revenue, tax + PDF, company setting
   await page.getByLabel(eo('settlement.invoiceAmount')).fill('720');
   await page.getByRole('button', { name: eo('settlement.linkInvoice') }).click();
   await expect(page.getByRole('status').filter({ hasText: 'UF-1' }).first()).toBeVisible();
-
-  await page.goto('/platform');
-  await page.getByLabel(eo('platform.key')).fill('dev-platform-key');
-  await page.getByRole('button', { name: eo('platform.continue') }).click();
-  await expect(page.getByTestId('tenants')).toContainText('demo');
 });
 
 const NEW_SCREENS = [
@@ -162,7 +157,6 @@ const NEW_SCREENS = [
   { name: '15-invoice-tax', path: '/finance/invoices/draft/N-2026-0184' },
   { name: '16-settlement-incoming', path: '/finance/settlements/T-0412' },
   { name: '17-company-settings', path: '/settings' },
-  { name: '18-platform', path: '/platform' },
 ];
 
 for (const combo of COMBOS) {

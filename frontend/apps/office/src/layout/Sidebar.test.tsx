@@ -32,7 +32,6 @@ const render = () => renderWithProviders(null, { namespace: 'office', resources:
 describe('sidebar profile menu', () => {
   it('shows who is signed in, signs out to the sign-in form, and forgets per-user state', async () => {
     localStorage.setItem('tms-notifications-read', '["n1"]');
-    sessionStorage.setItem('tms-platform-key', 'secret');
     render();
     await userEvent.click(await screen.findByRole('button', { name: 'Profile: Ana Marković, Dispatcher' }));
     const menu = await screen.findByTestId('profile-menu');
@@ -41,7 +40,6 @@ describe('sidebar profile menu', () => {
     expect(await screen.findByRole('heading', { name: 'Sign in' })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /^Profile:/ })).not.toBeInTheDocument();
     expect(localStorage.getItem('tms-notifications-read')).toBeNull();
-    expect(sessionStorage.getItem('tms-platform-key')).toBeNull();
   });
 
   it('works by keyboard, with the rail collapsed', async () => {
@@ -55,5 +53,20 @@ describe('sidebar profile menu', () => {
     signOut.focus();
     await userEvent.keyboard('{Enter}');
     expect(await screen.findByRole('heading', { name: 'Sign in' })).toBeInTheDocument();
+  });
+});
+
+describe('deactivated company', () => {
+  it('shows a notice instead of the sign-in form when the server answers tenant_deactivated', async () => {
+    const { http, HttpResponse } = await import('msw');
+    server.use(
+      http.get('/api/auth/me', () =>
+        HttpResponse.json({ status: 403, title: 'Forbidden', code: 'tenant_deactivated', params: { tenant: 'Stari Prevoz d.o.o.' } }, { status: 403, headers: { 'Content-Type': 'application/problem+json' } }),
+      ),
+    );
+    render();
+    expect(await screen.findByRole('heading', { name: 'Company deactivated' })).toBeInTheDocument();
+    expect(screen.getByText('Stari Prevoz d.o.o. is deactivated, so nobody can sign in. Contact the platform administrator.')).toBeInTheDocument();
+    expect(screen.queryByLabelText('Email')).not.toBeInTheDocument();
   });
 });

@@ -307,12 +307,13 @@ and sometimes structured members (`problems`, `readiness`, `preconditions`, `err
 | --- | --- | --- |
 | `not_found` | 404 | entity, id |
 | `unknown_tenant` | 404 | — |
+| `tenant_deactivated` | 403 | tenant (every `/api` call on the hosts of a deactivated company) |
 | `unauthenticated` | 401 | — |
 | `invalid_credentials` | 401 | — |
 | `forbidden` | 403 | — |
 | `account_locked` | 423 | lockedUntil |
 | `too_many_requests` | 429 | retryAfterSeconds (also sent as the `Retry-After` header) |
-| `platform_key_invalid` | 401 | — (platform API only) |
+| `platform_key_invalid` | 401 | — (key-based `/platform/*` script API only) |
 | `reset_in_progress` | 409 | — (demo reset already running) |
 | `driver_not_linked` | 403 | — |
 | `antiforgery_invalid` | 400 | — |
@@ -331,7 +332,13 @@ and sometimes structured members (`problems`, `readiness`, `preconditions`, `err
 
 The `entity` values in `not_found` are: order, lot, leg, stop, load, trip, vehicle, trailer, driver, service, absence, invoice,
 payment, cost, settlement, document, inquiry, quote, quoteVersion, party, user, taxRate, orderProcess, savedView, preference, notification,
-partner, offer, codeList, codeListItem, bankAccount, bankTransaction, payrollRun, payrollLine, vatRefund, cardTransaction.
+partner, offer, codeList, codeListItem, bankAccount, bankTransaction, payrollRun, payrollLine, vatRefund, cardTransaction,
+tenant, platformAdmin, demoReset (demo reset disabled), route (`/api/platform/*` on a host that is not a platform admin host).
+
+The platform admin API (`/api/platform/*`) uses the same generic codes: `invalid_credentials`, `account_locked`,
+`too_many_requests`, `unauthenticated`, `antiforgery_invalid`. Its own business codes are `invalid_tenant_key`,
+`tenant_key_reserved`, `tenant_exists`, `host_taken`, `invalid_host`, `hosts_required`, `name_required`, `invalid_email`,
+`weak_password`, `email_taken` and `current_password_invalid` (see the table below).
 
 ### Business rule codes
 
@@ -371,6 +378,7 @@ Status 409 for conflicts and 422 for rule violations. This table is generated fr
 | `csv_invalid_value` | column, row |
 | `csv_no_valid_rows` | — |
 | `currency_mismatch` | costCurrency, currency, invoiceCurrency, orderCurrency, otherCurrency, settlementCurrency |
+| `current_password_invalid` | — |
 | `distance_missing` | trip |
 | `draft_exists` | — |
 | `driver_not_found` | — |
@@ -403,6 +411,7 @@ Status 409 for conflicts and 422 for rule violations. This table is generated fr
 | `invalid_direct_amount` | currency, orderTotal |
 | `invalid_distance` | — |
 | `invalid_email` | — |
+| `invalid_host` | host |
 | `invalid_kind` | kind |
 | `invalid_language` | language |
 | `invalid_mass` | — |
@@ -493,6 +502,7 @@ Status 409 for conflicts and 422 for rule violations. This table is generated fr
 | `tax_rate_not_configured` | international |
 | `tax_rate_not_found` | code |
 | `tenant_exists` | key |
+| `tenant_key_reserved` | key |
 | `trailer_not_found` | — |
 | `trip_completed` | trip |
 | `trip_confirmed` | — |

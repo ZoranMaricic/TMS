@@ -124,24 +124,6 @@ test('finance: tax lines + PDF in both languages, tax rate, issuer profile, carr
   await expect(page.getByRole('alert')).toHaveCount(0);
 });
 
-test('platform admin: list companies and create one', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('tms-lang', 'en'));
-  await page.goto('/platform');
-  await page.getByLabel(o('platform.key')).fill(process.env.TMS_PLATFORM_KEY ?? 'dev-platform-key');
-  await page.getByRole('button', { name: o('platform.continue') }).click();
-  await expect(page.getByTestId('tenants')).toContainText('demo');
-  const key = `e2e_${stamp}`;
-  await page.getByLabel(o('platform.fields.key')).fill(key);
-  await page.getByLabel(o('platform.fields.name')).fill(`E2E Prevoz ${stamp}`);
-  await page.getByLabel(o('platform.fields.hosts')).fill(`e2e-${stamp}.tms.example`);
-  await page.getByLabel(o('platform.fields.adminEmail')).fill(`admin@e2e-${stamp}.example`);
-  await page.getByLabel(o('platform.fields.adminName')).fill('E2E Admin');
-  await page.getByLabel(o('platform.fields.adminPassword')).fill(`E2e-${stamp}-Passw0rd!`);
-  await page.getByRole('button', { name: o('platform.createButton') }).click();
-  await expectToast(page, o('platform.created', { name: `E2E Prevoz ${stamp}` }));
-  await expect(page.getByTestId('tenants')).toContainText(key);
-});
-
 test('lists on the real API: enriched orders, server saved view (shared), bulk owner, trips now/next, notifications, Today results', async ({ page }) => {
   await signIn(page, 'sales', OFFICE);
   await page.goto('/orders');

@@ -7,6 +7,7 @@
     "dev": "pnpm --parallel --filter \"./apps/*\" dev",
     "dev:office": "pnpm --filter @tms/office dev",
     "dev:driver": "pnpm --filter @tms/driver dev",
+    "dev:admin": "pnpm --filter @tms/admin dev",
     "build": "pnpm -r --filter \"./packages/*\" --filter \"./apps/*\" run build",
     "typecheck": "pnpm -r run typecheck",
     "test": "vitest run",

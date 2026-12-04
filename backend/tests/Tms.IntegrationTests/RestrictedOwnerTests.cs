@@ -49,6 +49,23 @@ public sealed class RestrictedOwnerTests : IAsyncLifetime
         var res = await second.CreateClient().SendAsync(reset);
         Assert.Equal(HttpStatusCode.OK, res.StatusCode);
         await AssertLoginWorksAsync(second);
+
+        // Platform admin flow under the same non-superuser owner: bootstrap admin, create a company (database + role),
+        // its admin signs in, deactivate blocks it, activate restores it, demo reset through the admin API.
+        var admin = await PlatformClient.For(second).LoginAsync();
+        var created = await admin.CreateTenantAsync("delta-co", "boss@delta.example");
+        Assert.Equal("tms_delta_co", created["databaseName"]!.GetValue<string>());
+        var company = new ApiClient(second.CreateClient(new WebApplicationFactoryClientOptions
+        {
+            BaseAddress = new Uri("http://delta-co.localhost"), HandleCookies = true, AllowAutoRedirect = false,
+        }));
+        Assert.Equal(HttpStatusCode.OK, (await company.LoginRawAsync("boss@delta.example", "FirstAdmin123!")).StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await admin.PostAsync("/api/platform/tenants/delta-co/deactivate")).StatusCode);
+        Assert.Equal(HttpStatusCode.Forbidden, (await company.Http.GetAsync("/api/auth/me")).StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await admin.PostAsync("/api/platform/tenants/delta-co/activate")).StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await company.Http.GetAsync("/api/auth/me")).StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await admin.PostAsync("/api/platform/demo/reset")).StatusCode);
+        await AssertLoginWorksAsync(second);
     }
 
     private static async Task AssertLoginWorksAsync(Factory host)

@@ -43,7 +43,9 @@
     "noPermissionTitle": "Nemaš pravo za ovaj prikaz",
     "noPermissionBody": "Potrebno pravo: {{permission}}. Pravo dodeljuje administrator firme.",
     "notFoundTitle": "Nije pronađeno",
-    "notFoundBody": "Stranica ili objekat ne postoji ili ti nije dostupan."
+    "notFoundBody": "Stranica ili objekat ne postoji ili ti nije dostupan.",
+    "deactivatedTitle": "Firma je deaktivirana",
+    "deactivatedBodyNamed": "Firma {{company}} je deaktivirana, pa niko ne može da se prijavi. Obratite se administratoru platforme."
   },
   "conflict": {
     "title": "Neko je u međuvremenu izmenio ove podatke",
@@ -114,7 +116,7 @@
     "invalid_tax_percent": "Stopa {{percent}} % nije ispravna.",
     "tenant_exists": "Firma sa oznakom {{key}} već postoji.",
     "host_taken": "Adresa {{host}} je zauzeta.",
-    "invalid_tenant_key": "Oznaka „{{key}}“ nije ispravna.",
+    "invalid_tenant_key": "Ključ „{{key}}“ nije ispravan: 2–30 malih slova, cifara ili crtica, bez crtice na početku i kraju.",
     "hosts_required": "Unesi bar jednu adresu firme.",
     "order_already_invoiced": "Nalog {{order}} je već na fakturi {{invoice}}.",
     "cost_required": "Prvo evidentiraj trošak na koji se faktura vezuje.",
@@ -202,7 +204,13 @@
     "file_required": "Izaberite fajl.",
     "file_empty": "Fajl je prazan.",
     "csv_no_valid_rows": "Nijedan red iz fajla nije mogao da se uveze.",
-    "csv_empty": "Fajl nema redova."
+    "csv_empty": "Fajl nema redova.",
+    "tenant_key_reserved": "„{{key}}“ je rezervisan. Izaberi drugi ključ.",
+    "tenant_deactivated": "Ova firma je deaktivirana. Obrati se administratoru platforme.",
+    "email_taken": "Adresu {{email}} već koristi drugi nalog.",
+    "current_password_invalid": "Trenutna lozinka nije tačna.",
+    "reset_in_progress": "Vraćanje demo podataka je već u toku. Sačekaj malo i osveži.",
+    "invalid_host": "„{{host}}“ nije ispravno ime hosta."
   },
   "closePanel": "Zatvori {{name}}"
 }

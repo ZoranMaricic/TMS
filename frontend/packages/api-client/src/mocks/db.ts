@@ -20,7 +20,6 @@ import type {
   OrderDocument,
   OrderDraft,
   OrderProcess,
-  PlatformTenant,
   RevenueAllocation,
   TaxRate,
   PlanProblem,
@@ -574,7 +573,6 @@ export interface MockState {
   legDistances: Record<string, number | null>;
   taxRates: TaxRate[];
   issuer: IssuerProfile;
-  tenants: PlatformTenant[];
   orders: Record<string, OrderDetail>;
   plan: { lots: Lot[]; trips: Trip[] };
   settlement: Settlement;
@@ -623,7 +621,6 @@ function initial(): MockState {
       { code: 'exempt_international_transport', kind: 'exempt', percent: 0, legalBasisCode: 'rs_vat_act_art_24_1_7', appliesToInternationalTransport: true, isDomesticDefault: false, isActive: true, version: 1 },
     ],
     issuer: { name: 'Primer firma d.o.o.', address: 'Kneza Miloša 10, 11000 Beograd', taxId: '100000001', registrationNumber: '20000001', bankAccount: '160-0000000000000-00', documentLanguage: 'sr' },
-    tenants: [{ id: 't-demo', key: 'demo', name: 'Primer firma d.o.o.', databaseName: 'tms_demo', hosts: ['localhost', 'firma.tms.example'] }],
     orders: { [order0184.number]: clone(order0184), [order0179.number]: clone(order0179), [order0187.number]: clone(order0187) },
     plan: { lots: clone(lots), trips: clone(trips) },
     settlement: clone(settlement),
