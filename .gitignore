@@ -1,0 +1,12 @@
+# Root ignores; backend/, frontend/ and website/ have their own .gitignore too.
+.DS_Store
+.claude/settings.local.json
+.env
+.env.local
+**/node_modules/
+**/dist/
+**/bin/
+**/obj/
+frontend/screenshots/
+frontend/test-results/
+frontend/playwright-report/

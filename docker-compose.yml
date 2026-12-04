@@ -1,0 +1,46 @@
+# TMS — local stack: PostgreSQL 17 + API (modular monolith).
+#   docker compose up -d --build     → API on http://localhost:5090 (Swagger: /swagger, ReDoc: /redoc)
+#   docker compose up -d postgres    → only the database (for `dotnet run` from backend/)
+name: tms
+
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: tms
+      POSTGRES_PASSWORD: tms
+      POSTGRES_DB: postgres
+    ports:
+      - "${TMS_PG_PORT:-5440}:5432"
+    volumes:
+      - tms-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tms -d postgres"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      Tenancy__AdminConnectionString: "Host=postgres;Port=5432;Username=tms;Password=tms;Database=postgres"
+      Tenancy__TenantConnectionTemplate: "Host=postgres;Port=5432;Username=tms;Password=tms"
+      Seed__DemoUsersFile: /app/seed/demo-users.json
+      DataProtection__KeysPath: /keys
+      Platform__AdminKey: "${TMS_PLATFORM_KEY:-dev-platform-key}"
+      Platform__AllowDemoReset: "true"
+    ports:
+      - "${TMS_API_PORT:-5090}:8080"
+    volumes:
+      - tms-keys:/keys
+
+volumes:
+  tms-pgdata:
+  tms-keys:

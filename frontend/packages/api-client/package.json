@@ -1,0 +1,30 @@
+{
+  "name": "@tms/api-client",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./mocks/browser": "./src/mocks/browser.ts",
+    "./mocks/node": "./src/mocks/node.ts",
+    "./mocks/handlers": "./src/mocks/handlers.ts"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "generate": "node scripts/generate.mjs"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.108.4"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "msw": "^3.0.8",
+    "orval": "^8.51.0",
+    "react": "^19.3.1",
+    "vite": "^8.4.0"
+  }
+}

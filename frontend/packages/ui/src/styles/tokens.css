@@ -1,0 +1,356 @@
+/*
+ * TMS design tokens.
+ * Values follow the "Elevacija" system (docs/design/elevacija/*.dc.html): Tailwind stone neutrals,
+ * indigo accent, slate rail; status colours rose (urgent), amber (warning), sky (in progress), emerald (done).
+ * Dark values are tuned for WCAG 2.2 AA (text ≥ 4.5:1, UI/graphics ≥ 3:1) —
+ * see packages/ui/src/styles/contrast.test.ts which checks the key pairs.
+ *
+ * Usage in an app stylesheet:
+ *   @import "tailwindcss";
+ *   @import "@tms/ui/styles.css";
+ *   @source "../../../packages/ui/src";
+ */
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+
+  /* "Elevacija" (calm dispatching): stone neutrals, slate rail, one accent; colour means status only. */
+  --bg: #f5f5f4;
+  --surface: #ffffff;
+  --surface-2: #f5f5f4;
+  --surface-sunken: #fafaf9;
+  --border: #e7e5e4;
+  --border-subtle: #f5f5f4;
+  --border-strong: #d6d3d1;
+  --input-border: #8f8883;
+
+  --ink: #1c1917;
+  --ink-2: #44403c;
+  --muted: #57534e;
+  --faint: #78716c;
+  --disabled-bg: #e7e5e4;
+  --disabled-fg: #57534e;
+
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --primary-fg: #ffffff;
+  --link: #4338ca;
+  --link-hover: #3730a3;
+  --primary-ink: #3730a3;
+  --primary-soft: #eef2ff;
+  --primary-border: #c7d2fe;
+  --focus: #4f46e5;
+
+  /* status: flow bar, steps, charts */
+  --status-done: #059669;
+  --status-progress: #0284c7;
+  --status-problem: #d97706;
+  --status-neutral: #d6d3d1;
+  --status-empty: #e7e5e4;
+  --status-empty-border: #78716c;
+
+  --warn: #d97706;
+  --warn-strong: #b45309;
+  --warn-ink: #b45309;
+  --warn-ink-strong: #78350f;
+  --warn-soft: #fffbeb;
+  --warn-soft-2: #fffdf5;
+  --warn-border: #fcd34d;
+
+  --danger: #e11d48;
+  --danger-ink: #be123c;
+  --danger-soft: #fff1f2;
+  --danger-border: #fda4af;
+
+  --success: #059669;
+  --success-ink: #047857;
+  --success-soft: #ecfdf5;
+
+  --info: #0284c7;
+  --info-ink: #0369a1;
+  --info-soft: #f0f9ff;
+
+  /* hatched "draft · not reserved" */
+  --hatch-a: #eef2ff;
+  --hatch-b: #ffffff;
+  --hatch-border: #6366f1;
+  --hatch-bar-a: #6366f1;
+  --hatch-bar-b: #c7d2fe;
+  --hatch-mini-a: #c7d2fe;
+  --hatch-mini-b: #ffffff;
+
+  /* reservation timeline */
+  --res-busy: #a8a29e;
+  --res-absent: #d6d3d1;
+
+  /* charts */
+  --chart-1: #312e81;
+  --chart-2: #4338ca;
+  --chart-3: #4f46e5;
+  --chart-fg: #ffffff;
+  --chart-cost: #d6d3d1;
+
+  /* app rail (always dark slate) */
+  --chrome: #0f172a;
+  --chrome-2: #1e293b;
+  --chrome-border: #334155;
+  --chrome-ink: #cbd5e1;
+  --chrome-muted: #94a3b8;
+  --chrome-strong: #ffffff;
+  --online: #3ccb6a;
+  --online-ink: #b9f0c9;
+  --offline: #94a3b8;
+
+  --tooltip-bg: #1c1917;
+  --tooltip-fg: #ffffff;
+  --shadow-pop: 0 12px 32px rgba(28, 25, 23, 0.16), 0 0 0 1px #e7e5e4;
+  --shadow-drawer: 0 20px 40px -12px rgba(28, 25, 23, 0.25), 0 0 0 1px #e7e5e4;
+  --overlay: rgba(12, 10, 9, 0.3);
+}
+
+.dark {
+  color-scheme: dark;
+
+  --bg: #0c0a09;
+  --surface: #1c1917;
+  --surface-2: #292524;
+  --surface-sunken: #171412;
+  --border: #35302c;
+  --border-subtle: #292524;
+  --border-strong: #57534e;
+  --input-border: #78716c;
+
+  --ink: #f5f5f4;
+  --ink-2: #d6d3d1;
+  --muted: #a8a29e;
+  --faint: #8f8883;
+  --disabled-bg: #292524;
+  --disabled-fg: #a8a29e;
+
+  --primary: #4f46e5;
+  --primary-hover: #5b55ea;
+  --primary-fg: #ffffff;
+  --link: #a5b4fc;
+  --link-hover: #c7d2fe;
+  --primary-ink: #c7d2fe;
+  --primary-soft: #1e1b4b;
+  --primary-border: #3730a3;
+  --focus: #a5b4fc;
+
+  --status-done: #34d399;
+  --status-progress: #38bdf8;
+  --status-problem: #fbbf24;
+  --status-neutral: #57534e;
+  --status-empty: #292524;
+  --status-empty-border: #8f8883;
+
+  --warn: #f59e0b;
+  --warn-strong: #fbbf24;
+  --warn-ink: #fcd34d;
+  --warn-ink-strong: #fde68a;
+  --warn-soft: #2a1e0b;
+  --warn-soft-2: #211808;
+  --warn-border: #7c5410;
+
+  --danger: #fb7185;
+  --danger-ink: #fda4af;
+  --danger-soft: #2f1018;
+  --danger-border: #881337;
+
+  --success: #34d399;
+  --success-ink: #6ee7b7;
+  --success-soft: #062e22;
+
+  --info: #38bdf8;
+  --info-ink: #7dd3fc;
+  --info-soft: #082f49;
+
+  --hatch-a: #1e1b4b;
+  --hatch-b: #1c1917;
+  --hatch-border: #818cf8;
+  --hatch-bar-a: #818cf8;
+  --hatch-bar-b: #312e81;
+  --hatch-mini-a: #4338ca;
+  --hatch-mini-b: #1c1917;
+
+  --res-busy: #8f8883;
+  --res-absent: #57534e;
+
+  --chart-1: #312e81;
+  --chart-2: #3730a3;
+  --chart-3: #6060ee;
+  --chart-fg: #ffffff;
+  --chart-cost: #57534e;
+
+  --chrome: #020617;
+  --chrome-2: #1e293b;
+  --chrome-border: #334155;
+  --chrome-ink: #cbd5e1;
+  --chrome-muted: #94a3b8;
+  --chrome-strong: #ffffff;
+
+  --tooltip-bg: #292524;
+  --tooltip-fg: #f5f5f4;
+  --shadow-pop: 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 0 1px #35302c;
+  --shadow-drawer: 0 20px 40px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px #35302c;
+  --overlay: rgba(0, 0, 0, 0.6);
+}
+
+@theme inline {
+  --font-sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-border: var(--border);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+  --color-input: var(--input-border);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-disabled: var(--disabled-bg);
+  --color-disabled-fg: var(--disabled-fg);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-fg: var(--primary-fg);
+  --color-link: var(--link);
+  --color-link-hover: var(--link-hover);
+  --color-primary-ink: var(--primary-ink);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-border: var(--primary-border);
+  --color-status-done: var(--status-done);
+  --color-status-progress: var(--status-progress);
+  --color-status-problem: var(--status-problem);
+  --color-status-neutral: var(--status-neutral);
+  --color-status-empty: var(--status-empty);
+  --color-status-empty-border: var(--status-empty-border);
+  --color-warn: var(--warn);
+  --color-warn-strong: var(--warn-strong);
+  --color-warn-ink: var(--warn-ink);
+  --color-warn-ink-strong: var(--warn-ink-strong);
+  --color-warn-soft: var(--warn-soft);
+  --color-warn-soft-2: var(--warn-soft-2);
+  --color-warn-border: var(--warn-border);
+  --color-res-busy: var(--res-busy);
+  --color-res-absent: var(--res-absent);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-fg: var(--chart-fg);
+  --color-chrome: var(--chrome);
+  --color-chrome-2: var(--chrome-2);
+  --color-chrome-ink: var(--chrome-ink);
+  --color-chrome-muted: var(--chrome-muted);
+  --color-chrome-strong: var(--chrome-strong);
+  --color-online: var(--online);
+  --color-online-ink: var(--online-ink);
+  --color-offline: var(--offline);
+  --color-tooltip: var(--tooltip-bg);
+  --color-tooltip-fg: var(--tooltip-fg);
+  --color-overlay: var(--overlay);
+  --shadow-pop: var(--shadow-pop);
+  --color-ink-2: var(--ink-2);
+  --color-danger: var(--danger);
+  --color-danger-ink: var(--danger-ink);
+  --color-danger-soft: var(--danger-soft);
+  --color-danger-border: var(--danger-border);
+  --color-success: var(--success);
+  --color-success-ink: var(--success-ink);
+  --color-success-soft: var(--success-soft);
+  --color-info: var(--info);
+  --color-info-ink: var(--info-ink);
+  --color-info-soft: var(--info-soft);
+  --color-chart-cost: var(--chart-cost);
+  --color-chrome-border: var(--chrome-border);
+  --shadow-drawer: var(--shadow-drawer);
+}
+
+@layer base {
+  html {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 20px;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+  }
+  a {
+    color: var(--link);
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--link-hover);
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+  input,
+  textarea,
+  select {
+    color: var(--ink);
+    background: var(--surface);
+  }
+  ::placeholder {
+    color: var(--faint);
+  }
+}
+
+@layer utilities {
+  .hatch-banner {
+    background: repeating-linear-gradient(135deg, var(--hatch-a) 0 10px, var(--hatch-b) 10px 20px);
+  }
+  .hatch-bar {
+    background: repeating-linear-gradient(135deg, var(--hatch-bar-a) 0 4px, var(--hatch-bar-b) 4px 8px);
+  }
+  .hatch-mini {
+    background: repeating-linear-gradient(45deg, var(--hatch-mini-a) 0 4px, var(--hatch-mini-b) 4px 8px);
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  .font-display {
+    letter-spacing: -0.02em;
+  }
+  /* business identifiers (order / trip / invoice numbers) */
+  .id-mono {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  /* section label: small caps-like heading */
+  .label-caps {
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

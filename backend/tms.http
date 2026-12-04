@@ -1,0 +1,55 @@
+# TMS API — sample requests (VS Code REST Client / JetBrains HTTP client).
+# Writes need the antiforgery token: run the first request, copy `token` into @xsrf, then log in and use the
+# `antiforgeryToken` from the login response (the token changes after login).
+@api = http://localhost:5090
+@xsrf = paste-token-here
+
+### 1. Antiforgery token
+GET {{api}}/api/auth/antiforgery
+
+### 2. Login (dispečer)
+POST {{api}}/api/auth/login
+Content-Type: application/json
+X-XSRF-TOKEN: {{xsrf}}
+
+{ "email": "ana.markovic@primer.example", "password": "Demo123!" }
+
+### 3. Me
+GET {{api}}/api/auth/me
+
+### 4. Radni pregled — "Traži radnju"
+GET {{api}}/api/work-overview
+
+### 5. Moji aktivni nalozi (traka toka)
+GET {{api}}/api/reporting/my-orders?scope=team
+
+### 6. Nalog N-2026-0184
+GET {{api}}/api/orders/by-number/N-2026-0184
+
+### 7. Planer: roba za planiranje + ture za 2.12.
+GET {{api}}/api/planning/legs
+###
+GET {{api}}/api/trips?date=2026-12-02
+
+### 8. Tura T-0415 (nacrt sa 3 problema)
+GET {{api}}/api/trips/01937a00-0000-7000-8000-000000000603
+
+### 9. Potvrdi plan (409 plan_conflict dok se problemi ne reše) — version iz prethodnog odgovora
+POST {{api}}/api/trips/01937a00-0000-7000-8000-000000000603/plan/confirm
+Content-Type: application/json
+X-XSRF-TOKEN: {{xsrf}}
+Idempotency-Key: 6c1d6d2c-0001-4c4d-9f43-confirm-0415
+
+{ "version": 0, "reason": "Zamena vozila" }
+
+### 10. Finansijski sažetak naloga (računovođa / menadžer)
+GET {{api}}/api/finance/orders/01937a00-0000-7000-8000-000000000501/summary
+
+### 11. Konačna faktura — nacrt i preduslovi
+GET {{api}}/api/invoices/final-preview?orderId=01937a00-0000-7000-8000-000000000501
+
+### 12. Vozač: moje ture (login as milos.petrovic@primer.example)
+GET {{api}}/api/driver/trips
+
+### 13. Ctrl+K pretraga
+GET {{api}}/api/search?q=BG-123

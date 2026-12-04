@@ -1,0 +1,146 @@
+{
+  "online": "Online",
+  "offline": {
+    "short": "Offline",
+    "banner": "No internet — actions aren't being sent",
+    "actionsDisabled": "No internet. The button works again as soon as you're back online; nothing is sent automatically."
+  },
+  "stopOf": "Stop {{index}} of {{count}}",
+  "backToTrips": "Back to my trips",
+  "help": "Help: call dispatch",
+  "settings": "Settings",
+  "logout": "Sign out",
+  "loggedOut": "Signed out",
+  "pallets_one": "{{count}} pallet",
+  "pallets_other": "{{count}} pallets",
+  "day": {
+    "today": "Today",
+    "tomorrow": "tomorrow"
+  },
+  "kind": {
+    "loading": "Loading",
+    "unloading": "Unloading",
+    "transshipment": "Transshipment",
+    "other": "Stop"
+  },
+  "reasons": {
+    "carrierReplaced": "carrier replaced for the second leg",
+    "stopAdded": "stop added",
+    "timeChanged": "time changed"
+  },
+  "stopStatus": {
+    "done": "done",
+    "current": "now",
+    "pending": "next"
+  },
+  "docTypes": {
+    "CMR": "CMR",
+    "POD": "POD",
+    "receipt": "Receipt",
+    "damage": "Damage"
+  },
+  "trips": {
+    "title": "My trips",
+    "planChanged": "Trip {{trip}} plan has changed",
+    "planChangedBody": "Version {{version}}: {{reason}}. Review and confirm.",
+    "todayInProgress": "TODAY · IN PROGRESS",
+    "next": "Next:",
+    "onBoard_one": "{{count}} pallet on board",
+    "onBoard_other": "{{count}} pallets on board",
+    "reviewPlan": "Review and confirm plan",
+    "openNextStop": "Open next stop",
+    "noCurrent": "No trip in progress today",
+    "noCurrentBody": "A new trip shows up here as soon as dispatch confirms it.",
+    "upcoming": "Upcoming",
+    "noUpcoming": "No upcoming trips.",
+    "recent": "Last 7 days",
+    "completed": "Completed",
+    "documentsSent_one": "{{count}} document sent",
+    "documentsSent_other": "{{count}} documents sent",
+    "stops_one": "{{count}} stop",
+    "stops_other": "{{count}} stops"
+  },
+  "trip": {
+    "title": "Trip {{trip}}",
+    "stopsLabel": "Stops on this trip",
+    "acknowledge": "Confirm trip review",
+    "acknowledgeHint": "You confirm you've seen version {{version}}.",
+    "acknowledged": "Review confirmed · version {{version}}",
+    "allDone": "All stops are completed."
+  },
+  "send": {
+    "sending": "Sending…",
+    "retry": "Try again",
+    "retryAction": "Try again: {{action}}",
+    "received": "Received",
+    "notSentTitle": "Not sent",
+    "notSentBody": "No connection to the server. Try again — the same request won't be recorded twice.",
+    "notSentInline": "Not sent — no connection. Try again."
+  },
+  "events": {
+    "arrived": {
+      "action": "Report arrival",
+      "done": "Arrival reported",
+      "step": "report arrival"
+    },
+    "loadingCompleted": {
+      "action": "Report loading done",
+      "done": "Loading reported",
+      "step": "report loading done"
+    },
+    "unloadingCompleted": {
+      "action": "Report unloading done",
+      "done": "Unloading reported",
+      "step": "report unloading done"
+    },
+    "departed": {
+      "action": "Report departure",
+      "done": "Departure reported",
+      "step": "report departure"
+    }
+  },
+  "stop": {
+    "contact": "Contact: {{name}} · ramp {{ramp}}",
+    "navigate": "Navigate",
+    "callDispatcher": "Call dispatch",
+    "cargo": "Cargo",
+    "weightUnknown": "weight unknown",
+    "order": "Order {{order}}",
+    "handover": "hand over to trip {{trip}}",
+    "instructions": "Instructions",
+    "reportLabel": "Send a document or report a problem",
+    "document": "Document",
+    "documentHint": "CMR, POD",
+    "docSent": "{{type}} sent ✓",
+    "problem": "Problem",
+    "problemHint": "shortage, damage",
+    "receipt": "Receipt",
+    "receiptHint": "fuel, tolls",
+    "nextStep": "Next step: {{step}}",
+    "lastStep": "Last step at this stop",
+    "completed": "Stop completed · back to trip",
+    "backToTrip": "Back to trip"
+  },
+  "doc": {
+    "title": "Send document",
+    "takePhoto": "Photograph document",
+    "takePhotoHint": "Opens the phone camera",
+    "retake": "Retake photo",
+    "previewAlt": "Photo preview: {{type}}",
+    "photoMeta": "Photo · {{size}} MB",
+    "photoFirst": "Take a photo of the document first.",
+    "type": "Document type",
+    "note": "Note (optional)",
+    "notePlaceholder": "e.g. Signed by recipient, no damage",
+    "afterTitle": "What happens after sending",
+    "afterBefore": "Sending… →",
+    "afterReceived": "Received",
+    "afterAfter": "only once the server confirms. Without a connection it says “Not sent” and you can try again.",
+    "send": "Send {{type}}",
+    "sendHint": "Check the document is readable before sending.",
+    "sendingHint": "Don't close the app until it says “Received”.",
+    "received": "{{type}} received",
+    "receivedBody": "The server confirmed receipt. Dispatch will review the document.",
+    "backToStop": "Back to stop"
+  }
+}

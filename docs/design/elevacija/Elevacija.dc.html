@@ -1,0 +1,850 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<title>Transport — elevacija</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+/* Mirni dispečing — Tailwind tokens: stone neutrals, slate rail, one accent, color = status only */
+body{margin:0;background:#f5f5f4;color:#1c1917;font-family:Inter,system-ui,sans-serif;font-size:14px;line-height:20px;-webkit-font-smoothing:antialiased}
+*,*::before,*::after{box-sizing:border-box}
+a{color:#4338ca}a:hover{color:#3730a3}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.id{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:12.5px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+.tn{font-variant-numeric:tabular-nums}
+.ell{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* rail */
+.nav{display:flex;align-items:center;gap:10px;width:100%;height:34px;padding:0 10px;border:0;border-radius:8px;background:transparent;color:#cbd5e1;font-weight:500;text-align:left;cursor:pointer;transition:background-color .15s,color .15s}
+.nav:hover{background:#1e293b;color:#fff}
+.nav svg{flex:none;color:#94a3b8}
+.nav.on{background:#1e293b;color:#fff;box-shadow:inset 0 0 0 1px #334155}
+.nav.on svg{color:#fff}
+.nbadge{margin-left:auto;font-size:11px;line-height:18px;font-weight:600;padding:0 7px;border-radius:9px;background:#334155;color:#e2e8f0}
+.nbadge.hot{background:#e11d48;color:#fff}
+/* controls */
+.btn{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 14px;border:1px solid #e7e5e4;border-radius:8px;background:#fff;color:#1c1917;font-weight:500;cursor:pointer;white-space:nowrap;transition:background-color .15s}
+.btn:hover{background:#fafaf9}
+.btn svg{color:#57534e;flex:none}
+.btn-p{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 14px;border:0;border-radius:8px;background:var(--acc);color:#fff;font-weight:600;cursor:pointer;white-space:nowrap;box-shadow:0 1px 2px #0000001a}
+.btn-p:hover{filter:brightness(.92)}
+.btn-s{display:inline-flex;align-items:center;height:32px;padding:0 12px;border:1px solid #e7e5e4;border-radius:8px;background:#fff;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
+.btn-s:hover{border-color:#d6d3d1;background:#fafaf9}
+.field{height:36px;border:1px solid #e7e5e4;border-radius:8px;background:#fff;padding:0 12px}
+.field:hover{border-color:#d6d3d1}
+.tab{position:relative;display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 2px;border:0;background:transparent;color:#57534e;font-weight:500;cursor:pointer}
+.tab:hover{color:#1c1917}
+.tab.on{color:#1c1917;font-weight:600}
+.tab.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;border-radius:2px;background:var(--acc)}
+.cnt{font-size:12px;line-height:18px;padding:0 7px;border-radius:9px;background:#f5f5f4;color:#57534e;font-weight:600}
+.tab.on .cnt{background:var(--acc-tint);color:var(--acc)}
+.seg{display:inline-flex;padding:3px;border-radius:9px;background:#f5f5f4;gap:2px}
+.seg button{height:30px;padding:0 12px;border:0;border-radius:6px;background:transparent;color:#57534e;font-weight:500;cursor:pointer}
+.seg button.on{background:#fff;color:#1c1917;font-weight:600;box-shadow:0 1px 2px #0000001a}
+/* surfaces */
+.card{background:#fff;border:1px solid #e7e5e4;border-radius:12px}
+.lbl{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#57534e}
+/* status pills: colour means status, nothing else */
+.pill{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px;border-radius:12px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.pill i{width:6px;height:6px;border-radius:3px;background:currentColor;display:inline-block}
+.p-n{background:#f5f5f4;color:#57534e}
+.p-a{background:#f0f9ff;color:#0369a1}
+.p-d{background:#ecfdf5;color:#047857}
+.p-x{background:#f5f5f4;color:#78716c;text-decoration:line-through}
+.p-hot{background:#fff1f2;color:#be123c}
+.p-warn{background:#fffbeb;color:#b45309}
+.t-hot{color:#be123c}.t-warn{color:#b45309}.t-mut{color:#57534e}
+/* tables */
+.tbl{width:100%;border-collapse:separate;border-spacing:0;min-width:980px}
+.tbl th{position:sticky;top:0;background:#fafaf9;text-align:left;font-size:12px;font-weight:600;color:#57534e;padding:10px 14px;border-bottom:1px solid #e7e5e4;white-space:nowrap}
+.tbl td{padding:var(--rowpad) 14px;border-bottom:1px solid #f5f5f4;vertical-align:middle}
+.tbl tr.row{cursor:pointer;transition:background-color .12s}
+.tbl tr.row:hover td{background:#fafaf9}
+.tbl tr.row.sel td{background:var(--acc-tint)}
+.rowbtn{display:block;width:100%;padding:0;border:0;background:transparent;text-align:left;cursor:pointer}
+.steps{display:flex;gap:3px;margin-top:6px}
+.steps span{width:18px;height:4px;border-radius:2px;background:#e7e5e4}
+.steps span.f{background:#0284c7}
+.steps span.fd{background:#059669}
+.chip{display:inline-flex;align-items:center;height:22px;padding:0 7px;border-radius:6px;background:#f5f5f4;color:#44403c}
+/* attention list */
+.att{display:grid;grid-template-columns:84px minmax(0,1fr) auto auto;align-items:center;gap:16px;padding:14px 20px;border-top:1px solid #f5f5f4}
+.att:first-child{border-top:0}
+@media (max-width:760px){.att{grid-template-columns:minmax(0,1fr);gap:8px}}
+/* drawer */
+.backdrop{position:fixed;inset:0;border:0;background:#0c0a0933;z-index:40;cursor:default}
+.drawer{position:fixed;top:8px;right:8px;bottom:8px;width:min(480px,calc(100% - 16px));background:#fff;border-radius:14px;box-shadow:0 20px 40px -12px #1c191740,0 0 0 1px #e7e5e4;z-index:41;display:flex;flex-direction:column;overflow:hidden}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:0;border-radius:8px;background:transparent;color:#57534e;cursor:pointer}
+.icon-btn:hover{background:#f5f5f4;color:#1c1917}
+.kv{display:grid;grid-template-columns:120px minmax(0,1fr);gap:8px 12px;font-size:13.5px}
+.kv dt{color:#57534e}.kv dd{margin:0}
+.stp{display:flex;flex-direction:column;align-items:flex-start;gap:6px;flex:1;min-width:0}
+.stp b{display:block;width:100%;height:4px;border-radius:2px;background:#e7e5e4}
+.stp.f b{background:#0284c7}.stp.fd b{background:#059669}
+.stp span{font-size:12px;color:#57534e;font-weight:500}
+.stp.cur span{color:#1c1917;font-weight:600}
+/* agent */
+.ag-av{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:var(--acc-tint);color:var(--acc);flex:none}
+.ubub{align-self:flex-end;max-width:80%;padding:10px 14px;border-radius:14px 14px 4px 14px;background:#1c1917;color:#fafaf9;white-space:pre-line;font-size:14px;line-height:21px}
+.qchip{display:inline-flex;align-items:center;height:36px;padding:0 14px;border:1px solid #e7e5e4;border-radius:18px;background:#fff;font-weight:500;cursor:pointer;transition:border-color .15s,background-color .15s}
+.qchip:hover{border-color:var(--acc);background:var(--acc-tint)}
+.quote{padding:10px 14px;border-radius:10px;background:#fffbeb;color:#78350f;font-size:13.5px}
+.ocard{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border:1px solid #e7e5e4;border-radius:12px;background:#fff}
+.kvbox{display:grid;grid-template-columns:150px minmax(0,1fr);gap:0;border:1px solid #e7e5e4;border-radius:12px;background:#fff;font-size:13.5px;overflow:hidden}
+.kvbox span{display:block;padding:8px 14px;border-top:1px solid #f5f5f4}
+.kvbox span:nth-child(-n+2){border-top:0}
+.composer{display:flex;align-items:flex-end;gap:8px;padding:8px 8px 8px 14px;border:1px solid #d6d3d1;border-radius:14px;background:#fff;box-shadow:0 1px 2px #0000000d}
+.composer:focus-within{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-tint)}
+.composer textarea{flex:1;min-height:44px;max-height:180px;border:0;outline:0;resize:none;padding:10px 0;background:transparent;line-height:21px}
+.dots{display:inline-flex;gap:4px}.dots i{width:6px;height:6px;border-radius:3px;background:#a8a29e;animation:dp 1s infinite ease-in-out}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes dp{0%,80%,100%{opacity:.3}40%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.dots i{animation:none}}
+</style>
+</helmet>
+
+<div style="--acc: {{accent}}; --acc-tint: {{accentTint}}; --rowpad: {{rowPad}}; display: flex; flex-wrap: wrap; align-items: stretch; min-height: 100vh; background: #f5f5f4">
+
+<!-- ============ RAIL ============ -->
+<aside style="flex: 1 1 232px; max-width: 100%; background: #0f172a; color: #e2e8f0; display: flex; flex-direction: column; gap: 16px; padding: 16px 12px">
+<div style="display: flex; align-items: center; gap: 10px; padding: 2px 6px">
+<span aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 9px; background: {{accent}}; color: #fff; flex: none"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"></path></svg></span>
+<span style="display: flex; flex-direction: column; min-width: 0">
+<span style="font-size: 15px; line-height: 20px; font-weight: 700; color: #fff; letter-spacing: -0.01em">Transport</span>
+<span class="ell" style="font-size: 12px; line-height: 16px; color: #94a3b8">Morava Logistika d.o.o.</span>
+</span>
+</div>
+
+<button type="button" class="nav" style="background: #1e293b; box-shadow: inset 0 0 0 1px #334155; color: #94a3b8">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-4.3-4.3"></path></svg>
+<span style="flex: 1">Pretraga i skok…</span>
+<span style="font-size: 11px; font-weight: 600; padding: 1px 6px; border-radius: 5px; background: #0f172a; color: #94a3b8">⌘K</span>
+</button>
+
+<nav aria-label="Glavna navigacija" style="display: flex; flex-direction: column; gap: 18px; flex: 1">
+<sc-for list="{{nav}}" as="g" hint-placeholder-count="5">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<div style="font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #94a3b8; padding: 0 10px 6px">{{g.label}}</div>
+<sc-for list="{{g.items}}" as="it" hint-placeholder-count="3">
+<button type="button" class="{{it.cls}}" aria-current="{{it.current}}" onClick="{{it.click}}">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{it.icon}}"></path></svg>
+<span class="ell">{{it.label}}</span>
+<sc-if value="{{it.hasBadge}}" hint-placeholder-val="{{ false }}"><span class="{{it.badgeCls}}">{{it.badge}}</span></sc-if>
+</button>
+</sc-for>
+</div>
+</sc-for>
+</nav>
+
+<div style="display: flex; flex-direction: column; gap: 2px; border-top: 1px solid #1e293b; padding-top: 12px">
+<button type="button" class="nav" onClick="{{goOther.izv}}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M8 17v-6M13 17V7M18 17v-4"></path></svg><span>Izveštaji</span></button>
+<button type="button" class="nav" onClick="{{goOther.pod}}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"></path></svg><span>Podešavanja</span></button>
+<div style="display: flex; align-items: center; gap: 10px; padding: 10px 8px 2px">
+<span aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 16px; background: #334155; color: #fff; font-size: 12px; font-weight: 600; flex: none">VT</span>
+<span style="display: flex; flex-direction: column; min-width: 0"><span class="ell" style="font-weight: 600; color: #fff">Vladimir Tomić</span><span class="ell" style="font-size: 12px; color: #94a3b8">Glavni administrator</span></span>
+</div>
+</div>
+</aside>
+
+<!-- ============ MAIN ============ -->
+<main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+
+<!-- ===== DANAS ===== -->
+<sc-if value="{{isDanas}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 24px; padding: 28px 32px 48px; max-width: 1400px; width: 100%">
+<header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h1 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 600; letter-spacing: -0.02em">Danas</h1>
+<p style="margin: 0; color: #57534e">Utorak, 17. novembar 2026 · stanje u 09:40 · cela firma</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<div class="seg" role="group" aria-label="Period"><sc-for list="{{periods}}" as="p" hint-placeholder-count="3"><button type="button" class="{{p.cls}}" aria-pressed="{{p.on}}" onClick="{{p.pick}}">{{p.label}}</button></sc-for></div>
+<button type="button" class="btn" onClick="{{askFrom.danas}}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path></svg>Pitaj agenta</button>
+<button type="button" class="btn-p" onClick="{{goNalozi}}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>Novi nalog</button>
+</div>
+</header>
+
+<section class="card" aria-labelledby="att-h" style="overflow: hidden">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; border-bottom: 1px solid #f5f5f4">
+<h2 id="att-h" style="margin: 0; font-size: 16px; line-height: 22px; font-weight: 600">Zahteva tvoju pažnju <span class="tn" style="color: #57534e; font-weight: 500">· 5 od 27</span></h2>
+<a href="#" style="font-weight: 600; font-size: 13.5px; text-decoration: none">Svi alarmi →</a>
+</div>
+<div>
+<sc-for list="{{attention}}" as="a" hint-placeholder-count="5">
+<div class="att">
+<span class="{{a.pillCls}}"><i></i>{{a.sev}}</span>
+<div style="min-width: 0">
+<div style="font-weight: 600">{{a.title}} <span class="id" style="color: #57534e">{{a.ref}}</span></div>
+<div class="ell" style="color: #57534e; font-size: 13.5px">{{a.ctx}}</div>
+</div>
+<span class="{{a.dueCls}}" style="font-weight: 600; font-size: 13.5px; white-space: nowrap">{{a.due}}</span>
+<button type="button" class="btn-s">{{a.action}}</button>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section aria-label="Ključni pokazatelji za novembar" class="card" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); overflow: hidden">
+<sc-for list="{{kpis}}" as="k" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 18px 20px; border-right: 1px solid #f5f5f4">
+<span class="lbl">{{k.label}}</span>
+<span class="tn" style="font-size: 28px; line-height: 34px; font-weight: 600; letter-spacing: -0.02em">{{k.value}}</span>
+<span class="{{k.subCls}}" style="font-size: 13px">{{k.sub}}</span>
+</div>
+</sc-for>
+</section>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 24px; align-items: start">
+<section class="card" aria-labelledby="td-h" style="overflow: hidden">
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-bottom: 1px solid #f5f5f4">
+<h2 id="td-h" style="margin: 0; font-size: 16px; font-weight: 600">Ture danas <span class="tn" style="color: #57534e; font-weight: 500">· 7</span></h2>
+<button type="button" class="btn-s" onClick="{{goTure}}">Sve ture</button>
+</div>
+<sc-for list="{{todayTours}}" as="t" hint-placeholder-count="7">
+<div style="display: grid; grid-template-columns: 64px minmax(0,1fr) auto; gap: 14px; align-items: center; padding: 12px 20px; border-top: 1px solid #f5f5f4">
+<span class="tn" style="font-weight: 600; color: #44403c">{{t.when}}</span>
+<div style="min-width: 0">
+<div style="display: flex; align-items: center; gap: 8px; min-width: 0"><span class="id">{{t.id}}</span><span class="ell" style="font-weight: 500">{{t.route}}</span></div>
+<div class="{{t.nowCls}}" style="font-size: 13px">{{t.now}}</div>
+</div>
+<span class="{{t.pillCls}}"><i></i>{{t.status}}</span>
+</div>
+</sc-for>
+</section>
+
+<section class="card" aria-labelledby="wk-h" style="padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h2 id="wk-h" style="margin: 0; font-size: 16px; font-weight: 600">Nedelja 16.–22.11. nosi 77 % prihoda meseca</h2>
+<p style="margin: 0; color: #57534e; font-size: 13px">Raspoređeni prihod i troškovi tura po nedelji početka ture</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 18px">
+<sc-for list="{{weeks}}" as="w" hint-placeholder-count="3">
+<div style="display: grid; grid-template-columns: 84px minmax(0,1fr); gap: 12px; align-items: center">
+<span class="tn" style="font-size: 13px; color: #44403c; font-weight: 500">{{w.label}}</span>
+<div style="display: flex; flex-direction: column; gap: 5px">
+<div style="display: flex; align-items: center; gap: 8px"><span style="height: 12px; border-radius: 3px; background: {{accent}}; width: {{w.revW}}"></span><span class="tn" style="font-size: 12.5px; font-weight: 600">{{w.rev}}</span></div>
+<div style="display: flex; align-items: center; gap: 8px"><span style="height: 12px; border-radius: 3px; background: #d6d3d1; width: {{w.costW}}"></span><span class="tn" style="font-size: 12.5px; color: #57534e">{{w.cost}}</span></div>
+</div>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; font-size: 12.5px; color: #57534e; border-top: 1px solid #f5f5f4; padding-top: 12px">
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 2px; background: {{accent}}"></span>Prihod</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 2px; background: #d6d3d1"></span>Troškovi (stvarni, inače planirani)</span>
+<span>23.–30.11.: još nema tura</span>
+</div>
+</section>
+</div>
+</div>
+</sc-if>
+
+<!-- ===== NALOZI ===== -->
+<sc-if value="{{isNalozi}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 0; padding: 28px 32px 48px; max-width: 1400px; width: 100%">
+<header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; padding-bottom: 8px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h1 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 600; letter-spacing: -0.02em">Nalozi</h1>
+<p class="tn" style="margin: 0; color: #57534e">Novembar 2026 · po datumu utovara · {{N.summary}}</p>
+</div>
+<div style="display: flex; gap: 8px">
+<button type="button" class="btn" onClick="{{askFrom.nalozi}}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path></svg>Pitaj agenta</button>
+<button type="button" class="btn-p"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>Novi nalog</button>
+</div>
+</header>
+
+<div role="tablist" aria-label="Prikazi naloga" style="display: flex; flex-wrap: wrap; gap: 24px; border-bottom: 1px solid #e7e5e4">
+<sc-for list="{{N.views}}" as="v" hint-placeholder-count="5">
+<button type="button" role="tab" class="{{v.cls}}" aria-selected="{{v.on}}" onClick="{{v.pick}}">{{v.label}}<span class="cnt tn">{{v.count}}</span></button>
+</sc-for>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 16px 0">
+<div style="position: relative; flex: 1 1 260px; max-width: 380px">
+<label class="sr" for="nq">Pretraga naloga</label>
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#78716c" stroke-width="2" stroke-linecap="round" style="position: absolute; left: 12px; top: 10px"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-4.3-4.3"></path></svg>
+<input id="nq" class="field" type="search" autocomplete="off" placeholder="Nalog, klijent, grad, tura…" value="{{N.q}}" onChange="{{N.onQ}}" style="width: 100%; padding-left: 36px">
+</div>
+<label class="sr" for="np">Period</label>
+<select id="np" class="field"><option>Novembar 2026</option><option>Ova nedelja</option><option>Danas</option></select>
+<button type="button" class="btn"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 5h18l-7 8v6l-4 2v-8z"></path></svg>Filteri</button>
+<span style="flex: 1"></span>
+<button type="button" class="btn"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4h18v16H3zM9 4v16M15 4v16"></path></svg>Kolone</button>
+</div>
+
+<div class="card" style="overflow-x: auto">
+<table class="tbl">
+<caption class="sr">Lista naloga</caption>
+<thead><tr><th scope="col">Nalog · klijent</th><th scope="col">Relacija</th><th scope="col">Utovar → istovar</th><th scope="col">Status</th><th scope="col">Izvršenje</th><th scope="col">Problem</th><th scope="col" style="text-align: right">Prodaja</th></tr></thead>
+<tbody>
+<sc-for list="{{N.rows}}" as="r" hint-placeholder-count="10">
+<tr class="{{r.cls}}" onClick="{{r.open}}">
+<td><button type="button" class="rowbtn" onClick="{{r.open}}" aria-label="Otvori nalog {{r.id}}"><span class="id" style="display: block">{{r.id}}</span><span class="ell" style="display: block; font-size: 13px; color: #57534e; max-width: 190px">{{r.client}}</span></button></td>
+<td><div style="font-weight: 500; white-space: nowrap">{{r.from}} → {{r.to}}</div><div class="tn" style="font-size: 12.5px; color: #57534e; white-space: nowrap">{{r.cc}} · {{r.km}} km</div></td>
+<td class="tn" style="white-space: nowrap"><div class="{{r.ldCls}}">{{r.ld}}</div><div class="{{r.udCls}}" style="font-size: 13px">→ {{r.ud}}</div></td>
+<td><span class="{{r.pillCls}}"><i></i>{{r.statusLabel}}</span><div class="steps" aria-label="Faza: {{r.phase}}"><sc-for list="{{r.steps}}" as="s" hint-placeholder-count="4"><span class="{{s.cls}}"></span></sc-for></div></td>
+<td style="max-width: 220px"><div class="ell"><sc-if value="{{r.hasTour}}" hint-placeholder-val="{{ true }}"><span class="id" style="margin-right: 6px">{{r.tour}}</span></sc-if><span class="{{r.execCls}}">{{r.exec}}</span></div><div class="ell" style="font-size: 12.5px; color: #57534e">Dokumenta {{r.docs}}</div></td>
+<td style="max-width: 260px"><sc-if value="{{r.hasProb}}" hint-placeholder-val="{{ false }}"><div class="{{r.probCls}}" style="display: flex; gap: 6px; align-items: flex-start; font-weight: 600; font-size: 13.5px; line-height: 18px"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 2px"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path></svg><span>{{r.prob}}</span></div></sc-if><sc-if value="{{r.noProb}}" hint-placeholder-val="{{ true }}"><span style="color: #a8a29e">—</span></sc-if></td>
+<td class="tn" style="text-align: right; font-weight: 600; white-space: nowrap">{{r.sale}}</td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+<sc-if value="{{N.empty}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="padding: 48px 20px; text-align: center; color: #57534e"><div style="font-weight: 600; color: #1c1917">Nema naloga za ovu pretragu</div><div style="font-size: 13.5px">Proveri naziv ili pretraži po broju naloga, gradu ili turi.</div></div>
+</sc-if>
+</div>
+<p class="tn" style="margin: 12px 2px 0; font-size: 13px; color: #57534e">{{N.footer}}</p>
+</div>
+</sc-if>
+
+<!-- ===== TURE ===== -->
+<sc-if value="{{isTure}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; padding: 28px 32px 48px; max-width: 1400px; width: 100%">
+<header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; padding-bottom: 8px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h1 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 600; letter-spacing: -0.02em">Ture</h1>
+<p style="margin: 0; color: #57534e">Novembar 2026 · po početku ture</p>
+</div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<div class="seg" role="group" aria-label="Vrsta ture"><sc-for list="{{T.kinds}}" as="k" hint-placeholder-count="3"><button type="button" class="{{k.cls}}" aria-pressed="{{k.on}}" onClick="{{k.pick}}">{{k.label}}</button></sc-for></div>
+<button type="button" class="btn" onClick="{{askFrom.ture}}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path></svg>Pitaj agenta</button>
+<button type="button" class="btn-p"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>Nova tura</button>
+</div>
+</header>
+<div role="tablist" aria-label="Prikazi tura" style="display: flex; flex-wrap: wrap; gap: 24px; border-bottom: 1px solid #e7e5e4; margin-bottom: 16px">
+<sc-for list="{{T.views}}" as="v" hint-placeholder-count="4">
+<button type="button" role="tab" class="{{v.cls}}" aria-selected="{{v.on}}" onClick="{{v.pick}}">{{v.label}}<span class="cnt tn">{{v.count}}</span></button>
+</sc-for>
+</div>
+<div class="card" style="overflow-x: auto">
+<table class="tbl">
+<caption class="sr">Lista tura</caption>
+<thead><tr><th scope="col">Tura</th><th scope="col">Status</th><th scope="col">Sada · sledeće</th><th scope="col">Ruta · plan</th><th scope="col">Izvršilac</th><th scope="col">Nalozi</th><th scope="col">Problem</th></tr></thead>
+<tbody>
+<sc-for list="{{T.rows}}" as="t" hint-placeholder-count="10">
+<tr class="row">
+<td><span class="id">{{t.id}}</span><div style="font-size: 12.5px; color: #57534e">{{t.kindLabel}}</div></td>
+<td><span class="{{t.pillCls}}"><i></i>{{t.status}}</span></td>
+<td style="max-width: 240px"><div class="ell" style="font-weight: 500">{{t.now}}</div><div class="ell" style="font-size: 12.5px; color: #57534e">{{t.next}}</div></td>
+<td style="white-space: nowrap"><div style="font-weight: 500">{{t.route}}</div><div class="tn" style="font-size: 12.5px; color: #57534e">{{t.plan}}</div></td>
+<td style="max-width: 200px"><div class="{{t.execCls}}" style="font-weight: 500">{{t.exec}}</div><div class="ell" style="font-size: 12.5px; color: #57534e">{{t.veh}}</div></td>
+<td><div style="display: flex; gap: 4px; flex-wrap: wrap"><sc-for list="{{t.orders}}" as="o" hint-placeholder-count="1"><span class="chip id">{{o}}</span></sc-for></div></td>
+<td style="max-width: 240px"><sc-if value="{{t.hasProb}}" hint-placeholder-val="{{ false }}"><span class="{{t.probCls}}" style="font-weight: 600; font-size: 13.5px">{{t.prob}}</span></sc-if><sc-if value="{{t.noProb}}" hint-placeholder-val="{{ true }}"><span style="color: #a8a29e">—</span></sc-if></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</div>
+</sc-if>
+
+<!-- ===== AI AGENT ===== -->
+<sc-if value="{{isAgent}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; min-height: 100vh">
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 32px; border-bottom: 1px solid #e7e5e4; background: #f5f5f4">
+<div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
+<sc-if value="{{A.hasBack}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn" onClick="{{A.back}}" style="height: 32px; padding: 0 10px"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"></path></svg>{{A.backLabel}}</button></sc-if>
+<h1 style="margin: 0; font-size: 22px; line-height: 28px; font-weight: 600; letter-spacing: -0.02em">AI agent</h1>
+<span class="pill p-n" style="font-weight: 500">Demo · simulirani odgovori</span>
+</div>
+<button type="button" class="btn" onClick="{{A.reset}}"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>Novi razgovor</button>
+</header>
+
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; padding: 24px 32px">
+<div aria-live="polite" style="width: 100%; max-width: 760px; display: flex; flex-direction: column; gap: 22px">
+
+<sc-if value="{{A.empty}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; padding: 72px 0 24px">
+<span class="ag-av" aria-hidden="true" style="width: 48px; height: 48px; border-radius: 14px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path></svg></span>
+<h2 style="margin: 0; font-size: 22px; line-height: 28px; font-weight: 600; letter-spacing: -0.01em">Kako mogu da pomognem?</h2>
+<p style="margin: 0; max-width: 520px; color: #57534e">Odgovaram iz podataka kojima imaš pristup (opseg: cela firma). Pitaj za ture, naloge i upite po broju, ili mi nalepi poruku klijenta pa ću zavesti upit.</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding-top: 6px">
+<sc-for list="{{A.starters}}" as="c" hint-placeholder-count="3"><button type="button" class="qchip" onClick="{{c.pick}}">{{c.label}}</button></sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-for list="{{A.msgs}}" as="m" hint-placeholder-count="2">
+<sc-if value="{{m.isUser}}" hint-placeholder-val="{{ true }}"><div class="ubub">{{m.text}}</div></sc-if>
+<sc-if value="{{m.isAgent}}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 12px; align-items: start">
+<span class="ag-av" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path></svg></span>
+<div style="display: flex; flex-direction: column; gap: 10px; min-width: 0; padding-top: 3px">
+<sc-for list="{{m.blocks}}" as="b" hint-placeholder-count="2">
+<sc-if value="{{b.isText}}" hint-placeholder-val="{{ true }}"><p style="margin: 0; line-height: 22px; white-space: pre-line">{{b.s}}</p></sc-if>
+<sc-if value="{{b.isQuote}}" hint-placeholder-val="{{ false }}"><div class="quote">„{{b.s}}“</div></sc-if>
+<sc-if value="{{b.isNote}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 13px; color: #57534e">{{b.s}}</p></sc-if>
+<sc-if value="{{b.isCard}}" hint-placeholder-val="{{ false }}">
+<div class="ocard">
+<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
+<span class="lbl" style="font-size: 11px">{{b.label}}</span><span class="id">{{b.id}}</span><span class="{{b.stCls}}"><i></i>{{b.st}}</span>
+<span style="flex: 1"></span>
+<button type="button" class="btn-s" onClick="{{b.open}}">Otvori</button>
+</div>
+<div style="font-weight: 600">{{b.title}}</div>
+<sc-for list="{{b.lines}}" as="ln" hint-placeholder-count="2"><div class="{{ln.cls}}" style="font-size: 13px">{{ln.s}}</div></sc-for>
+</div>
+</sc-if>
+<sc-if value="{{b.isKV}}" hint-placeholder-val="{{ false }}">
+<div class="kvbox"><sc-for list="{{b.rows}}" as="r" hint-placeholder-count="5"><span style="color: #57534e; white-space: nowrap">{{r.k}}</span><span class="{{r.cls}}">{{r.v}}</span></sc-for></div>
+</sc-if>
+<sc-if value="{{b.isChoices}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 8px; padding-top: 2px">
+<div style="font-weight: 600">{{b.q}}</div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{b.opts}}" as="o" hint-placeholder-count="2"><button type="button" class="qchip" onClick="{{o.pick}}">{{o.label}}</button></sc-for></div>
+</div>
+</sc-if>
+<sc-if value="{{b.isChips}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{b.opts}}" as="o" hint-placeholder-count="2"><button type="button" class="qchip" onClick="{{o.pick}}">{{o.label}}</button></sc-for></div>
+</sc-if>
+</sc-for>
+</div>
+</div>
+</sc-if>
+</sc-for>
+
+<sc-if value="{{A.thinking}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 12px; align-items: center">
+<span class="ag-av" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path></svg></span>
+<span style="display: inline-flex; align-items: center; gap: 10px; color: #57534e; font-size: 13.5px"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>Pretražujem podatke…</span>
+</div>
+</sc-if>
+</div>
+</div>
+
+<div style="position: sticky; bottom: 0; display: flex; justify-content: center; padding: 12px 32px 20px; background: linear-gradient(#f5f5f400, #f5f5f4 28%)">
+<div style="width: 100%; max-width: 760px; display: flex; flex-direction: column; gap: 6px">
+<label class="sr" for="agq">Poruka agentu</label>
+<div class="composer">
+<textarea id="agq" rows="1" placeholder="Pitaj nešto, unesi broj ture ili naloga, ili nalepi poruku klijenta…" value="{{A.draft}}" onChange="{{A.onDraft}}" onKeyDown="{{A.onKey}}"></textarea>
+<button type="button" class="btn-p" onClick="{{A.send}}" aria-label="Pošalji poruku" style="height: 40px">Pošalji<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+</div>
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 12px; color: #57534e"><span>Pitanja o poslovima firme u tvom opsegu.</span><span>Enter šalje · Shift + Enter novi red</span></div>
+</div>
+</div>
+</div>
+</sc-if>
+
+<!-- ===== DRUGI MODULI ===== -->
+<sc-if value="{{isOther}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 28px 32px; display: flex; flex-direction: column; gap: 16px; max-width: 1400px">
+<h1 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 600; letter-spacing: -0.02em">{{otherTitle}}</h1>
+<div class="card" style="padding: 40px 24px; text-align: center; color: #57534e">
+<div style="font-weight: 600; color: #1c1917; margin-bottom: 4px">Ovaj modul nije deo ove iteracije</div>
+<div style="font-size: 13.5px">Redizajnirani su Danas, Nalozi (sa detaljem) i Ture. Ostali moduli preuzimaju isti sistem.</div>
+</div>
+</div>
+</sc-if>
+</main>
+
+<!-- ===== DRAWER NALOGA ===== -->
+<sc-if value="{{D.open}}" hint-placeholder-val="{{ false }}">
+<button type="button" class="backdrop" tabIndex="-1" aria-hidden="true" onClick="{{D.close}}"></button>
+<aside class="drawer" role="dialog" aria-modal="true" aria-label="Nalog {{D.r.id}}">
+<header style="display: flex; align-items: flex-start; gap: 12px; padding: 20px 20px 16px; border-bottom: 1px solid #f5f5f4">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; align-items: center; gap: 10px"><span class="id" style="font-size: 15px">{{D.r.id}}</span><span class="{{D.r.pillCls}}"><i></i>{{D.r.statusLabel}}</span></div>
+<div style="font-size: 18px; line-height: 24px; font-weight: 600; letter-spacing: -0.01em">{{D.r.from}} → {{D.r.to}}</div>
+<div style="color: #57534e; font-size: 13.5px">{{D.r.client}} · {{D.r.cc}} · {{D.r.km}} km</div>
+</div>
+<button type="button" class="icon-btn" aria-label="Zatvori detalj naloga" onClick="{{D.close}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+</header>
+<div style="flex: 1; overflow-y: auto; padding: 18px 20px 24px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; gap: 6px" aria-label="Faza naloga: {{D.r.phase}}">
+<sc-for list="{{D.stepper}}" as="s" hint-placeholder-count="4"><div class="{{s.cls}}"><b></b><span>{{s.label}}</span></div></sc-for>
+</div>
+
+<sc-if value="{{D.r.hasProb}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; border-radius: 10px; background: {{D.probBg}}">
+<div class="{{D.r.probCls}}" style="font-weight: 600">{{D.r.prob}}</div>
+<div style="font-size: 13.5px; color: #44403c">{{D.r.fix}}</div>
+<div><button type="button" class="btn-p" style="height: 34px">{{D.r.action}}</button></div>
+</div>
+</sc-if>
+<sc-if value="{{D.r.noProb}}" hint-placeholder-val="{{ true }}">
+<div style="padding: 12px 16px; border-radius: 10px; background: #fafaf9; font-size: 13.5px; color: #44403c"><b style="color: #1c1917">Sledeći korak:</b> {{D.r.fix}}</div>
+</sc-if>
+
+<section style="display: flex; flex-direction: column; gap: 10px">
+<h3 class="lbl" style="margin: 0">Ruta</h3>
+<div style="display: grid; grid-template-columns: 16px minmax(0,1fr); gap: 4px 12px">
+<span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 5px; border: 2px solid #1c1917; margin-top: 5px"></span>
+<div><div style="font-weight: 600">Utovar · {{D.r.from}}</div><div class="{{D.r.ldCls}}" style="font-size: 13.5px">{{D.r.ld}}</div></div>
+<span aria-hidden="true" style="width: 2px; height: 18px; background: #e7e5e4; margin-left: 4px"></span><span></span>
+<span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 5px; background: #1c1917; margin-top: 5px"></span>
+<div><div style="font-weight: 600">Istovar · {{D.r.to}}</div><div class="{{D.r.udCls}}" style="font-size: 13.5px">{{D.r.ud}}</div></div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 10px">
+<h3 class="lbl" style="margin: 0">Izvršenje</h3>
+<dl class="kv" style="margin: 0">
+<dt>Tura</dt><dd class="id">{{D.tour}}</dd>
+<dt>Izvršilac</dt><dd>{{D.r.exec}}</dd>
+<dt>Faza</dt><dd>{{D.r.phase}}</dd>
+<dt>Dokumenta</dt><dd class="tn">{{D.r.docs}}</dd>
+</dl>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 10px">
+<h3 class="lbl" style="margin: 0">Teret</h3>
+<dl class="kv" style="margin: 0">
+<dt>Roba</dt><dd>{{D.r.goods}}</dd>
+<dt>Pakovanje</dt><dd>{{D.r.pack}}</dd>
+<dt>Težina</dt><dd class="tn">{{D.r.weight}}</dd>
+</dl>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 10px">
+<h3 class="lbl" style="margin: 0">Prodaja</h3>
+<sc-for list="{{D.r.saleLines}}" as="l" hint-placeholder-count="1">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 13.5px"><span>{{l.label}}</span><span class="tn">{{l.amount}}</span></div>
+</sc-for>
+<div style="display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid #e7e5e4; padding-top: 10px; font-weight: 600"><span>Ukupno</span><span class="tn">{{D.r.sale}}</span></div>
+</section>
+</div>
+<footer style="display: flex; gap: 8px; padding: 14px 20px; border-top: 1px solid #f5f5f4">
+<button type="button" class="btn-p">Otvori nalog</button>
+<button type="button" class="btn">Otvori turu</button>
+</footer>
+</aside>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#4f46e5","options":["#4f46e5","#0f766e","#1d4ed8","#1c1917"],"section":"Izgled"},"density":{"editor":"enum","default":"Udobno","options":["Kompaktno","Udobno"],"section":"Izgled"},"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { screen: 'danas', period: 'Danas', view: 'svi', q: '', sel: null, tKind: 'sve', tView: 'sve', agentFrom: null, msgs: [], draft: '', thinking: false, pendingDate: false };
+  }
+  /* ---------- AI agent (simulirani odgovori, isti scenariji kao u originalu) ---------- */
+  sendMsg(text) {
+    var self = this, t = String(text || '').trim();
+    if (!t || this.state.thinking) return;
+    var msgs = this.state.msgs.concat([{ role: 'user', text: t }]);
+    this.setState({ msgs: msgs, draft: '', thinking: true });
+    clearTimeout(this._tm);
+    this._tm = setTimeout(function () {
+      var ans = self.answer(t);
+      self.setState({ msgs: self.state.msgs.concat([{ role: 'agent', blocks: ans.blocks }]), thinking: false, pendingDate: !!ans.pendingDate });
+    }, 650);
+  }
+  componentWillUnmount() { clearTimeout(this._tm); }
+  componentDidUpdate() {
+    var S = this.state, sig = S.msgs.length + ':' + S.thinking;
+    if (S.screen === 'agent' && this._sig !== undefined && this._sig !== sig) {
+      try { window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' }); } catch (e) {}
+    }
+    this._sig = sig;
+  }
+  answer(t) {
+    var l = t.toLowerCase();
+    var P = 'Petar Đorđević';
+    var upitCard = function (id, st, stCls, title, line) { return { t: 'card', label: 'Upit', id: id, st: st, stCls: stCls, title: title, lines: [[line, 't-mut']], go: 'upiti' }; };
+    if (this.state.pendingDate && /(24|26)\.11/.test(l)) {
+      var d = /24\.11/.test(l) ? '24.11.' : '26.11.', u = d === '24.11.' ? '25.11.' : '27.11.';
+      return { blocks: [
+        { t: 'text', s: 'Hvala. Upisao sam datum utovara ' + d + ' i zaveo upit UP-26-0426. Dodeljen je komercijalisti ' + P + '.' },
+        upitCard('UP-26-0426', 'Nov upit', 'pill p-a', 'Okovi Sever d.o.o. · Subotica → Graz', 'Komercijala: ' + P + ' · rok za ponudu 18.11. 12:00'),
+        { t: 'kv', rows: [['Klijent', 'Okovi Sever d.o.o.'], ['Utovar', 'Magacin Subotica, RS · ' + d + ' 07–10 h'], ['Istovar', 'Graz, AT · ' + u + ' do 14 h'], ['Roba', '12 paleta okova, 5.400 kg'], ['Komercijalista', P], ['Rok za ponudu', '18.11. 12:00']] }
+      ] };
+    }
+    if (/kasn/.test(l) && /tur/.test(l)) {
+      return { blocks: [
+        { t: 'text', s: 'Danas kasne 2 ture (opseg: cela firma):' },
+        { t: 'card', label: 'Tura', id: 'TU-26-0230', st: 'Planirana', stCls: 'pill p-n', title: 'Beograd → Zagreb · Adria Freight', go: 'ture', lines: [['Kašnjenje: vozilo kasni na utovar · ETA 10:30', 't-hot'], ['Poslednji događaj 17.11. 09:10: vozilo na putu ka utovaru (dispečer, telefonom)', 't-mut'], ['Plan: utovar Beograd · 17.11. 08:00', 't-mut']] },
+        { t: 'card', label: 'Tura', id: 'TU-26-0226', st: 'U realizaciji', stCls: 'pill p-a', title: 'Kragujevac → Podgorica · KG-712-PR', go: 'ture', lines: [['Kašnjenje: istovar kasni · ETA 15:30', 't-hot'], ['Poslednji događaj 17.11. 09:35: zadržavanje na graničnom prelazu Dobrakovo od 07:50 (GPS vozila)', 't-mut'], ['Plan: istovar Podgorica · 17.11. 12:00', 't-mut']] },
+        { t: 'note', s: 'Izvor: evidencija dispečera i GPS praćenje (demo podaci).' }
+      ] };
+    }
+    if (/prihva/.test(l) && /upit/.test(l)) {
+      return { blocks: [
+        { t: 'text', s: 'Jedan prihvaćen upit još čeka nalog:' },
+        upitCard('UP-26-0422', 'Prihvaćen · čeka nalog', 'pill p-warn', 'Elektrokabl Zaječar · Zaječar → Plovdiv', 'Ponuda v2 prihvaćena · Komercijala: ' + P + ' · rok 14.11. 12:00'),
+        { t: 'note', s: 'Nalog kreira komercijala iz kartona upita („Kreiraj nalog“).' }
+      ] };
+    }
+    if (/^kreiraj upit iz poruke\??$/.test(l)) {
+      return { blocks: [
+        { t: 'text', s: 'Nalepi tekst poruke klijenta ili belešku sa poziva u polje ispod i pošalji. Izdvojiću podatke i zavesti upit, a ako nešto nije jasno, sačuvaću nacrt i pitati te.' },
+        { t: 'examples', opts: [
+          ['Primer: jasan zahtev', 'Kreiraj upit iz ove poruke:\nPoštovani,\n\nmolim ponudu za prevoz 6 paleta PVC profila iz našeg magacina u Surčinu do Zagreba.\nUtovar: 23.11. od 8 do 11 h.\nIstovar: 24.11. do 13 h.\nUkupno 3.100 kg.\n\nPozdrav,\nGoran Lukić, Tehnoplast'],
+          ['Primer: dva datuma utovara', 'Kreiraj upit iz ove poruke:\nPoštovani,\n\ntreba nam prevoz 12 paleta okova (oko 5.400 kg) iz našeg magacina u Subotici za kupca u Grazu.\nUtovar bi bio u utorak, 24.11. od 7 do 10 h.\nIstovar sledećeg dana do 14 h.\nMolim ponudu do sutra u 12 h, jer utovar potvrđujemo kupcu za četvrtak 26.11. ujutru.\n\nLaslo Kiš, Okovi Sever']
+        ] }
+      ] };
+    }
+    if (/okovi|graz/.test(l)) {
+      return { pendingDate: true, blocks: [
+        { t: 'text', s: 'Sačuvao sam nacrt UP-26-0426. Sve ostalo je jasno, ali u poruci su dva različita datuma utovara:' },
+        { t: 'quote', s: 'Utovar bi bio u utorak, 24.11. od 7 do 10 h.' },
+        { t: 'quote', s: 'Molim ponudu do sutra u 12 h, jer utovar potvrđujemo kupcu za četvrtak 26.11. ujutru.' },
+        upitCard('UP-26-0426', 'Nacrt', 'pill p-n', 'Okovi Sever d.o.o. · Subotica → Graz', 'Komercijala: ' + P + ' · rok za ponudu 18.11. 12:00'),
+        { t: 'kv', rows: [['Klijent', 'Okovi Sever d.o.o.'], ['Utovar', 'Magacin Subotica, RS · datum nije potvrđen', 'warn'], ['Istovar', 'Graz, AT · dan posle utovara, do 14 h'], ['Roba', '12 paleta okova, 5.400 kg'], ['Komercijalista', P], ['Rok za ponudu', '18.11. 12:00']] },
+        { t: 'choices', q: 'Koji datum utovara važi?', opts: ['24.11.', '26.11.'] }
+      ] };
+    }
+    if (/tehnoplast|surčin|surcin/.test(l) && /kreiraj upit|palet/.test(l)) {
+      return { blocks: [
+        { t: 'text', s: 'Zaveo sam upit UP-26-0425 i dodelio ga komercijalisti ' + P + '. Upisao sam:' },
+        upitCard('UP-26-0425', 'Nov upit', 'pill p-a', 'Tehnoplast d.o.o. · Beograd → Zagreb', 'Komercijala: ' + P + ' · rok za ponudu 18.11. 12:00'),
+        { t: 'kv', rows: [['Klijent', 'Tehnoplast d.o.o.'], ['Utovar', 'Tehnoplast, fabrika Surčin, Beograd, RS · 23.11. 08–11 h'], ['Istovar', 'Zagreb, HR · 24.11. do 13 h'], ['Roba', '6 paleta PVC profila, 3.100 kg'], ['Komercijalista', P], ['Rok za ponudu', '18.11. 12:00']] }
+      ] };
+    }
+    var tm = t.toUpperCase().match(/TU-26-\d{4}/), om = t.toUpperCase().match(/NL-26-\d{4}/);
+    if (tm) {
+      var tr = (this._tours || []).filter(function (x) { return x.id === tm[0]; })[0];
+      if (tr) {
+        var ln = [[tr.now + ' · ' + tr.next, 't-mut'], ['Plan: ' + tr.plan, 't-mut'], ['Izvršilac: ' + tr.exec + (tr.veh && tr.veh !== '—' ? ' · ' + tr.veh : ''), 't-mut']];
+        if (tr.sev) ln.unshift([tr.prob, tr.sev === 'hitno' ? 't-hot' : 't-warn']);
+        return { blocks: [{ t: 'text', s: 'Stanje ture ' + tr.id + ':' }, { t: 'card', label: 'Tura', id: tr.id, st: tr.stLabel, stCls: tr.stCls, title: tr.route, lines: ln, go: 'ture' }] };
+      }
+    }
+    if (om) {
+      var o = (this._orders || []).filter(function (x) { return x.id === om[0]; })[0];
+      if (o) {
+        var ol = [['Utovar ' + o.ld + ' → istovar ' + o.ud, 't-mut'], ['Faza: ' + o.phase + (o.tour ? ' · tura ' + o.tour : '') + ' · dokumenta ' + o.docs, 't-mut']];
+        if (o.sev) ol.unshift([o.prob, o.sev === 'hitno' ? 't-hot' : 't-warn']);
+        return { blocks: [{ t: 'text', s: 'Stanje naloga ' + o.id + ':' }, { t: 'card', label: 'Nalog', id: o.id, st: o.stLabel, stCls: o.stCls, title: o.client + ' · ' + o.from + ' → ' + o.to, lines: ol, go: 'nalozi', sel: o.id }, { t: 'note', s: 'Sledeći korak: ' + o.fix }] };
+      }
+    }
+    if (tm || om) return { blocks: [{ t: 'text', s: 'Ne nalazim ' + (tm || om)[0] + ' u tvom opsegu. Proveri broj ili pitaj za drugu turu ili nalog.' }] };
+    return { blocks: [
+      { t: 'text', s: 'U prototipu umem da odgovorim na: ture koje danas kasne, prihvaćene upite bez naloga, stanje ture ili naloga po broju (npr. TU-26-0229 ili NL-26-0415) i da napravim upit iz poruke klijenta.' },
+      { t: 'chips', opts: ['Koje ture danas kasne?', 'Koji prihvaćeni upiti još čekaju nalog?', 'Kreiraj upit iz poruke'] }
+    ] };
+  }
+  renderVals() {
+    var self = this, S = this.state;
+    var accent = this.props.accent ?? '#4f46e5';
+    var dense = (this.props.density ?? 'Udobno') === 'Kompaktno';
+    var go = function (s) { return function () { self.setState({ screen: s, sel: null }); }; };
+    var eur = function (n) { return n == null ? '—' : String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' €'; };
+
+    var I = {
+      danas: 'M12 3v2M12 19v2M5 12H3M21 12h-2M6.3 6.3 4.9 4.9M19.1 19.1l-1.4-1.4M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z',
+      agent: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 15l.7 2.3L22 18l-2.3.7L19 21l-.7-2.3L16 18l2.3-.7z',
+      disp: 'M4 6h16M4 12h10M4 18h7',
+      mapa: 'M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14',
+      alarm: 'M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4',
+      upiti: 'M22 12h-6l-2 3h-4l-2-3H2M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z',
+      nalozi: 'M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5',
+      ture: 'M3 6h11v10H3zM14 9h4l3 3v4h-7M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
+      tros: 'M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2zM9 8h6M9 12h6',
+      voz: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 15v7M9.5 10.5 2.5 9M14.5 10.5l7-1.5',
+      fakt: 'M7 3h10a2 2 0 0 1 2 2v16l-3-2-3 2-3-2-3 2V5a2 2 0 0 1 2-2zM9 8h6M9 12h4',
+      napl: 'M3 7a2 2 0 0 1 2-2h14v4M3 7v10a2 2 0 0 0 2 2h16V9H5a2 2 0 0 1-2-2zM17 14h.01',
+      kli: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8'
+    };
+    var titles = { disp: 'Dispečing', mapa: 'Mapa', alarm: 'Alarmi', upiti: 'Upiti', tros: 'Troškovi', voz: 'Vozila i vozači', fakt: 'Fakture', napl: 'Naplata i plaćanja', kli: 'Klijenti i prevoznici', izv: 'Izveštaji', pod: 'Podešavanja' };
+    var navDef = [
+      { label: 'Operativa', items: [['danas', 'Danas'], ['agent', 'AI agent'], ['disp', 'Dispečing'], ['mapa', 'Mapa'], ['alarm', 'Alarmi', '27', true]] },
+      { label: 'Prodaja', items: [['upiti', 'Upiti', '3'], ['nalozi', 'Nalozi']] },
+      { label: 'Realizacija', items: [['ture', 'Ture'], ['tros', 'Troškovi'], ['voz', 'Vozila i vozači']] },
+      { label: 'Finansije', items: [['fakt', 'Fakture'], ['napl', 'Naplata i plaćanja']] },
+      { label: 'Partneri', items: [['kli', 'Klijenti i prevoznici']] }
+    ];
+    var nav = navDef.map(function (g) {
+      return { label: g.label, items: g.items.map(function (it) {
+        var on = S.screen === it[0];
+        return { label: it[1], icon: I[it[0]], cls: on ? 'nav on' : 'nav', current: on ? 'page' : undefined, click: go(it[0]), hasBadge: !!it[2], badge: it[2] || '', badgeCls: it[3] ? 'nbadge hot' : 'nbadge' };
+      }) };
+    });
+
+    /* ---------- Danas ---------- */
+    var periods = ['Danas', 'Nedelja', 'Mesec'].map(function (p) { return { label: p, on: S.period === p, cls: S.period === p ? 'on' : '', pick: function () { self.setState({ period: p }); } }; });
+    var att = [
+      ['hitno', 'Kašnjenje na utovar', 'TU-26-0230', 'Beograd → Zagreb · plan 08:00, ETA 10:30 (telefonom) · Adria Freight', 'kasni 1 h 40 min', 'Ažuriraj termin'],
+      ['hitno', 'Angažovanje čeka potvrdu', 'TU-26-0229', 'Subotica → Ljubljana · Dunav Cargo d.o.o. · utovar danas u 10:00', 'rok danas 10:00', 'Proveri angažovanje'],
+      ['hitno', 'Nedostaje vozilo', 'TU-26-0233', 'Čačak → Sarajevo · utovar danas u 13:00 · sopstveno vozilo', 'rok danas 13:00', 'Dodeli vozilo i vozača'],
+      ['visok', 'Dospela faktura', 'FA-26-0850', 'Danube Steel d.o.o. · nalog NL-26-0392 · neplaćeno', 'dospela pre 3 dana', 'Otvori fakturu'],
+      ['visok', 'Dospela obaveza', 'UF-26-0401', 'DKV Euro Service · DKV-RS-10/2026 · nije povezana sa turom', 'dospela pre 2 dana', 'Otvori fakturu']
+    ].map(function (a) {
+      var hot = a[0] === 'hitno';
+      return { sev: hot ? 'Hitno' : 'Visok', pillCls: hot ? 'pill p-hot' : 'pill p-warn', title: a[1], ref: a[2], ctx: a[3], due: a[4], dueCls: hot ? 't-hot' : 't-warn', action: a[5] };
+    });
+    var kpis = [
+      { label: 'Aktivne ture', value: '3', sub: 'u realizaciji · 6 planiranih', subCls: 't-mut' },
+      { label: 'Prihod na turama', value: '14.120 €', sub: '15 tura u novembru', subCls: 't-mut' },
+      { label: 'Očekivani rezultat', value: '4.998 €', sub: 'marža 35 % · 1 obračun zaključen', subCls: 't-mut' },
+      { label: 'Otvorena potraživanja', value: '1.557 €', sub: '1.050 € dospelo · 3 fakture', subCls: 't-hot' }
+    ];
+    var maxW = 10850;
+    var weeks = [['02.–08.11.', 1050, 820], ['09.–15.11.', 2220, 1620], ['16.–22.11.', 10850, 6682]].map(function (w) {
+      return { label: w[0], rev: eur(w[1]), cost: eur(w[2]), revW: Math.max(2, Math.round(w[1] / maxW * 82)) + '%', costW: Math.max(2, Math.round(w[2] / maxW * 82)) + '%' };
+    });
+
+    /* ---------- Ture ---------- */
+    var TS = { plan: ['Planirana', 'pill p-n'], real: ['U realizaciji', 'pill p-a'], done: ['Izvršena', 'pill p-d'], cx: ['Otkazana', 'pill p-x'] };
+    var tours = [
+      { id: 'TU-26-0230', k: 'ext', st: 'plan', now: 'Nije počela', next: 'Prvi utovar: Beograd · danas 08:00', route: 'Beograd → Zagreb', plan: 'Danas 08:00 → Sutra 10:00', exec: 'Adria Freight d.o.o.', veh: 'ZG-4412-HK · Ivan Horvat', o: ['NL-26-0415'], sev: 'hitno', prob: 'Vozilo kasni na utovar · ETA 10:30', when: '08:00', tnow: 'Vozilo kasni · ETA 10:30' },
+      { id: 'TU-26-0231', k: 'own', st: 'real', now: 'Na utovaru · Agroprom Bačka', next: 'Zatim: utovar Šumadija Pak · Novi Sad', route: 'Novi Sad → Budimpešta', plan: 'Danas 08:30 → 17:00', exec: 'NS-042-AT + NS-118-PK', veh: 'Saša Nikolić', o: ['NL-26-0416', 'NL-26-0413'], when: '08:30', tnow: 'Na utovaru · Agroprom Bačka' },
+      { id: 'TU-26-0229', k: 'ext', st: 'plan', now: 'Nije počela', next: 'Prvi utovar: Subotica · danas 10:00', route: 'Subotica → Ljubljana', plan: 'Danas 10:00 → Sutra 08:00', exec: 'Dunav Cargo d.o.o.', veh: 'vozilo još nije prijavljeno', o: ['NL-26-0414'], sev: 'hitno', prob: 'Prevoznik nije potvrdio angažovanje', when: '10:00', tnow: 'Čeka potvrdu prevoznika' },
+      { id: 'TU-26-0233', k: 'own', st: 'plan', now: 'Nije počela', next: 'Prvi utovar: Čačak · danas 13:00', route: 'Čačak → Sarajevo', plan: 'Danas 13:00 → Sutra 09:00', exec: 'Vozilo nije dodeljeno', execWarn: true, veh: 'sopstveno vozilo', o: ['NL-26-0418'], sev: 'hitno', prob: 'Vozilo i vozač nisu dodeljeni', when: '13:00', tnow: 'Nedostaju vozilo i vozač' },
+      { id: 'TU-26-0226', k: 'own', st: 'real', now: 'U vožnji ka Podgorici', next: 'Sledeće: istovar · ETA 15:30', route: 'Kragujevac → Podgorica', plan: 'Juče 14:00 → Danas 12:00', exec: 'KG-712-PR + KG-044-PP', veh: 'Dragan Popović', o: ['NL-26-0412'], sev: 'hitno', prob: 'Istovar kasni · ETA 15:30', when: 'juče', tnow: 'U vožnji · istovar kasni, ETA 15:30' },
+      { id: 'TU-26-0227', k: 'ext', st: 'real', now: 'U vožnji ka Plovdivu', next: 'Sledeće: istovar · ETA 13:40', route: 'Niš → Plovdiv', plan: 'Juče 13:00 → Danas 14:00', exec: 'Rila Logistics EOOD', veh: 'PB-3318-KM · Georgi Ivanov', o: ['NL-26-0411'], when: 'juče', tnow: 'U vožnji · ETA 13:40' },
+      { id: 'TU-26-0222', k: 'ext', st: 'done', now: 'Izvršena', next: 'Poslednji istovar 17.11. 09:25', route: 'Zrenjanin → Beč', plan: 'Juče 08:00 → Danas 09:00', exec: 'Vardar Trans DOOEL', veh: 'SK-7731-AB', o: ['NL-26-0405'], when: '09:25', tnow: 'Istovareno u 09:25' },
+      { id: 'TU-26-0234', k: 'ext', st: 'plan', now: 'Nije počela', next: 'Prvi utovar: Pančevo · 19.11. 07:00', route: 'Pančevo → Skoplje', plan: '19.11. 07:00 → 20.11. 12:00', exec: 'Prevoznik nije dodeljen', execWarn: true, veh: 'traže se ponude', o: ['NL-26-0417'], sev: 'visok', prob: 'Prevoznik još nije dodeljen' },
+      { id: 'TU-26-0228', k: 'ext', st: 'plan', now: 'Nije počela', next: 'Prvi utovar: Linz · sutra 08:00', route: 'Linz → Smederevo', plan: 'Sutra 08:00 → 19.11. 12:00', exec: 'Petrović Trans d.o.o.', veh: 'BG-7710-PT · Zoran P.', o: ['NL-26-0408'] },
+      { id: 'TU-26-0232', k: 'own', st: 'plan', now: 'Nije počela', next: 'Prvi utovar: Šabac · sutra 06:30', route: 'Šabac → Temišvar', plan: 'Sutra 06:30 → 16:00', exec: 'ŠA-330-KM + ŠA-112-PK', veh: 'Miloš Jovanović', o: ['NL-26-0409'] },
+      { id: 'TU-26-0224', k: 'own', st: 'done', now: 'Izvršena', next: 'Poslednji istovar 16.11. 11:00', route: 'Beograd → Niš (terminal)', plan: 'Juče 07:00 → 11:00', exec: 'BG-245-ML', veh: 'Milan Petrović', o: ['NL-26-0411'] },
+      { id: 'TU-26-0220', k: 'ext', st: 'cx', now: 'Otkazana', next: 'Prevoznik odustao · zamena TU-26-0230', route: 'Beograd → Zagreb', plan: 'Danas 08:00 → Sutra 10:00', exec: 'Vukić Trans d.o.o.', veh: '—', o: ['NL-26-0415'] }
+    ];
+    var todayIds = ['TU-26-0226', 'TU-26-0227', 'TU-26-0230', 'TU-26-0231', 'TU-26-0222', 'TU-26-0229', 'TU-26-0233'];
+    var todayTours = todayIds.map(function (id) {
+      var t = tours.filter(function (x) { return x.id === id; })[0];
+      return { id: t.id, when: t.when, route: t.route, now: t.tnow, nowCls: t.sev === 'hitno' ? 't-hot' : 't-mut', status: TS[t.st][0], pillCls: TS[t.st][1] };
+    });
+    var tKinds = [['sve', 'Sve'], ['own', 'Sopstvene'], ['ext', 'Angažovane']].map(function (k) { return { label: k[1], on: S.tKind === k[0], cls: S.tKind === k[0] ? 'on' : '', pick: function () { self.setState({ tKind: k[0] }); } }; });
+    var byKind = tours.filter(function (t) { return S.tKind === 'sve' || t.k === S.tKind; });
+    var tvDef = [['sve', 'Sve', function () { return true; }], ['prob', 'Sa problemom', function (t) { return !!t.sev; }], ['real', 'U realizaciji', function (t) { return t.st === 'real'; }], ['plan', 'Planirane', function (t) { return t.st === 'plan'; }], ['done', 'Izvršene', function (t) { return t.st === 'done'; }]];
+    var tViews = tvDef.map(function (v) { return { label: v[1], count: byKind.filter(v[2]).length, on: S.tView === v[0], cls: S.tView === v[0] ? 'tab on' : 'tab', pick: function () { self.setState({ tView: v[0] }); } }; });
+    var tf = tvDef.filter(function (v) { return v[0] === S.tView; })[0][2];
+    var tRows = byKind.filter(tf).map(function (t) {
+      return { id: t.id, kindLabel: t.k === 'own' ? 'sopstvena' : 'angažovana', status: TS[t.st][0], pillCls: TS[t.st][1], now: t.now, next: t.next, route: t.route, plan: t.plan, exec: t.exec, execCls: t.execWarn ? 't-warn' : '', veh: t.veh, orders: t.o, hasProb: !!t.sev, noProb: !t.sev, prob: t.prob || '', probCls: t.sev === 'hitno' ? 't-hot' : 't-warn' };
+    });
+
+    /* ---------- Nalozi ---------- */
+    var orders = [
+      { id: 'NL-26-0415', client: 'Tehnoplast d.o.o.', from: 'Beograd', to: 'Zagreb', cc: 'RS → HR', km: 395, ld: 'Danas 08:00 · ETA 10:30', ldLate: true, ud: 'Sutra 10:00', st: 'aktivan', phase: 'Planirano', step: 2, tour: 'TU-26-0230', exec: 'Adria Freight d.o.o.', docs: '2/2', sev: 'hitno', prob: 'Utovar kasni · ETA 10:30', fix: 'Vozilo prevoznika kasni na utovar. Javi klijentu novi termin i ažuriraj ETA.', action: 'Ažuriraj termin', sale: [['Transport Beograd – Zagreb', 1150]], goods: 'PVC profili, paletizovano', pack: '18 euro-paleta', weight: '9.800 kg' },
+      { id: 'NL-26-0414', client: 'Frigo Sistem d.o.o.', from: 'Subotica', to: 'Ljubljana', cc: 'RS → SI', km: 560, ld: 'Danas 10:00', ud: 'Sutra 08:00', st: 'aktivan', phase: 'Planirano', step: 2, tour: 'TU-26-0229', exec: 'Dunav Cargo d.o.o.', docs: '1/2', sev: 'hitno', prob: 'Prevoznik nije potvrdio angažovanje', fix: 'Utovar je u 10:00. Pozovi prevoznika ili angažuj drugog.', action: 'Proveri angažovanje', sale: [['Transport Subotica – Ljubljana', 1260], ['Temperaturni režim +2…+8 °C', 60]], goods: 'Rashladne vitrine, 6 kom.', pack: '12 paleta', weight: '4.200 kg' },
+      { id: 'NL-26-0418', client: 'Drvoterm Ivanjica', from: 'Čačak', to: 'Sarajevo', cc: 'RS → BA', km: 300, ld: 'Danas 13:00', ud: 'Sutra 09:00', st: 'kreiran', phase: 'Bez izvršioca', step: 1, tour: 'TU-26-0233', exec: 'Vozilo nije dodeljeno', execWarn: true, docs: '1/1', sev: 'hitno', prob: 'Vozilo i vozač nisu dodeljeni', fix: 'Utovar je danas u 13:00. Dodeli sopstveno vozilo i vozača sa dozvolom za BiH.', action: 'Dodeli vozilo i vozača', sale: [['Transport Čačak – Sarajevo', 740]], goods: 'Drveni peleti u džakovima 15 kg', pack: '24 euro-palete', weight: '24.000 kg' },
+      { id: 'NL-26-0412', client: 'Metalprofil Kragujevac', from: 'Kragujevac', to: 'Podgorica', cc: 'RS → ME', km: 420, ld: 'Juče 14:00', ud: 'Danas 12:00 · ETA 15:30', udLate: true, st: 'aktivan', phase: 'Transport', step: 3, tour: 'TU-26-0226', exec: 'KG-712-PR · Dragan Popović', docs: '2/4', sev: 'hitno', prob: 'Nedostaje CMR · istovar kasni', fix: 'CMR nije priložen, a vozilo kasni na istovar. Dodaj CMR i javi klijentu ETA.', action: 'Dodaj CMR', sale: [['Transport Kragujevac – Podgorica', 890]], goods: 'Čelični profili i limovi', pack: '14 paketa', weight: '18.600 kg' },
+      { id: 'NL-26-0416', client: 'Agroprom Bačka d.o.o.', from: 'Novi Sad', to: 'Budimpešta', cc: 'RS → HU', km: 320, ld: 'Danas 08:30', ud: 'Danas 15:30', st: 'aktivan', phase: 'Na utovaru', step: 3, tour: 'TU-26-0231', exec: 'NS-042-AT · Saša Nikolić', docs: '2/3', fix: 'Vozilo je na utovaru. Očekuje se potpisan CMR.', sale: [['Transport Novi Sad – Budimpešta', 680]], goods: '—', pack: '—', weight: '—' },
+      { id: 'NL-26-0413', client: 'Šumadija Pak d.o.o.', from: 'Novi Sad', to: 'Budimpešta', cc: 'RS → HU', km: 330, ld: 'Danas 10:30', ud: 'Danas 16:30', st: 'aktivan', phase: 'Planirano', step: 2, tour: 'TU-26-0231', exec: 'NS-042-AT · zbirna tura', docs: '1/1', fix: 'Nema hitnih radnji. Drugi utovar u zbirnoj turi.', sale: [['Zbirni transport Novi Sad – Budimpešta', 190]], goods: 'Kartonska ambalaža, zbirni teret', pack: '6 euro-paleta', weight: '1.450 kg' },
+      { id: 'NL-26-0411', client: 'Elektrokabl Zaječar', from: 'Beograd', to: 'Plovdiv', cc: 'RS → BG · preko Niša', km: 530, ld: 'Juče 07:00', ud: 'Danas 14:00', st: 'aktivan', phase: 'Transport', step: 3, tour: 'TU-26-0227', exec: 'Rila Logistics · 2 etape', docs: '7/9', fix: 'Druga etapa u vožnji, ETA 13:40.', sale: [['Transport Beograd – Niš – Plovdiv', 1200], ['Dodatna usluga: pretovar u Nišu', 40]], goods: '—', pack: '—', weight: '—' },
+      { id: 'NL-26-0421', client: 'Podrinje Frut d.o.o.', from: 'Bogatić', to: 'Temišvar', cc: 'RS → RO', km: 230, ld: 'Sutra 08:00', ud: 'Sutra 16:30', st: 'kreiran', phase: 'Čeka turu', step: 1, tour: '', exec: 'Nije planiran · sopstveno vozilo', docs: '1/1', fix: 'Pridruži nalog turi ili napravi novu.', sale: [['Zbirni transport Bogatić – Temišvar', 360]], goods: '—', pack: '—', weight: '—' },
+      { id: 'NL-26-0409', client: 'Balkan Agro Export', from: 'Šabac', to: 'Temišvar', cc: 'RS → RO', km: 210, ld: 'Sutra 06:30', ud: 'Sutra 16:00', st: 'aktivan', phase: 'Planirano', step: 2, tour: 'TU-26-0232', exec: 'ŠA-330-KM · Miloš Jovanović', docs: '2/2', fix: 'Spremno za izvršenje.', sale: [['Transport Šabac – Temišvar', 540]], goods: 'Smrznuta malina', pack: '26 euro-paleta', weight: '20.000 kg' },
+      { id: 'NL-26-0408', client: 'Danube Steel d.o.o.', from: 'Linz', to: 'Smederevo', cc: 'AT → RS', km: 690, ld: 'Sutra 08:00', ud: '19.11. 12:00', st: 'aktivan', phase: 'Planirano', step: 2, tour: 'TU-26-0228', exec: 'Petrović Trans d.o.o.', docs: '2/2', fix: 'Spremno za izvršenje.', sale: [['Transport Linz – Smederevo', 1380]], goods: 'Toplo valjani lim u kolutovima', pack: '6 koluta', weight: '24.000 kg' },
+      { id: 'NL-26-0422', client: 'Tehnoplast d.o.o.', from: 'Beograd', to: 'Novi Sad', cc: 'RS → RS', km: 95, ld: '19.11. 07:00', ud: '19.11. 15:00', st: 'kreiran', phase: 'Čeka turu', step: 1, tour: '', exec: 'Nije planiran · spoljni prevoznik', docs: '0/1', fix: 'Nacrt iz prihvaćenog upita. Dopuni dokumenta i isplaniraj turu.', sale: [], goods: '—', pack: '—', weight: '—' },
+      { id: 'NL-26-0417', client: 'Šumadija Pak d.o.o.', from: 'Pančevo', to: 'Skoplje', cc: 'RS → MK', km: 440, ld: '19.11. 07:00', ud: '20.11. 12:00', st: 'kreiran', phase: 'Bez izvršioca', step: 1, tour: 'TU-26-0234', exec: 'Prevoznik nije dodeljen', execWarn: true, docs: '1/1', fix: 'Dodeli prevoznika turi TU-26-0234.', sale: [['Transport Pančevo – Skoplje', 1080]], goods: '—', pack: '—', weight: '—' },
+      { id: 'NL-26-0420', client: 'Elektrokabl Zaječar', from: 'Beograd', to: 'Plovdiv', cc: 'RS → BG · preko Niša', km: 530, ld: '24.11. 07:00', ud: '25.11. 14:00', st: 'kreiran', phase: 'Čeka turu', step: 1, tour: '', exec: 'Nije planiran · kombinovano', docs: '1/1', fix: 'Isplaniraj etape: sopstveno do Niša, zatim prevoznik.', sale: [['Transport Beograd – Niš – Plovdiv', 1200], ['Dodatna usluga: pretovar u Nišu', 40]], goods: '—', pack: '—', weight: '—' },
+      { id: 'NL-26-0405', client: 'Vinarija Tri Brega d.o.o.', from: 'Zrenjanin', to: 'Beč', cc: 'RS → AT', km: 520, ld: 'Juče 08:00', ud: 'Danas 09:00', st: 'zavrsen', phase: 'Realizovan', step: 4, tour: 'TU-26-0222', exec: 'Vardar Trans DOOEL', docs: '2/4', fix: 'Prikupi preostala dokumenta za fakturisanje.', sale: [['Transport Zrenjanin – Beč', 1420]], goods: 'Vino u bocama 0,75 l, 1.120 kartona', pack: '28 euro-paleta', weight: '13.400 kg' }
+    ];
+    var OS = { kreiran: ['Kreiran', 'pill p-n'], aktivan: ['Aktivan', 'pill p-a'], zavrsen: ['Završen', 'pill p-d'] };
+    var total = function (o) { return o.sale.length ? o.sale.reduce(function (s, l) { return s + l[1]; }, 0) : null; };
+    var nvDef = [
+      ['svi', 'Svi', function () { return true; }],
+      ['prob', 'Sa problemom', function (o) { return !!o.sev; }],
+      ['dodela', 'Čeka dodelu', function (o) { return o.st === 'kreiran'; }],
+      ['real', 'U realizaciji', function (o) { return o.st === 'aktivan'; }],
+      ['done', 'Završeni', function (o) { return o.st === 'zavrsen'; }]
+    ];
+    var q = (S.q || '').trim().toLowerCase();
+    var matchQ = function (o) { return !q || [o.id, o.client, o.from, o.to, o.tour, o.exec].join(' ').toLowerCase().indexOf(q) >= 0; };
+    var views = nvDef.map(function (v) { return { label: v[1], count: orders.filter(v[2]).length, on: S.view === v[0], cls: S.view === v[0] ? 'tab on' : 'tab', pick: function () { self.setState({ view: v[0] }); } }; });
+    var vf = nvDef.filter(function (v) { return v[0] === S.view; })[0][2];
+    var dec = function (o) {
+      var steps = [1, 2, 3, 4].map(function (i) { return { cls: i <= o.step ? (o.step === 4 ? 'fd' : 'f') : '' }; });
+      var t = total(o);
+      return {
+        id: o.id, client: o.client, from: o.from, to: o.to, cc: o.cc, km: o.km,
+        ld: o.ld, ud: o.ud, ldCls: o.ldLate ? 't-hot' : '', udCls: o.udLate ? 't-hot' : 't-mut',
+        statusLabel: OS[o.st][0], pillCls: OS[o.st][1], phase: o.phase, steps: steps,
+        hasTour: !!o.tour, tour: o.tour, exec: o.exec, execCls: o.execWarn ? 't-warn' : 't-mut', docs: o.docs,
+        hasProb: !!o.sev, noProb: !o.sev, prob: o.prob || '', probCls: o.sev === 'hitno' ? 't-hot' : 't-warn',
+        fix: o.fix, action: o.action || '', sale: eur(t),
+        saleLines: o.sale.length ? o.sale.map(function (l) { return { label: l[0], amount: eur(l[1]) }; }) : [{ label: 'Cena još nije uneta', amount: '—' }],
+        goods: o.goods, pack: o.pack, weight: o.weight,
+        cls: S.sel === o.id ? 'row sel' : 'row',
+        open: function () { self.setState({ sel: o.id }); }
+      };
+    };
+    var list = orders.filter(vf).filter(matchQ);
+    var sum = list.reduce(function (s, o) { return s + (total(o) || 0); }, 0);
+    var rows = list.map(dec);
+    var selO = orders.filter(function (o) { return o.id === S.sel; })[0];
+    var dr = selO ? dec(selO) : dec(orders[0]);
+    /* ---------- AI agent view ---------- */
+    this._tours = tours.map(function (t) { return Object.assign({}, t, { stLabel: TS[t.st][0], stCls: TS[t.st][1] }); });
+    this._orders = orders.map(function (o) { return Object.assign({}, o, { stLabel: OS[o.st][0], stCls: OS[o.st][1] }); });
+    var send = function (txt) { return function () { self.sendMsg(txt); }; };
+    var backNames = { danas: 'Danas', nalozi: 'Nalozi', ture: 'Ture' };
+    var lastIdx = S.msgs.length - 1;
+    var amsgs = S.msgs.map(function (m, mi) {
+      if (m.role === 'user') return { isUser: true, isAgent: false, text: m.text, blocks: [] };
+      var blocks = [];
+      m.blocks.forEach(function (b) {
+        var v = { isText: b.t === 'text', isQuote: b.t === 'quote', isNote: b.t === 'note', isCard: b.t === 'card', isKV: b.t === 'kv', isChoices: false, isChips: false, s: b.s || '' };
+        if (b.t === 'card') {
+          v.label = b.label; v.id = b.id; v.st = b.st; v.stCls = b.stCls; v.title = b.title;
+          v.lines = b.lines.map(function (x) { return { s: x[0], cls: x[1] }; });
+          v.open = function () { self.setState({ screen: b.go === 'upiti' ? 'upiti' : b.go, sel: b.sel || null, agentFrom: null }); };
+        }
+        if (b.t === 'kv') v.rows = b.rows.map(function (r) { return { k: r[0], v: r[1], cls: r[2] === 'warn' ? 't-warn' : '' }; });
+        if (b.t === 'choices') {
+          if (mi !== lastIdx) return; /* already answered: the reply shows below as a user message */
+          v.isChoices = true; v.q = b.q;
+          v.opts = b.opts.map(function (o) { return { label: o, pick: send(o) }; });
+        }
+        if (b.t === 'chips') { v.isChips = true; v.opts = b.opts.map(function (o) { return { label: o, pick: send(o) }; }); }
+        if (b.t === 'examples') {
+          if (mi !== lastIdx) return;
+          v.isChips = true;
+          v.opts = b.opts.map(function (o) { return { label: o[0], pick: function () { self.setState({ draft: o[1] }); try { document.getElementById('agq').focus(); } catch (e) {} } }; });
+        }
+        blocks.push(v);
+      });
+      return { isUser: false, isAgent: true, text: '', blocks: blocks };
+    });
+    var A = {
+      empty: S.msgs.length === 0 && !S.thinking,
+      thinking: S.thinking,
+      msgs: amsgs,
+      starters: ['Koje ture danas kasne?', 'Koji prihvaćeni upiti još čekaju nalog?', 'Kreiraj upit iz poruke'].map(function (c) { return { label: c, pick: send(c) }; }),
+      draft: S.draft,
+      onDraft: function (e) { self.setState({ draft: e.target.value }); },
+      onKey: function (e) { if (e.key === 'Enter' && !e.shiftKey && !(e.nativeEvent && e.nativeEvent.isComposing)) { e.preventDefault(); self.sendMsg(self.state.draft); } },
+      send: function () { self.sendMsg(self.state.draft); },
+      reset: function () { clearTimeout(self._tm); self.setState({ msgs: [], draft: '', thinking: false, pendingDate: false }); },
+      hasBack: !!S.agentFrom,
+      backLabel: 'Nazad na ' + (backNames[S.agentFrom] || ''),
+      back: function () { self.setState({ screen: S.agentFrom, agentFrom: null }); }
+    };
+    var askFrom = {};
+    ['danas', 'nalozi', 'ture'].forEach(function (k) { askFrom[k] = function () { self.setState({ screen: 'agent', agentFrom: k, sel: null }); }; });
+
+    var stepLabels = ['Kreiran', 'Planiran', 'Transport', 'Završen'];
+    var stepper = stepLabels.map(function (l, i) {
+      var n = i + 1, s = selO ? selO.step : 1;
+      return { label: l, cls: 'stp' + (n <= s ? (s === 4 ? ' fd' : ' f') : '') + (n === s ? ' cur' : '') };
+    });
+
+    return {
+      accent: accent,
+      accentTint: accent + '14',
+      rowPad: dense ? '8px' : '13px',
+      nav: nav,
+      goOther: { izv: go('izv'), pod: go('pod') },
+      goNalozi: go('nalozi'), goTure: go('ture'),
+      isDanas: S.screen === 'danas', isNalozi: S.screen === 'nalozi', isTure: S.screen === 'ture', isAgent: S.screen === 'agent',
+      isOther: ['danas', 'nalozi', 'ture', 'agent'].indexOf(S.screen) < 0,
+      A: A, askFrom: askFrom,
+      otherTitle: titles[S.screen] || '',
+      periods: periods, attention: att, kpis: kpis, weeks: weeks, todayTours: todayTours,
+      N: {
+        views: views, rows: rows, q: S.q, empty: rows.length === 0,
+        onQ: function (e) { self.setState({ q: e.target.value }); },
+        summary: orders.length + ' naloga · ugovoreno ' + eur(orders.reduce(function (s, o) { return s + (total(o) || 0); }, 0)),
+        footer: rows.length + ' prikazano · prodaja ' + eur(sum) + ' · klik na red otvara detalj'
+      },
+      T: { kinds: tKinds, views: tViews, rows: tRows },
+      D: {
+        open: !!selO && S.screen === 'nalozi', r: dr, stepper: stepper,
+        tour: dr.tour || 'nije planirana',
+        probBg: selO && selO.sev === 'hitno' ? '#fff1f2' : '#fffbeb',
+        close: function () { self.setState({ sel: null }); }
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,2040 @@
+{
+  "yes": "yes",
+  "no": "no",
+  "layout": {
+    "mainLabel": "Content",
+    "breadcrumb": "Breadcrumb",
+    "backToOverview": "Back to Work overview"
+  },
+  "nav": {
+    "label": "Main menu",
+    "dispatch": "Dispatch",
+    "fleet": "Vehicles and drivers",
+    "finance": "Settlements and invoices",
+    "settings": "Settings",
+    "rail": "App navigation",
+    "product": "Transport",
+    "menu": "Menu",
+    "searchJump": "Search and jump…",
+    "groups": {
+      "operations": "Operations",
+      "sales": "Sales",
+      "execution": "Execution",
+      "finance": "Finance",
+      "partners": "Partners"
+    },
+    "today": "Today",
+    "inquiries": "Inquiries",
+    "orders": "Orders",
+    "trips": "Trips",
+    "todayBadge_one": "{{count}} item needs action, {{urgent}} urgent",
+    "todayBadge_other": "{{count}} items need action, {{urgent}} urgent",
+    "tripsBadge_one": "{{count}} trip with a plan conflict",
+    "tripsBadge_other": "{{count}} trips with a plan conflict",
+    "collapse": "Collapse menu",
+    "expand": "Expand menu",
+    "profile": "Profile: {{name}}, {{role}}",
+    "carriers": "Partner network",
+    "codeLists": "Code lists",
+    "banks": "Banks",
+    "payroll": "Payroll",
+    "vatRefunds": "Foreign VAT refund",
+    "excise": "Excise refund"
+  },
+  "roles": {
+    "dispatcher": "Dispatcher",
+    "sales": "Sales",
+    "accountant": "Accountant",
+    "fleet": "Fleet",
+    "manager": "Manager"
+  },
+  "permissions": {
+    "fleetRead": "Fleet · view",
+    "unknown": "unknown"
+  },
+  "search": {
+    "title": "Global search",
+    "label": "Global search",
+    "placeholder": "Search order, trip, plate, partner or invoice",
+    "hint": "Type at least 2 characters: order number, trip, plate, partner or invoice number.",
+    "searching": "Searching…",
+    "noResults": "No results for “{{q}}”.",
+    "results": "Search results",
+    "types": {
+      "order": "Orders",
+      "trip": "Trips",
+      "vehicle": "Vehicles",
+      "party": "Partners",
+      "invoice": "Invoices"
+    }
+  },
+  "units": {
+    "pallet_one": "{{count}} pallet",
+    "pallet_other": "{{count}} pallets",
+    "piece_one": "{{count}}",
+    "piece_other": "{{count}}"
+  },
+  "lines": {
+    "transport": "Transport {{from}} → {{to}}",
+    "transshipment": "Transshipment · {{place}}",
+    "waiting": "Waiting time",
+    "other": "Other"
+  },
+  "linesShort": {
+    "transport": "Transport",
+    "transshipment": "Transshipment",
+    "waiting": "Waiting",
+    "other": "Other"
+  },
+  "glossary": {
+    "contribution": "Contribution = allocated sales minus the defined cost basis. It is not the company's net profit."
+  },
+  "overview": {
+    "title": "Today",
+    "newOrder": "New order",
+    "kpi": {
+      "unplanned": "Cargo to plan",
+      "loadingTomorrow": "{{count}} loading tomorrow",
+      "missingDocs": "Missing documents",
+      "blockInvoicing": "blocking invoicing",
+      "overdue": "Overdue invoices",
+      "activeTrips": "Active trips",
+      "activeTripsSub_one": "in progress · {{count}} planned",
+      "activeTripsSub_other": "in progress · {{count}} planned",
+      "revenue": "Revenue on trips",
+      "revenueSub_one": "this month · {{count}} settlement closed",
+      "revenueSub_other": "this month · {{count}} settlements closed",
+      "result": "Expected result",
+      "resultSub": "margin {{margin}} %",
+      "resultNoMargin": "margin not known yet",
+      "receivables": "Open receivables",
+      "receivablesSub_one": "{{overdue}} overdue · {{count}} invoice",
+      "receivablesSub_other": "{{overdue}} overdue · {{count}} invoices",
+      "overdueSub_one": "{{count}} overdue invoice",
+      "overdueSub_other": "{{count}} overdue invoices"
+    },
+    "needsAction": "Needs your attention",
+    "filterLabel": "Filter by type",
+    "filters": {
+      "all": "All",
+      "plan": "Plan",
+      "documents": "Documents",
+      "money": "Money",
+      "fleet": "Fleet"
+    },
+    "emptyExceptions": "Nothing needs action — everything is under control.",
+    "urgency": {
+      "urgent": "Urgent",
+      "today": "Today",
+      "watch": "Watch"
+    },
+    "subtitle": "{{day}} · as of {{time}} · team {{team}}",
+    "shownOf": "{{shown}} of {{count}}",
+    "showAll": "Show all {{count}}",
+    "showFewer": "Show fewer",
+    "kpiLabel": "Key figures",
+    "tripsToday": "Trips today",
+    "allTrips": "All trips",
+    "noTripsToday": "No trips today.",
+    "weeks": {
+      "title": "Week {{range}} carries {{share}} % of revenue",
+      "titleEmpty": "Revenue and costs by week",
+      "subtitle": "Allocated revenue and trip costs by the week the trip starts",
+      "unavailable": "Weekly results are not available yet. They appear once the server provides them.",
+      "caption": "Revenue and costs by week",
+      "week": "Week",
+      "revenue": "Revenue",
+      "cost": "Costs",
+      "costLegend": "Costs (actual, otherwise planned — hatched)",
+      "planned": "planned"
+    }
+  },
+  "inquiry": {
+    "crumb": "Inquiries",
+    "title": "Inquiry {{number}} · {{client}}",
+    "subtitle": "Received {{date}} · sales rep {{person}} · {{route}}",
+    "createOrder": "Create order from quote v{{version}}",
+    "creatingOrder": "Creating order…",
+    "noAccepted": "The client must accept a quote version first",
+    "whatClientWants": "What the client needs",
+    "client": "Client",
+    "loading": "Loading",
+    "unloading": "Unloading",
+    "cargo": "Cargo",
+    "weight": "Weight (kg)",
+    "loadingWindow": "Loading from–to",
+    "unloadingBy": "Unload by",
+    "special": "Special requirements (ADR, temperature, equipment)",
+    "noneSpecified": "None specified.",
+    "clientNote": "Client note",
+    "quote": "Quote {{number}}",
+    "versions": "Quote versions",
+    "status": {
+      "draft": "draft",
+      "sent": "sent",
+      "rejected": "rejected",
+      "accepted": "accepted"
+    },
+    "acceptedLocked": "Version {{version}} accepted on {{date}} and locked.",
+    "acceptedHint": "Any change creates version {{next}}; v{{version}} stays saved.",
+    "rejectedInfo": "Version {{version}} rejected on {{date}}. Kept for history.",
+    "draftInfo": "Version {{version}} is a draft and hasn't been sent to the client.",
+    "linesCaption": "Quote lines, version {{version}}",
+    "service": "Service",
+    "quantity": "Quantity",
+    "price": "Price",
+    "totalNet": "Total (net)",
+    "currency": "Currency",
+    "validUntil": "Valid until",
+    "advance": "Advance",
+    "advanceDue": {
+      "beforeLoading": "{{percent}}% before loading",
+      "onInvoice": "{{percent}}% on invoice"
+    },
+    "noAdvance": "no advance",
+    "taxNote": "Tax is calculated on the invoice under the rule confirmed by accounting.",
+    "makeVersion": "Create version {{version}}",
+    "creatingVersion": "Creating version…",
+    "versionCreated": "Version {{version}} created as a draft",
+    "draftExists": "A draft of the next version already exists.",
+    "downloadPdf": "Download quote PDF",
+    "openOrder": "Open order {{number}}",
+    "sendVersion": "Send to client",
+    "acceptVersion": "Record acceptance",
+    "sent": "Version {{version}} sent to the client",
+    "accepted": "Version {{version}} accepted"
+  },
+  "draft": {
+    "crumb": "New order",
+    "title": "New order {{number}}",
+    "fromQuote": "Copied from accepted quote {{quote}}",
+    "savedAgo": "draft saved {{relative}}",
+    "unsaved": "unsaved changes",
+    "saveDraft": "Save draft",
+    "saving": "Saving…",
+    "saved": "Draft saved",
+    "handover": "Hand over to operations",
+    "handingOver": "Handing over…",
+    "handedOver": "Order {{number}} handed over to operations",
+    "handoverFailed": "Order not handed over",
+    "firstAdd": {
+      "client": "Add the client first",
+      "cargo": "Add pallets and weight first",
+      "places": "Add loading and unloading places first",
+      "team": "Add the responsible team first",
+      "loadingWindow": "Add the loading time window first",
+      "unloadingWindow": "Add the unloading time window first"
+    },
+    "commercial": "Commercial details",
+    "salesLines": "Sales lines",
+    "lockedFromQuote": "locked from the quote",
+    "shipment": "Shipment {{n}} · cargo",
+    "addShipment": "Add shipment",
+    "addShipmentHint": "Multiple shipments per order arrive in phase 3.",
+    "emptyMeansUnknown": "An empty field means “unknown”, not zero. The planner will show it as a problem to resolve.",
+    "unknown": "unknown",
+    "endStops": "End stops",
+    "transshipmentNote": "The dispatcher plans any transshipment; enter only the start and end of the route here. No vehicle is needed for an order.",
+    "from": "from",
+    "to": "to",
+    "fields": {
+      "client": "Client",
+      "clientReference": "Client reference",
+      "team": "Responsible team",
+      "description": "Cargo description",
+      "pallets": "Pallets",
+      "weightKg": "Weight (kg)",
+      "ldm": "LDM",
+      "loadingPlace": "Loading · place",
+      "loadingWindow": "Loading · time window",
+      "loadingFrom": "Loading from",
+      "loadingTo": "Loading to",
+      "unloadingPlace": "Unloading · place",
+      "unloadingWindow": "Unloading · time window",
+      "unloadingFrom": "Unloading from",
+      "unloadingTo": "Unloading to",
+      "currency": "Currency",
+      "clientId": "Client",
+      "lines": "Sales lines"
+    },
+    "errors": {
+      "teamRequired": "Enter the responsible team.",
+      "palletsRequired": "Enter the number of pallets.",
+      "weightRequired": "Enter the weight, or confirm with dispatch that it's unknown.",
+      "placeRequired": "Enter the place.",
+      "loadingWindowRequired": "Enter the earliest and latest loading time.",
+      "unloadingWindowRequired": "Enter the earliest and latest unloading time.",
+      "windowOrder": "The window must end after it starts.",
+      "clientRequired": "Choose a client."
+    },
+    "readyTitle": "Ready for operations",
+    "readyProgress": "{{done}} of {{total}} ready",
+    "itemOk": "ready",
+    "itemMissing": "missing",
+    "ready": {
+      "client": "Client and sales lines",
+      "cargo": "Cargo: {{pallets}} pallets, {{weight}} kg",
+      "places": "Loading and unloading place",
+      "team": "Responsible team",
+      "loadingWindow": "Loading time window",
+      "unloadingWindow": "Unloading time window"
+    },
+    "readyNote": "A draft can be incomplete. Handover checks only these items.",
+    "conflictTitle": "{{name}} saved a newer version of this draft in the meantime",
+    "compareTitle": "Compare with version {{version}}",
+    "compareField": "Field",
+    "compareTheirs": "New version",
+    "compareMine": "My input",
+    "noDiff": "No differences in the fields you're editing.",
+    "keepMine": "Keep my input on the new version",
+    "takeTheirs": "Use the new version",
+    "rebased": "Your input now sits on version {{version}}. Save when you've checked it.",
+    "chooseClient": "Choose a client",
+    "clientBlocked": "blocked",
+    "lineDescription": "Line {{n}} · description",
+    "lineAmount": "Amount",
+    "removeLine": "Remove line {{n}}",
+    "addLine": "Add line"
+  },
+  "order": {
+    "crumb": "Orders",
+    "subtitle": "{{client}} · {{route}} · {{pallets}} pallets, {{weight}} kg · accepted quote {{quote}}",
+    "status": {
+      "draft": "Draft",
+      "active": "Active",
+      "closed": "Closed"
+    },
+    "addDocument": "Add document",
+    "issueFinalInvoice": "Issue final invoice",
+    "blockers": {
+      "missingPod": "POD missing for leg {{leg}}",
+      "deliveryNotCompleted": "Delivery not completed yet"
+    },
+    "flow": {
+      "plan": {
+        "confirmed": "Confirmed",
+        "draft": "Draft · not reserved",
+        "none": "Not planned"
+      },
+      "planDetail": "{{trips}} trips, {{legs}} legs · version {{version}}",
+      "execution": {
+        "delivered": "Delivered",
+        "onTheWay": "In transit",
+        "notStarted": "Not started"
+      },
+      "executionDetail": "Leg {{done}} completed · leg {{active}} in progress",
+      "legsDone": "{{done}} of {{total}} legs completed",
+      "documentsLabel": "{{accepted}} of {{required}} accepted",
+      "documentsMissing": "{{accepted}} accepted · {{missing}} missing",
+      "documentsNone": "No missing documents",
+      "billing": {
+        "none": "Not invoiced",
+        "advance": "Advance received",
+        "invoiced": "Invoiced",
+        "paid": "Paid"
+      },
+      "billingDetail": "{{paid}} of {{total}}",
+      "planShort": "{{trips}} trips, {{legs}} legs"
+    },
+    "tabsLabel": "Order sections",
+    "tabs": {
+      "overview": "Overview",
+      "cargo": "Cargo and legs",
+      "trips": "Trips {{count}}",
+      "documents": "Documents {{count}}",
+      "finance": "Finance"
+    },
+    "route": {
+      "title": "Cargo route",
+      "lot_one": "Lot {{lot}} · {{pallets}} pallets · {{weight}} kg · one leg",
+      "lot_other": "Lot {{lot}} · {{pallets}} pallets · {{weight}} kg · {{count}} legs carry the same cargo",
+      "loading": "loaded {{at}}",
+      "transshipment": "transshipment {{at}}",
+      "unloading": "unloaded {{at}}",
+      "eta": "ETA {{at}}",
+      "leg": "Leg {{n}} · {{trip}}",
+      "legDone": "completed",
+      "legInProgress": "in progress",
+      "own": "Own fleet · {{vehicle}} · {{driver}}",
+      "subcontracted": "Subcontracted {{name}} · confirmed"
+    },
+    "finance": {
+      "title": "Financial summary",
+      "visibility": "visible with the Finance · view permission",
+      "sales": "Sales",
+      "costs": "Costs",
+      "contribution": "Contribution",
+      "whatIsContribution": "What is contribution",
+      "includesEstimate": "includes an estimate of {{amount}}",
+      "billing": "Billing",
+      "date": "Date",
+      "amount": "Amount",
+      "open": "Open",
+      "notIncreasingSales": "doesn't add to sales",
+      "rows": {
+        "proforma": "Proforma {{number}}",
+        "advanceReceived": "Advance received · advance invoice {{number}}"
+      }
+    },
+    "legsTable": {
+      "leg": "Leg",
+      "trip": "Trip",
+      "carrier": "Carrier / vehicle",
+      "status": "Status",
+      "distance": "Distance"
+    },
+    "legStatus": {
+      "done": "Completed",
+      "inProgress": "In progress",
+      "planned": "Planned"
+    },
+    "documents": {
+      "title": "Order documents",
+      "accepted": "accepted",
+      "missing": "missing",
+      "driverHint": "Drivers send CMR and POD from the driver app; a document becomes “accepted” only after review.",
+      "meta": "Trip {{trip}} · {{by}} · {{at}}",
+      "rejectedBecause": "Rejected: {{reason}}",
+      "status": {
+        "submitted": "awaiting review",
+        "accepted": "accepted",
+        "rejected": "rejected"
+      },
+      "accept": "Accept {{kind}}",
+      "reject": "Reject {{kind}}",
+      "reason": "Rejection reason",
+      "acceptedToast": "{{kind}} accepted",
+      "rejectedToast": "{{kind}} rejected; the driver gets the task again",
+      "none": "No documents yet.",
+      "perLeg": "CMR and POD per leg",
+      "legLabel": "Leg {{n}} · {{lot}}",
+      "notDelivered": "not delivered",
+      "cell": {
+        "accepted": "accepted",
+        "submitted": "awaiting review",
+        "rejected": "rejected",
+        "missing": "missing"
+      }
+    },
+    "distanceSaved": "Distance for leg {{leg}} saved",
+    "distanceFor": "Distance for leg {{leg}}"
+  },
+  "history": {
+    "title": "History",
+    "subtitle": "events + changes",
+    "reportedReceived": "reported {{reported}} · received {{received}}",
+    "reason": "reason: {{reason}}"
+  },
+  "dispatch": {
+    "crumb": "Planner",
+    "title": "Plan for {{date}}",
+    "prevDay": "Previous day, {{date}}",
+    "nextDay": "Next day, {{date}}",
+    "draftBody": "Cargo and vehicles are blocked only after confirmation. The server re-checks everything on confirm.",
+    "problemsToResolve_one": "{{count}} problem to resolve",
+    "problemsToResolve_other": "{{count}} problems to resolve",
+    "problemsCount_one": "{{count}} problem",
+    "problemsCount_other": "{{count}} problems",
+    "noProblems": "No problems · ready to confirm",
+    "allConfirmed": "All plans for this day are confirmed.",
+    "confirm": {
+      "button": "Check and confirm plan",
+      "checking": "Checking…",
+      "slow": "Checking… (taking longer)",
+      "checkResult": "Check result",
+      "rejectedTitle": "The server didn't confirm the plan",
+      "rejectedBody_one": "{{count}} problem found. The draft is saved — resolve it on the trip and try again.",
+      "rejectedBody_other": "{{count}} problems found. The draft is saved — resolve them on the trip and try again."
+    },
+    "lots": {
+      "title": "Cargo to plan",
+      "count_one": "{{count}} lot",
+      "count_other": "{{count}} lots",
+      "hint": "Drag a lot onto a trip or choose “Assign to trip”.",
+      "emptyTitle": "No unplanned cargo",
+      "emptyBody": "Everything is assigned for this day."
+    },
+    "lot": {
+      "aria": "Lot of order {{order}}, {{pallets}} pallets",
+      "weightUnknown": "weight unknown",
+      "weightUnknownHint": "Unknown weight doesn't mean 0 kg — fill it in before confirming",
+      "splitFrom": "Split from a lot of {{count}}",
+      "loading": "Loading {{date}} {{range}}",
+      "inDraft": "In draft trip {{trip}} · not reserved",
+      "assign": "Assign to trip",
+      "assignAria": "Assign lot of order {{order}} to a trip",
+      "assignTo": "Assign to trip",
+      "current": "current",
+      "tripFree": "{{vehicle}} · {{free}} pal free",
+      "newTrip": "New trip",
+      "openOrder": "Open order",
+      "split": "Split lot",
+      "splitTitle": "Split lot of order {{order}}",
+      "splitBody_one": "The lot has {{count}} pallet. Enter how many pallets go to the new lot.",
+      "splitBody_other": "The lot has {{count}} pallets. Enter how many pallets go to the new lot.",
+      "splitPallets": "Pallets in the new lot",
+      "splitMass": "Weight of the new lot (kg)",
+      "splitMassHint": "Empty = split proportionally or stays unknown.",
+      "splitInvalid": "Enter a whole number from 1 to {{max}}.",
+      "splitSubmit": "Split lot"
+    },
+    "trips": "Trips",
+    "trip": {
+      "noVehicle": "no vehicle assigned",
+      "capacity": "capacity {{count}} pallets",
+      "emptyDraft": "Empty draft. Drag a lot here or assign it from the “Assign to trip” menu.",
+      "confirmed": "Confirmed",
+      "carrier": "subcontracted {{name}}",
+      "onTheWay": "In transit · ETA {{eta}}",
+      "driverSaw": "driver saw the plan",
+      "awaitingDriver": "awaiting driver confirmation"
+    },
+    "stop": {
+      "loading": "Loading",
+      "unloading": "Unloading",
+      "pallets_one": "{{count}} pal",
+      "pallets_other": "{{count}} pal"
+    },
+    "capacity": {
+      "caption": "Load per segment (pallets, limit {{limit}})",
+      "limit": "limit {{limit}}",
+      "segment": "Segment",
+      "pallets": "Pallets",
+      "state": "State",
+      "over": "exceeded",
+      "ok": "OK"
+    },
+    "problem": {
+      "capacityHint": "Move lot {{order}} to another trip or change the stop order.",
+      "reorder": "Change order",
+      "moveTo": "Move to {{trip}}",
+      "resourceHint": "Replace the vehicle or move the trip time."
+    },
+    "vehicle": {
+      "replace": "Replace vehicle",
+      "assign": "Assign vehicle",
+      "busy": "busy in this period",
+      "free": "free"
+    },
+    "dropNewTrip": "Drop a lot here for a new trip",
+    "resources": {
+      "title": "Resources {{date}}",
+      "hours": "{{from}}–{{to}}h",
+      "empty": "No resources for this day.",
+      "capacity": "{{pallets}} pallets · {{tons}} t",
+      "freeAllDay": "free all day",
+      "status": {
+        "conflict": "conflict",
+        "free": "free",
+        "busy": "busy",
+        "absent": "absent",
+        "driver": "driver"
+      },
+      "block": {
+        "confirmed": "{{trip}} {{range}}",
+        "draft": "draft {{trip}} {{range}}",
+        "service": "Service {{range}}",
+        "absence": "Absence {{range}}"
+      },
+      "legend": "Legend",
+      "legendConfirmed": "confirmed",
+      "legendDraft": "draft (doesn't block)",
+      "legendBusy": "service/absence",
+      "allDay": "all day"
+    },
+    "toast": {
+      "assigned": "Lot added to the draft trip",
+      "moved": "Lot moved to {{trip}}",
+      "reordered": "Stop order changed",
+      "vehicleReplaced": "Vehicle replaced",
+      "confirmed": "Plan confirmed · {{trip}} · version {{version}}",
+      "split": "Lot of order {{order}} split"
+    }
+  },
+  "settlement": {
+    "crumb": "Trip settlements",
+    "title": "Trip settlement {{trip}}",
+    "status": {
+      "open": "Open · version {{version}}",
+      "closed": "Closed · version {{version}}"
+    },
+    "subtitle": "{{route}} · {{carrier}} · order {{order}} · operationally completed {{date}}",
+    "close": "Close settlement",
+    "closing": "Closing…",
+    "closedButton": "Settlement closed",
+    "closedToast": "Settlement for trip {{trip}} closed",
+    "closeHint": "A closed settlement doesn't change; a later cost goes into a corrective version",
+    "allocatedSales": "Allocated sales",
+    "orderShare": "share of order {{total}} = {{parts}}",
+    "costBasis": "Cost basis",
+    "invoicePending": "incoming invoice not received yet",
+    "invoiceLinkedShort": "incoming invoice linked",
+    "contribution": "Trip contribution",
+    "notNetProfit": "not the company's net profit",
+    "costsTitle": "Costs allocated to the trip",
+    "cols": {
+      "cost": "Cost",
+      "basis": "Basis",
+      "amount": "Cost amount",
+      "onTrip": "On this trip"
+    },
+    "totalOnTrip": "Total on trip",
+    "unallocated": "Unallocated remainder: {{amount}}. Allocation explains ownership; it doesn't create a new cost.",
+    "incomingTitle": "Carrier's incoming invoice",
+    "dropPdf": "Drop a PDF or",
+    "pickFile": "choose a file",
+    "uploading": "Sending…",
+    "incomingLinked": "Invoice “{{file}}” linked to the cost; the basis is now “Actual”.",
+    "invoiceLinked": "Incoming invoice linked to the {{amount}} cost",
+    "linkExplain": "The invoice is linked to the existing {{amount}} cost and changes its basis to “Actual”. It doesn't add a second cost.",
+    "mismatch": "If the invoice amount differs, the system asks for a reconciliation with a reason.",
+    "readyForInvoice": "The order is ready for invoicing",
+    "addCost": "Add cost",
+    "saveCost": "Save cost",
+    "costAdded": "Cost added",
+    "costErrors": {
+      "description": "Enter a cost description.",
+      "amount": "Enter an amount greater than zero."
+    },
+    "invoiceNumber": "Invoice number",
+    "linkInvoice": "Link invoice",
+    "linkLater": "You can send the file now and enter the number and amount later.",
+    "fileChosen": "File chosen: {{file}}",
+    "fileStored": "File stored: {{file}}",
+    "incomingLinkedFull": "Invoice {{number}} for {{amount}} linked to the cost; the basis is now “Actual”.",
+    "invoiceStored": "File stored; enter the number and amount when they arrive",
+    "invoiceAmount": "Invoice amount",
+    "forCost": "For cost",
+    "differenceReason": "Reason for the difference",
+    "differenceHint": "The amount differs from the cost ({{cost}}); enter a reason for the reconciliation."
+  },
+  "invoiceDraft": {
+    "crumbInvoices": "Invoices",
+    "crumb": "Draft for {{order}}",
+    "title": "Final invoice · draft",
+    "numberOnIssue": "Number assigned on issue",
+    "subtitle": "{{client}} · order {{order}} · currency {{currency}}",
+    "preview": "Invoice preview",
+    "issuer": "Issuer",
+    "buyer": "Buyer · snapshot at issue",
+    "supplyDate": "Date of supply",
+    "cols": {
+      "item": "Item",
+      "order": "Order",
+      "net": "Net"
+    },
+    "tax": "Tax",
+    "taxRule": "per the accounting rule",
+    "total": "Total value",
+    "advanceApplied": "Advance applied · {{number}}, paid {{date}}",
+    "amountDue": "Amount due",
+    "advanceOnce": "The advance is shown once: the same {{amount}} payment moves from the advance invoice to the final invoice; it isn't deducted twice.",
+    "prerequisites": "Prerequisites",
+    "confirmTitle": "Issue invoice for {{amount}}?",
+    "confirmBodyBefore": "It gets number",
+    "confirmBodyAfter": "After issue the invoice doesn't change; corrections go through a corrective document.",
+    "issue": "Issue invoice",
+    "issuing": "Issuing…",
+    "issued": "Invoice {{number}} issued",
+    "reviewAndIssue": "Review and issue invoice",
+    "pipeline": "Issue pipeline",
+    "steps": {
+      "issued": "Issued",
+      "pdf": "PDF",
+      "sent": "Sent"
+    },
+    "waiting": "waiting",
+    "inProgress": "in progress…",
+    "done": "done",
+    "netTotal": "Net total",
+    "taxBase": "base {{amount}}",
+    "taxRate": "Tax rate",
+    "taxAuto": "Automatic (by route)"
+  },
+  "invoice": {
+    "title": "Invoice {{number}}",
+    "openSubtitle": "{{client}} · order {{order}} · {{amount}} open",
+    "orderClosed": "Order {{order}} is closed",
+    "orderClosedBody": "Delivered, documented, invoiced and paid. Balance {{amount}}.",
+    "backToOverview": "Back to Work overview",
+    "flow": {
+      "delivered": "Delivered {{date}}"
+    },
+    "heading": "Invoice {{number}} · {{amount}}",
+    "meta": "Issued {{issued}}",
+    "pdfReady": "PDF ready",
+    "sent": "sent {{date}}",
+    "advance": "Advance",
+    "barAria": "Collected {{received}} of {{total}}: {{parts}}",
+    "cols": {
+      "payment": "Payment",
+      "date": "Date",
+      "applied": "Applied",
+      "remaining": "Remaining"
+    },
+    "advanceFrom": "Advance · moved from {{number}}",
+    "paymentRef": "Payment {{number}}",
+    "summary": "Total received {{received}}. Each payment is applied once; free client credit: {{credit}}.",
+    "allocateTitle": "Allocate a new payment",
+    "payment": "Payment",
+    "toInvoice": "To invoice",
+    "openShort": "{{amount}} open",
+    "amount": "Amount",
+    "sameCurrency": "Same currency as the invoice. Any surplus stays as free client credit.",
+    "apply": "Apply payment",
+    "applying": "Applying…",
+    "appliedToast": "Payment applied",
+    "closedToast": "Payment applied · order {{order}} closed",
+    "noUnallocated": "No unallocated payments from this client.",
+    "alreadyAllocated": "This payment was allocated in the meantime. Refresh to see the current state.",
+    "errors": {
+      "amountRequired": "Enter an amount greater than zero.",
+      "exceedsPayment": "The amount can't exceed the payment ({{amount}})."
+    },
+    "recordPayment": "Record payment",
+    "receivedOn": "Payment date",
+    "reference": "Reference (optional)",
+    "paymentRecorded": "Payment recorded; allocate it to the invoice",
+    "downloadPdf": "Download invoice",
+    "pdfLanguage": {
+      "sr": "Serbian",
+      "en": "English"
+    }
+  },
+  "fleet": {
+    "subtitle": "Resource calendar and vehicle deadlines",
+    "emptyTitle": "No deadlines expiring",
+    "emptyBody": "All vehicles have valid documents."
+  },
+  "settings": {
+    "shortcuts": "Keyboard shortcuts",
+    "keys": {
+      "search": "Ctrl K  /",
+      "newOrder": "N",
+      "confirmPlan": "P"
+    },
+    "actions": {
+      "search": "Global search",
+      "newOrder": "New order",
+      "confirmPlan": "Check and confirm plan (in the planner)"
+    }
+  },
+  "work": {
+    "unknown": {
+      "title": "Item needs action",
+      "detail": ""
+    },
+    "segment_capacity_exceeded": {
+      "title": "Capacity exceeded on segment {{segment}}",
+      "detail": "Trip {{trip}} · after stop {{afterStop}}: {{load}} of {{limit}} {{unit}}"
+    },
+    "segment_mass_exceeded": {
+      "title": "Weight exceeded on segment {{segment}}",
+      "detail": "Trip {{trip}} · after stop {{afterStop}}: {{load}} of {{limit}} {{unit}}"
+    },
+    "resource_conflict": {
+      "title": "{{resourceType}} {{resource}} is not available",
+      "detail": "Trip {{trip}} · {{conflictKind}} {{range}}"
+    },
+    "trip_plan_problems": {
+      "title_one": "Trip {{trip}} plan: {{count}} problem to resolve",
+      "title_other": "Trip {{trip}} plan: {{count}} problems to resolve",
+      "detail": "{{problems}}"
+    },
+    "trip_plan_conflict": {
+      "title": "Trip {{trip}} plan is in conflict",
+      "detail": "{{problems}}"
+    },
+    "goods_awaiting_planning": {
+      "title": "Cargo waiting to be planned",
+      "detail": "Order {{order}} · lot {{lot}} · {{pallets}} pal · {{from}} → {{to}}"
+    },
+    "driver_plan_not_acknowledged": {
+      "title": "Driver hasn't confirmed the changed plan",
+      "detail": "Trip {{trip}} · {{driver}} · saw version {{seenVersion}}, current is {{currentVersion}}"
+    },
+    "invoice_overdue": {
+      "title": "Invoice {{invoice}} overdue",
+      "detail": "{{client}} · {{open}} open of {{total}}"
+    },
+    "documents_missing": {
+      "title": "Document missing: {{kinds}} · leg {{legs}}",
+      "detail": "Order {{order}} · delivered {{deliveredAt}} · blocks the final invoice"
+    },
+    "document_pending_review": {
+      "title": "Document awaiting review: {{kind}}",
+      "detail": "{{order}} {{trip}} · sent by {{uploadedBy}}"
+    },
+    "resource_document_expiring": {
+      "title": "{{document}} expiring",
+      "detail": "{{resource}} · valid until {{validUntil}}"
+    },
+    "resource_document_expired": {
+      "title": "{{document}} has expired",
+      "detail": "{{resource}} · was valid until {{validUntil}}"
+    },
+    "carrier_not_assigned": {
+      "title": "No carrier assigned to {{trip}}",
+      "detail": "Assign a carrier before loading."
+    }
+  },
+  "due": {
+    "unknown": "",
+    "due_loading_at": "Loading {{at}}",
+    "due_loading_window": "Loading {{range}}",
+    "due_loading_not_scheduled": "Loading not scheduled",
+    "due_confirm_before_loading": "Confirm before loading",
+    "due_changed_at": "Changed {{ago}}",
+    "due_overdue_days_one": "Overdue {{count}} day",
+    "due_overdue_days_other": "Overdue {{count}} days",
+    "due_days_since_delivery_one": "{{count}} day since delivery",
+    "due_days_since_delivery_other": "{{count}} days since delivery",
+    "due_uploaded_at": "Sent {{at}}",
+    "due_valid_until_one": "In {{count}} day",
+    "due_valid_until_other": "In {{count}} days"
+  },
+  "action": {
+    "open_plan": "Open plan",
+    "replace_vehicle": "Replace vehicle",
+    "replace_driver": "Replace driver",
+    "plan": "Plan",
+    "call_driver": "Call driver",
+    "request_document": "Request document",
+    "review_document": "Review document",
+    "record_payment": "Record payment",
+    "schedule_service": "Schedule service",
+    "open_driver": "Open driver"
+  },
+  "flowmsg": {
+    "unknown": "—",
+    "plan_confirmed": "Confirmed · version {{version}}",
+    "plan_partial": "Planned {{planned}} of {{total}}",
+    "plan_draft_unreserved": "Draft · not reserved",
+    "plan_conflict": "Plan conflict",
+    "plan_not_started": "Not planned",
+    "order_draft": "Order is a draft",
+    "execution_delivered": "Delivered {{at}}",
+    "execution_in_transit": "In transit, leg {{leg}} of {{legs}}",
+    "execution_not_started": "Not started",
+    "documents_complete": "{{accepted}} of {{required}} accepted",
+    "documents_partial": "{{accepted}} of {{required}} accepted · missing {{missing}} (leg {{legs}})",
+    "documents_pending_review": "{{accepted}} of {{required}} · awaiting review: {{kinds}} (leg {{legs}})",
+    "documents_missing": "{{accepted}} of {{required}} · missing {{kinds}} (leg {{legs}})",
+    "documents_rejected": "{{accepted}} of {{required}} · rejected: {{kinds}} (leg {{legs}})",
+    "documents_not_started": "{{accepted}} of {{required}} accepted",
+    "billing_paid": "Paid {{total}}",
+    "billing_invoiced": "Invoiced · {{received}} of {{total}}",
+    "billing_advance_received": "Advance received · {{received}} of {{total}}",
+    "billing_advance_invoiced": "Advance invoiced · {{received}} of {{total}}",
+    "billing_overdue": "Overdue · {{received}} of {{total}}",
+    "billing_not_invoiced": "Not invoiced · {{total}}",
+    "order_closed": "Order closed",
+    "order_delivered_documents_missing": "Delivered · missing {{kinds}} (leg {{legs}})"
+  },
+  "historymsg": {
+    "unknown": "Event",
+    "order_created": "Order {{order}} created",
+    "order_created_from_quote": "Order {{order}} created from quote {{quote}} v{{version}}",
+    "order_handed_over": "Order handed over to operations",
+    "lot_split": "Lot {{lot}} split: {{remainingPallets}} + {{newPallets}} pal ({{newLot}})",
+    "leg_split": "Lot {{lot}} leg split via {{via}}",
+    "trip_created": "Trip {{trip}} created",
+    "load_removed": "Leg {{leg}} removed from trip {{trip}}",
+    "plan_confirmed": "Plan confirmed · {{trip}} version {{version}}",
+    "plan_conflict": "Trip {{trip}} plan in conflict: {{problems}}",
+    "plan_acknowledged": "Plan review confirmed · {{trip}} v{{version}} · {{driver}}",
+    "stop_arrived": "Arrival · {{city}} · leg {{leg}} ({{trip}})",
+    "stop_work_done": "{{stopKind}} done · {{city}} · leg {{leg}} ({{trip}})",
+    "stop_departed": "Departure · {{city}} · leg {{leg}} ({{trip}})",
+    "order_delivered": "Order {{order}} delivered",
+    "trip_completed": "Trip {{trip}} completed",
+    "document_uploaded": "Document sent: {{kind}}",
+    "document_accepted": "Document accepted: {{kind}}",
+    "document_rejected": "Document rejected: {{kind}}",
+    "invoice_issued": "{{invoiceKind}} {{invoice}} issued · {{total}}",
+    "order_cancelled": "Order {{order}} cancelled · {{removedLegs}} legs removed, {{legsInTransit}} in transit",
+    "owner_changed": "Owner changed to {{owner}}"
+  },
+  "actor": {
+    "user": "{{name}}",
+    "driver": "Driver {{name}}",
+    "dispatcherManual": "{{name}} (manually, for the driver)",
+    "system": "System"
+  },
+  "problem": {
+    "unknown": "Plan problem",
+    "empty_plan": "The plan is empty.",
+    "vehicle_missing": "No vehicle assigned to the trip.",
+    "driver_missing": "No driver assigned to the trip.",
+    "carrier_missing": "No carrier selected.",
+    "segment_capacity_exceeded": "Segment {{segment}}: {{load}} of {{limit}} {{unit}}.",
+    "segment_mass_exceeded": "Segment {{segment}}: {{load}} of {{limit}} {{unit}}.",
+    "mass_unknown": "{{order}} · lot {{lot}}: unknown weight doesn't mean 0 kg — fill it in before confirming.",
+    "pallets_unknown": "{{order}} · lot {{lot}}: unknown pallet count — fill it in before confirming.",
+    "stop_order_invalid": "{{order}}: unloading comes before loading.",
+    "times_missing": "Stop times are missing.",
+    "resource_conflict": "{{resource}}: {{conflictKind}} {{range}}.",
+    "leg_taken": "{{order}} · lot {{lot}} is already on trip {{trip}}."
+  },
+  "precondition": {
+    "delivered": {
+      "ok": "Delivery completed",
+      "failed": "Delivery not completed"
+    },
+    "documents": {
+      "ok": "CMR and POD accepted",
+      "failed": "Documents missing: {{missing}} {{pending}} (leg {{legs}})"
+    },
+    "not_finalized": {
+      "ok": "Order isn't on another final invoice",
+      "failed": "Order is already on a final invoice"
+    },
+    "sales_lines": {
+      "ok": "Sales lines present ({{count}})",
+      "failed": "No sales lines"
+    }
+  },
+  "line": {
+    "unknown": "Line",
+    "advance_for_order": "Advance {{percent}}% for order {{order}} · {{route}}",
+    "proforma_for_order": "Proforma for order {{order}} · {{route}}"
+  },
+  "taxRule": {
+    "pendingAccountingRule": "per the accounting rule (not calculated yet)",
+    "vat": "VAT"
+  },
+  "enum": {
+    "unit": {
+      "pallets": "pallets",
+      "kg": "kg"
+    },
+    "resourceType": {
+      "vehicle": "Vehicle",
+      "trailer": "Trailer",
+      "driver": "Driver"
+    },
+    "conflictKind": {
+      "service": "service",
+      "absence": "absence",
+      "trip": "other trip {{conflictTrip}}"
+    },
+    "document": {
+      "technicalInspection": "Technical inspection",
+      "registration": "Registration",
+      "drivingLicence": "Driving licence",
+      "cmrInsurance": "CMR insurance",
+      "license": "Transport licence",
+      "frameworkContract": "Framework contract",
+      "atpCertificate": "ATP certificate"
+    },
+    "stopKind": {
+      "loading": "Loading",
+      "unloading": "Unloading",
+      "transshipment": "Transshipment",
+      "other": "Stop"
+    },
+    "docKind": {
+      "cmr": "CMR",
+      "pod": "POD",
+      "receipt": "Receipt",
+      "damage": "Damage",
+      "incomingInvoice": "Incoming invoice",
+      "other": "Other",
+      "invoicePdf": "Invoice PDF"
+    },
+    "invoiceKind": {
+      "final": "Final invoice",
+      "advance": "Advance invoice",
+      "proforma": "Proforma"
+    },
+    "problem": {
+      "empty_plan": "empty plan",
+      "vehicle_missing": "no vehicle",
+      "driver_missing": "no driver",
+      "carrier_missing": "no carrier",
+      "segment_capacity_exceeded": "capacity",
+      "segment_mass_exceeded": "weight",
+      "mass_unknown": "unknown weight",
+      "pallets_unknown": "unknown pallets",
+      "stop_order_invalid": "stop order",
+      "times_missing": "missing times",
+      "resource_conflict": "resource busy",
+      "leg_taken": "leg taken"
+    },
+    "precondition": {
+      "delivered": "delivery",
+      "documents": "documents",
+      "not_finalized": "already invoiced",
+      "sales_lines": "sales lines"
+    },
+    "entity": {
+      "order": "order",
+      "trip": "trip",
+      "invoice": "invoice",
+      "payment": "payment",
+      "settlement": "settlement",
+      "quote": "quote",
+      "inquiry": "inquiry"
+    },
+    "blockReason": {
+      "expired_cmr_insurance": "expired CMR insurance",
+      "cargo_damage": "cargo damage",
+      "manual": "manual block"
+    },
+    "documentType": {
+      "D10": "CMR insurance",
+      "D11": "Transport licence",
+      "D12": "Registration",
+      "D13": "Framework contract",
+      "D14": "ATP certificate"
+    }
+  },
+  "settlementCarrier": {
+    "own": "own fleet · {{name}}",
+    "subcontracted": "subcontracted {{name}}"
+  },
+  "tax": {
+    "kind": {
+      "standard": "VAT {{percent}} %",
+      "reduced": "VAT {{percent}} % (reduced)",
+      "exempt": "VAT exempt"
+    },
+    "kindName": {
+      "standard": "standard rate",
+      "reduced": "reduced rate",
+      "exempt": "exempt"
+    },
+    "basis": {
+      "rs_vat_act_art_24_1_7": "Serbian VAT Act, art. 24(1)(7) (international transport)"
+    },
+    "basisCode": "Legal basis: {{code}}"
+  },
+  "process": {
+    "title": "Order process (handover to payment)",
+    "state": {
+      "started": "Handed over",
+      "planned": "Planned",
+      "delivered": "Delivered",
+      "documented": "Documented",
+      "invoiced": "Invoiced",
+      "paid": "Paid",
+      "cancelled": "Cancelled",
+      "cancellationFailed": "Cancellation failed"
+    },
+    "step": {
+      "unknown": "Step",
+      "order_handed_over": "Order handed over to operations",
+      "plan_confirmed": "Plan confirmed · {{trip}} v{{version}}",
+      "order_delivered": "Cargo delivered {{at}}",
+      "documents_complete": "Documents complete ({{accepted}})",
+      "invoice_issued": "Invoice {{invoice}} issued · {{total}}",
+      "order_paid": "Order paid",
+      "cancel_requested": "Cancellation requested",
+      "transport_released": "Transport released: {{removedLegs}} legs removed, {{legsInTransit}} in transit, {{deliveredLegs}} delivered",
+      "finance_compensated": "Finance settled: {{cancelledInvoices}} invoices cancelled, {{releasedPayments}} payments released, costs incurred {{costsIncurred}}",
+      "cancel_compensated": "Cancellation rolled back ({{error}}); state: {{restoredState}}"
+    },
+    "stepStatus": {
+      "done": "done",
+      "compensated": "undone",
+      "failed": "failed"
+    },
+    "cancel": "Cancel order",
+    "cancelTitle": "Cancel order {{order}}?",
+    "cancelBody": "Unplanned legs are removed, confirmed trips are changed, and invoices and payments are settled. Legs already in transit stay and are shown in the result.",
+    "reason": "Reason (optional)",
+    "cancelling": "Cancelling…",
+    "confirmCancel": "Cancel order",
+    "cancelled": "Order {{order}} cancelled",
+    "cancelFailed": "Cancellation failed; the previous state was restored"
+  },
+  "revenue": {
+    "title": "Sales allocation per trip",
+    "cols": {
+      "trip": "Trip",
+      "current": "Current",
+      "preview": "Proposal"
+    },
+    "direct": "Directly on the order",
+    "amountFor": "Amount for {{trip}}",
+    "rule": "Rule",
+    "rules": {
+      "equalPerTrip": "Equal per trip",
+      "proportionalToCost": "Proportional to cost",
+      "palletKm": "Pallet-km"
+    },
+    "ruleHint": {
+      "equalPerTrip": "Each trip gets the same share; the direct amount stays on the order.",
+      "proportionalToCost": "The share follows each trip's cost.",
+      "palletKm": "The share follows pallets × leg kilometres; enter leg distances under “Cargo and legs”."
+    },
+    "directAmount": "Directly on the order",
+    "preview": "Show proposal",
+    "apply": "Apply rule",
+    "applied": "Allocation applied",
+    "editManual": "Edit manually",
+    "saveManual": "Save allocation",
+    "saved": "Allocation saved"
+  },
+  "company": {
+    "title": "Company details on documents",
+    "name": "Name",
+    "taxId": "Tax ID",
+    "address": "Address",
+    "registrationNumber": "Registration number",
+    "bankAccount": "Bank account",
+    "documentLanguage": "Default PDF language",
+    "documentLanguageHint": "An invoice can always be downloaded in the other language too.",
+    "save": "Save details",
+    "saved": "Company details saved",
+    "taxRates": "Tax rates",
+    "taxRatesHint": "The company's accountant must confirm the default rates.",
+    "taxCode": "Code",
+    "taxKind": "Kind",
+    "taxPercent": "Rate (%)",
+    "legalBasis": "Legal basis (for exemptions)",
+    "international": "For international transport",
+    "domesticDefault": "Default for domestic supply",
+    "active": "Active",
+    "inactive": "inactive",
+    "saveTax": "Save rate",
+    "taxSaved": "Rate {{code}} saved",
+    "edit": "Edit",
+    "addTax": "Add rate"
+  },
+  "platform": {
+    "title": "Platform administration",
+    "subtitle": "Companies on the platform and creating a new company",
+    "signIn": "Platform access",
+    "key": "Platform key",
+    "keyHint": "The platform administrator keeps this key; it isn't shared with companies.",
+    "continue": "Continue",
+    "companies": "Companies",
+    "tenantMeta": "Database {{db}} · hosts {{hosts}}",
+    "create": "New company",
+    "fields": {
+      "key": "Company key",
+      "keyHint": "lowercase letters, digits and underscores, e.g. prevoz_nis",
+      "name": "Company name",
+      "hosts": "Hosts (domains)",
+      "hostsHint": "Separate with spaces or commas, e.g. prevoz-nis.tms.example",
+      "adminEmail": "First admin's email",
+      "adminName": "Admin's full name",
+      "adminPassword": "Initial password",
+      "passwordHint": "The admin changes it at first sign-in."
+    },
+    "createButton": "Create company",
+    "creating": "Creating company…",
+    "created": "Company {{name}} created",
+    "signOut": "Forget key",
+    "link": "Platform administration"
+  },
+  "tripnow": {
+    "unknown": "",
+    "trip_now_not_started": "Not started",
+    "trip_now_at_stop": "{{stopKind}} · {{place}}",
+    "trip_now_driving": "Driving to {{to}}",
+    "trip_now_driving_from": "Left {{from}}",
+    "trip_now_completed": "Completed {{at}}",
+    "trip_next_stop": "Next: {{stopKind}} · {{place}} · {{at}}",
+    "trip_next_stop_eta": "Next: {{stopKind}} · {{place}} · ETA {{at}}",
+    "trip_next_stop_untimed": "Next: {{stopKind}} · {{place}}"
+  },
+  "notify": {
+    "unknown": "Notification",
+    "notify_plan_confirmed": "Plan for {{trip}} confirmed (v{{version}})",
+    "notify_plan_rejected": "Plan for {{trip}} was rejected: {{problems}}",
+    "notify_driver_acknowledged": "{{driver}} confirmed plan v{{version}} for {{trip}}",
+    "notify_document_submitted": "{{kind}} for {{order}} submitted by {{uploadedBy}}",
+    "notify_document_submitted_noorder": "{{kind}} submitted by {{uploadedBy}}",
+    "notify_payment_received": "Payment of {{amount}} received for {{invoice}}",
+    "notify_invoice_overdue": "Invoice {{invoice}} ({{client}}) is overdue, {{open}} open",
+    "notify_order_cancelled": "Order {{order}} was cancelled"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "open": "Notifications",
+    "openUnread_one": "Notifications, {{count}} unread",
+    "openUnread_other": "Notifications, {{count}} unread",
+    "markAll": "Mark all as read",
+    "show": "Show notifications",
+    "all": "All {{count}}",
+    "unread": "Unread {{count}}",
+    "groups": {
+      "today": "Today",
+      "earlier": "Earlier"
+    },
+    "empty": "No notifications",
+    "emptyUnread": "Nothing unread",
+    "emptyHint": "Changes to your orders and trips show up here.",
+    "unreadMark": "unread",
+    "category": {
+      "plan": "Plan",
+      "documents": "Documents",
+      "money": "Money",
+      "fleet": "Fleet",
+      "sales": "Sales"
+    },
+    "derivedNote": "Built from your open work items; read status is kept in this browser until the server feed is available."
+  },
+  "list": {
+    "selectAll": "Select all rows",
+    "selectRow": "Select {{name}}",
+    "openDetail": "Open details of {{name}}",
+    "resize": "Resize column {{name}}",
+    "columns": "Columns",
+    "columnsTitle": "Visible columns",
+    "moveUp": "Move {{name}} up",
+    "moveDown": "Move {{name}} down",
+    "resizeHint": "Drag a header edge to resize (or ←/→)",
+    "reset": "Reset",
+    "views": {
+      "label": "View:",
+      "title": "Views",
+      "default": "Default",
+      "mine": "My views",
+      "team": "Shared by team",
+      "sharedMine": "shared",
+      "saveCurrent": "Save current view…",
+      "update": "Update “{{name}}”",
+      "delete": "Delete “{{name}}”",
+      "updated": "View “{{name}}” updated",
+      "deleted": "View “{{name}}” deleted",
+      "saved": "View “{{name}}” saved",
+      "saveTitle": "Save current view",
+      "saveHint": "Saves search, filters, quick view and columns.",
+      "name": "View name",
+      "nameRequired": "Enter a name for the view.",
+      "share": "Share with my team",
+      "shareHint": "Team members see it under “Shared by team” and can use it, but not change it.",
+      "shareUnavailable": "Sharing becomes available when views are stored on the server; for now the view is saved in this browser.",
+      "save": "Save view"
+    }
+  },
+  "orders": {
+    "title": "Orders",
+    "subtitle_one": "{{count}} order · {{total}} contracted",
+    "subtitle_other": "{{count}} orders · {{total}} contracted",
+    "new": "New order",
+    "quickLabel": "Quick views",
+    "quick": {
+      "all": "All",
+      "problem": "With a problem",
+      "planning": "Awaiting planning",
+      "progress": "In progress",
+      "done": "Completed"
+    },
+    "filtersLabel": "Order filters",
+    "searchLabel": "Search orders",
+    "searchPlaceholder": "Order, client, city, trip…",
+    "dateField": "Date to filter by",
+    "byDate": {
+      "loading": "By loading",
+      "unloading": "By unloading",
+      "created": "By creation"
+    },
+    "period": "Period",
+    "periods": {
+      "all": "All periods",
+      "today": "Today",
+      "week": "This week",
+      "month": "This month",
+      "lastMonth": "Last month"
+    },
+    "filters": "Filters",
+    "filtersCount_one": "Filters · {{count}}",
+    "filtersCount_other": "Filters · {{count}}",
+    "any": "Any",
+    "clearFilters": "Clear filters",
+    "done": "Done",
+    "adv": {
+      "status": "Status",
+      "clientId": "Client",
+      "ownerId": "Owner",
+      "transportMode": "Transport mode",
+      "realization": "Realization",
+      "invoicing": "Invoicing",
+      "payment": "Payment"
+    },
+    "cols": {
+      "order": "Order · client",
+      "route": "Route",
+      "dates": "Loading → unloading",
+      "status": "Status",
+      "execution": "Execution",
+      "problem": "Problem",
+      "owner": "Owner",
+      "mode": "Mode · realization",
+      "billing": "Invoicing · payment",
+      "cargo": "Cargo",
+      "created": "Created",
+      "sales": "Sales"
+    },
+    "status": {
+      "draft": "Draft",
+      "active": "Active",
+      "completed": "Completed",
+      "cancelled": "Cancelled"
+    },
+    "phase": {
+      "plan": "Plan",
+      "execution": "Transport",
+      "documents": "Documents",
+      "billing": "Billing",
+      "done": "Closed",
+      "cancelled": "Cancelled"
+    },
+    "phaseAria": "Phase: {{phase}} ({{done}} of {{total}} done)",
+    "phaseDone": "done",
+    "phaseCurrent": "current",
+    "phaseTodo": "to do",
+    "mode": {
+      "domestic": "Domestic",
+      "export": "Export",
+      "import": "Import",
+      "transit": "Transit"
+    },
+    "realization": {
+      "own": "Own fleet",
+      "subcontracted": "Subcontracted",
+      "mixed": "Mixed"
+    },
+    "invoicing": {
+      "notReady": "Not ready",
+      "awaitingDocuments": "Awaiting documents",
+      "ready": "Ready to invoice",
+      "invoiced": "Invoiced"
+    },
+    "payment": {
+      "notDue": "Not due",
+      "partiallyPaid": "Partially paid",
+      "paid": "Paid",
+      "overdue": "Overdue, unpaid"
+    },
+    "via": "via {{places}}",
+    "notPlanned": "Not planned",
+    "notHandedOver": "Not handed over",
+    "documents": "Documents {{done}}/{{total}}",
+    "noProblem": "No problem",
+    "pallets_one": "{{count}} pallet",
+    "pallets_other": "{{count}} pallets",
+    "unknown": "unknown",
+    "noPrice": "No price yet",
+    "caption": "Orders",
+    "empty": "No orders match",
+    "emptyHint": "Check the spelling or search by order number, city or trip.",
+    "footer_one": "{{count}} shown · sales {{total}} · click a row for details",
+    "footer_other": "{{count}} shown · sales {{total}} · click a row for details",
+    "limitedNote": "Execution, problems, owner and billing columns appear once the server provides them.",
+    "nextStep": {
+      "plan": "Assign the order to a trip.",
+      "execution": "Follow the trip until delivery.",
+      "documents": "Collect and review CMR/POD.",
+      "billing": "Issue the invoice and record payment.",
+      "done": "Nothing to do — the order is closed.",
+      "cancelled": "The order is cancelled."
+    },
+    "drawer": {
+      "title": "Order {{number}}",
+      "openOrder": "Open order",
+      "openTrip": "Open trip {{trip}}",
+      "next": "Next step:",
+      "route": "Route",
+      "loading": "Loading · {{place}}",
+      "unloading": "Unloading · {{place}}",
+      "execution": "Execution",
+      "trips": "Trips",
+      "owner": "Owner",
+      "phase": "Phase",
+      "documents": "Documents",
+      "cargo": "Cargo",
+      "pallets": "Pallets",
+      "weight": "Weight",
+      "sales": "Sales",
+      "total": "Total"
+    },
+    "bulk": {
+      "label": "Bulk actions",
+      "selected_one": "{{count}} order selected",
+      "selected_other": "{{count}} orders selected",
+      "export": "Export CSV",
+      "changeOwner": "Change owner",
+      "clear": "Clear selection",
+      "ownerTitle_one": "Change owner of {{count}} order",
+      "ownerTitle_other": "Change owner of {{count}} orders",
+      "ownerHint": "The new owner becomes responsible for the selected orders.",
+      "ownerRequired": "Choose a person.",
+      "choose": "Choose…",
+      "apply": "Change owner",
+      "ownerDone_one": "Owner changed on {{count}} order",
+      "ownerDone_other": "Owner changed on {{count}} orders",
+      "ownerPartial": "Changed {{updated}}, {{failed}} could not be changed"
+    }
+  },
+  "trips": {
+    "title": "Trips",
+    "subtitle": "{{period}} · by trip start",
+    "kindLabel": "Trip type",
+    "kinds": {
+      "all": "All",
+      "own": "Own",
+      "subcontracted": "Subcontracted"
+    },
+    "kind": {
+      "own": "own fleet",
+      "subcontracted": "subcontracted"
+    },
+    "openDispatch": "Open dispatch",
+    "quickLabel": "Quick views",
+    "quick": {
+      "all": "All",
+      "problem": "With a problem",
+      "progress": "In progress",
+      "planned": "Planned",
+      "done": "Completed"
+    },
+    "period": "Period",
+    "periods": {
+      "today": "Today",
+      "week": "This week",
+      "month": "This month",
+      "all": "All periods"
+    },
+    "cols": {
+      "trip": "Trip",
+      "status": "Status",
+      "now": "Now · next",
+      "route": "Route · plan",
+      "executor": "Vehicle · carrier",
+      "orders": "Orders",
+      "problem": "Problem",
+      "load": "Load"
+    },
+    "status": {
+      "draft": "Draft",
+      "validated": "Validated",
+      "conflict": "Conflict",
+      "planned": "Planned",
+      "inProgress": "In progress",
+      "completed": "Completed"
+    },
+    "noVehicle": "No vehicle assigned",
+    "noCarrier": "No carrier assigned",
+    "caption": "Trips",
+    "empty": "No trips in this period",
+    "limitedNote": "“Now · next” and order columns appear once the server provides them.",
+    "drawer": {
+      "title": "Trip {{number}}",
+      "openPlan": "Open in dispatch",
+      "next": "Next",
+      "plan": "Plan",
+      "driver": "Driver",
+      "ackMissing": "Has not confirmed the changed plan"
+    }
+  },
+  "modules": {
+    "missingTitle": "This module isn’t available on the server yet",
+    "missingBody": "The screen is ready, but the server doesn’t offer this data yet. Try again after the next backend update."
+  },
+  "modmsg": {
+    "unknown": "",
+    "payroll_open_trips": "{{driver}}: trips {{trips}} aren’t closed yet, so the per diem may change.",
+    "vat_partly_rejected": "Partly rejected: {{reason}} You can appeal by {{appealDeadline}}.",
+    "payroll_deduction_unconfirmed": "{{driver}}: the {{amount}} deduction isn’t confirmed yet ({{note}}).",
+    "payroll_rates_unconfirmed": "The per diem and the EUR rate aren’t confirmed by the accountant yet.",
+    "excise_receipts_without_plate_one": "{{count}} receipt without a plate",
+    "excise_receipts_without_plate_other": "{{count}} receipts without a plate",
+    "payroll_base_pay_missing": "{{driver}}: base pay isn’t set.",
+    "payroll_days_adjusted": "{{driver}}: days abroad changed by hand from {{computed}} to {{days}}.",
+    "excise_vehicle_not_eligible": "{{vehicle}} is category {{category}}, so its fuel doesn’t count",
+    "excise_vehicle_unknown": "Unknown vehicle {{vehicle}}",
+    "csv_invalid_value": "Row {{row}}: invalid value in “{{column}}”."
+  },
+  "partners": {
+    "title": "Partner network",
+    "subtitle": "Subcontracted carriers: documents, lanes and reliability in one place.",
+    "invite": "Invite a carrier",
+    "kpiLabel": "Partner network summary",
+    "kpi": {
+      "active": "Active",
+      "activeSub_one": "of {{count}} carrier",
+      "activeSub_other": "of {{count}} carriers",
+      "pending": "Waiting for approval",
+      "pendingSub": "documents or contract missing",
+      "cmrExpiring": "CMR expiring",
+      "cmrExpiringSub": "in the next 30 days",
+      "onTime": "On-time",
+      "onTimeSub": "weighted by trips, 90 days",
+      "trips": "Trips",
+      "tripsSub": "last 90 days"
+    },
+    "filterLabel": "Filter by status",
+    "filters": {
+      "all": "All",
+      "active": "Active",
+      "pending": "Waiting",
+      "blocked": "Blocked"
+    },
+    "searchLabel": "Search carriers",
+    "searchPlaceholder": "Name, city or lane…",
+    "cols": {
+      "partner": "Carrier",
+      "country": "Country",
+      "fleet": "Fleet",
+      "lane": "Main lane",
+      "onTime": "On-time",
+      "trips": "Trips (90 d)",
+      "cmr": "CMR policy",
+      "status": "Status"
+    },
+    "status": {
+      "active": "Active",
+      "pending": "Waiting",
+      "blocked": "Blocked"
+    },
+    "doc": {
+      "expired": "expired",
+      "expiring": "expires soon"
+    },
+    "docPill": {
+      "missing": "Missing",
+      "expired": "Expired",
+      "valid": "Valid",
+      "expiring": "Expires soon"
+    },
+    "domestic": "Domestic ({{country}})",
+    "moreLanes_one": "+{{count}} more lane",
+    "moreLanes_other": "+{{count}} more lanes",
+    "tripsCount_one": "{{count}} trip",
+    "tripsCount_other": "{{count}} trips",
+    "pricePerKm": "{{min}}–{{max}} {{currency}}/km",
+    "validTo": "valid to {{date}}",
+    "notDelivered": "not delivered",
+    "empty": "No carriers match the filter.",
+    "drawer": {
+      "sub": "{{city}}, {{country}} · partner since {{year}}",
+      "contact": "Contact",
+      "phone": "Phone",
+      "email": "Email",
+      "lanes": "Lanes",
+      "rating": "Rating",
+      "documents": "Documents",
+      "lastTrips": "Last trips",
+      "noLanes": "No trips with this carrier yet.",
+      "offers": "Trip offers"
+    },
+    "actions": {
+      "approve": "Approve",
+      "block": "Block",
+      "returnToCheck": "Send back to check",
+      "requestDocs": "Request documents",
+      "offerTrip": "Offer a trip",
+      "edit": "Edit"
+    },
+    "toast": {
+      "approve": "{{name}} is approved.",
+      "block": "{{name}} is blocked.",
+      "docsRequested": "Document request sent to {{email}}.",
+      "offered": "Trip {{trip}} offered to {{name}}.",
+      "send-to-check": "{{name}} is back in the check.",
+      "offerAccepted": "Trip {{trip}} is assigned to {{name}}.",
+      "offerDeclined": "Offer for trip {{trip}} is closed.",
+      "saved": "{{name}} is saved."
+    },
+    "docsDialog": {
+      "title": "Request documents",
+      "which": "Which documents?",
+      "hint": "We’ll send the request to {{email}}.",
+      "none": "Choose at least one document.",
+      "send": "Send request"
+    },
+    "offerDialog": {
+      "title": "Offer a trip to {{name}}",
+      "trip": "Trip",
+      "choose": "Choose a trip…",
+      "hint": "Only subcontracted trips without a carrier are listed.",
+      "noTrips": "No subcontracted trips are waiting for a carrier.",
+      "required": "Choose a trip.",
+      "send": "Send offer",
+      "price": "Price",
+      "priceRequired": "Enter a price greater than zero."
+    },
+    "inviteDialog": {
+      "title": "Invite a carrier",
+      "email": "Carrier’s email",
+      "emailInvalid": "Enter a valid email address.",
+      "hint": "The carrier gets a link to fill in its details and upload documents.",
+      "send": "Send invitation",
+      "sent": "Invitation sent to {{email}}.",
+      "name": "Company name",
+      "nameRequired": "Enter the company name.",
+      "country": "Country",
+      "city": "City"
+    },
+    "onTime": "on time",
+    "late": "late",
+    "offerState": {
+      "offered": "Waiting for answer",
+      "accepted": "Accepted",
+      "declined": "Declined"
+    },
+    "reasonDialog": {
+      "blockTitle": "Block {{name}}",
+      "blockHint": "The carrier won’t get new trips. The reason is saved in its history.",
+      "sendToCheckTitle": "Send {{name}} back to check",
+      "sendToCheckHint": "The carrier stays out of new trips until you approve it again.",
+      "reason": "Reason",
+      "required": "Enter the reason."
+    },
+    "rating": {
+      "onTime": "On-time delivery",
+      "documents": "Documents on time",
+      "trips90": "Trips (90 d)",
+      "validDocuments": "Valid documents"
+    },
+    "offer": {
+      "accept": "Mark accepted",
+      "decline": "Mark declined",
+      "acceptFor": "Record that the carrier accepted trip {{trip}}",
+      "declineFor": "Record that the carrier declined trip {{trip}}",
+      "declineTitle": "Carrier declined trip {{trip}}",
+      "declineHint": "Record the answer from {{name}}. The trip stays without a carrier.",
+      "reason": "Reason"
+    },
+    "editDialog": {
+      "title": "Edit {{name}}",
+      "cmrValidTo": "CMR policy valid to",
+      "licenceValidTo": "Licence valid to",
+      "cmrNote": "CMR policy note",
+      "cmrDateRequired": "Enter the date the policy is valid to.",
+      "save": "Save"
+    }
+  },
+  "codeLists": {
+    "title": "Code lists",
+    "subtitle": "Shared values used across orders, trips and finance.",
+    "lists": {
+      "goodsTypes": "Goods types",
+      "vehicleBodies": "Vehicle bodies",
+      "costTypes": "Cost types",
+      "delayReasons": "Delay reasons",
+      "documentTypes": "Document types",
+      "units": "Units of measure",
+      "borderCrossings": "Border crossings",
+      "currencies": "Currencies",
+      "packaging": "Packaging",
+      "equipment": "Equipment"
+    },
+    "extra": {
+      "handling": "Handling",
+      "capacity": "Capacity",
+      "ledgerAccount": "Ledger account",
+      "responsibility": "Responsibility",
+      "requiredFor": "Required for",
+      "symbol": "Symbol",
+      "border": "Border",
+      "exchangeRate": "Exchange rate"
+    },
+    "cols": {
+      "code": "Code",
+      "name": "Name",
+      "usage": "Usage",
+      "status": "Status"
+    },
+    "count_one": "{{count}} item",
+    "count_other": "{{count}} items",
+    "used_one": "used {{n}} time",
+    "used_other": "used {{n}} times",
+    "unused": "not used yet",
+    "active": "Active",
+    "inactive": "Inactive",
+    "activate": "Activate {{name}}",
+    "deactivate": "Deactivate {{name}}",
+    "searchLabel": "Search this list",
+    "searchPlaceholder": "Code or name…",
+    "empty": "No items match the search.",
+    "add": "New item",
+    "toast": {
+      "added": "{{name}} added to {{list}}.",
+      "activated": "{{name}} is active.",
+      "deactivated": "{{name}} is inactive."
+    },
+    "form": {
+      "title": "New item: {{list}}",
+      "codeRequired": "Enter a code.",
+      "nameRequired": "Enter a name.",
+      "codeTaken": "Code {{code}} is already in use.",
+      "codePlaceholder": "e.g. R09",
+      "optional": "Optional",
+      "save": "Add item",
+      "codeInvalid": "Use letters, digits, dash, dot or underscore (up to 20)."
+    }
+  },
+  "banks": {
+    "title": "Banks",
+    "subtitle": "Statements from your accounts, matched with invoices and costs.",
+    "import": "Import statement",
+    "primary": "primary",
+    "statement": "Statement {{number}} · {{date}}",
+    "accountAll": "Showing all accounts. Choose an account to filter.",
+    "accountFiltered": "Showing one account. Choose it again to show all.",
+    "kpiLabel": "Bank summary",
+    "kpi": {
+      "open": "To match",
+      "lastStatement": "Last statement",
+      "lastStatementSub": "{{number}} · {{currency}} account",
+      "openSplit": "{{incoming}} incoming · {{outgoing}} outgoing",
+      "suggested": "With a suggestion",
+      "suggestedSub": "ready to match",
+      "matchedMonth": "Matched this month",
+      "matchedMonthSub": "matched or recorded as cost"
+    },
+    "tabsLabel": "Statement lines",
+    "tabs": {
+      "open": "To match",
+      "matched": "Matched",
+      "all": "All"
+    },
+    "tableCaption": "Statement lines",
+    "cols": {
+      "date": "Date",
+      "counterparty": "Counterparty",
+      "reference": "Reference",
+      "amount": "Amount",
+      "suggestion": "Suggested match",
+      "action": "Action"
+    },
+    "incoming": "incoming",
+    "outgoing": "outgoing",
+    "match": "Match",
+    "matchAria": "Match {{counterparty}} with {{document}}",
+    "matched": "Matched",
+    "unmatched": "Not matched",
+    "matchWith": "Match with {{document}}",
+    "recordCost": "Record as cost",
+    "empty": "No statement lines.",
+    "emptyOpen": "Everything is matched.",
+    "drawer": {
+      "account": "Account",
+      "statement": "Statement",
+      "matchedTo": "Matched to",
+      "cost": "Recorded as cost: {{type}}",
+      "suggestion": "Suggested match",
+      "noSuggestion": "No match suggested. Check the reference, or match it from the invoice.",
+      "costType": "Cost type",
+      "description": "Description",
+      "counterpartyAccount": "Counterparty account",
+      "matchElsewhere": "To match it with another document, open the document and record the payment there.",
+      "noSuggestionCost": "No incoming invoice to match. Record it as a cost.",
+      "costDescription": "Description"
+    },
+    "toast": {
+      "matched": "{{amount}} matched with {{document}}.",
+      "recordedCost": "Recorded as cost: {{type}}.",
+      "imported": "Statement {{number}} imported: {{count}} lines, {{matched}} with a suggested match."
+    },
+    "recorded": "Recorded as cost",
+    "noSuggestion": "No suggestion",
+    "confidence": {
+      "high": "High match",
+      "medium": "Possible match",
+      "low": "Weak match"
+    },
+    "reason": {
+      "referenceMatches": "Reference number matches",
+      "amountEqualsOpen": "Amount equals the open amount",
+      "partialPayment": "Partial payment",
+      "partyMatches": "Counterparty matches",
+      "amountMatches": "Amount matches"
+    }
+  },
+  "payroll": {
+    "title": "Payroll",
+    "titleMonth": "Payroll for {{month}}",
+    "monthLabel": "Month",
+    "none": "No payroll runs yet.",
+    "state": {
+      "draft": "In preparation",
+      "approved": "Approved for payment",
+      "paid": "Paid",
+      "paidOn": "Paid {{date}}"
+    },
+    "note": "Due {{due}} · per diem {{rate}} per day abroad · NBS rate {{fx}} RSD/EUR",
+    "kpiLabel": "Payroll summary",
+    "kpi": {
+      "total": "Total for payment",
+      "drivers_one": "{{count}} driver",
+      "drivers_other": "{{count}} drivers",
+      "perDiem": "Per diems",
+      "days_one": "{{count}} day abroad",
+      "days_other": "{{count}} days abroad",
+      "overtime": "Overtime",
+      "overtimeSub": "from tachograph data",
+      "deductions": "Deductions",
+      "deductionsPending": "waiting for approval",
+      "none": "none"
+    },
+    "checkBefore": "Check before you approve",
+    "cols": {
+      "driver": "Driver",
+      "vehicle": "Vehicle",
+      "base": "Base salary",
+      "days": "Days abroad",
+      "perDiem": "Per diem (RSD)",
+      "overtime": "Overtime",
+      "deductions": "Deductions",
+      "total": "Total"
+    },
+    "daysShort_one": "{{count}} day",
+    "daysShort_other": "{{count}} days",
+    "total": "Total",
+    "export": "Export for accounting",
+    "approve": "Approve payroll",
+    "paymentOrder": "Download bulk payment order",
+    "toast": {
+      "exported": "Export downloaded.",
+      "approved": "Payroll for {{month}} is approved.",
+      "paymentOrder": "Bulk payment order downloaded.",
+      "paid": "Payroll for {{month}} is marked as paid.",
+      "ratesConfirmed": "Rates confirmed and the payroll recalculated.",
+      "deductionConfirmed": "Deduction for {{driver}} confirmed."
+    },
+    "noteDue": "Due {{due}}",
+    "notePaid": "Paid {{date}}.",
+    "markPaid": "Mark as paid",
+    "ratesUnconfirmed": "The per diem and the EUR rate are defaults. Ask the accountant to confirm them before you approve.",
+    "deductionUnconfirmed": "not confirmed",
+    "confirmRates": "Confirm rates",
+    "blocking": "(blocks approval)",
+    "confirmDeduction": "Confirm",
+    "confirmDeductionFor": "Confirm the deduction for {{driver}}",
+    "resolveFirst": "Resolve the warnings that block approval first."
+  },
+  "vatRefund": {
+    "title": "Foreign VAT refund",
+    "subtitle": "Claims for VAT paid abroad on fuel, tolls and services.",
+    "new": "New claim",
+    "kpiLabel": "VAT refund summary",
+    "kpi": {
+      "approved": "Approved",
+      "awaitingPayment": "waiting for payment",
+      "inProgress": "In progress",
+      "drafts_one": "{{count}} draft",
+      "drafts_other": "{{count}} drafts",
+      "refunded": "Refunded this year",
+      "refundedSub": "paid out",
+      "available": "Card receipts to claim",
+      "availableSub": "not on a claim yet",
+      "nextDeadline": "next deadline {{date}}"
+    },
+    "filterLabel": "Filter claims",
+    "filter": {
+      "all": "All",
+      "open": "Open",
+      "closed": "Closed"
+    },
+    "cols": {
+      "number": "Claim",
+      "country": "Country",
+      "period": "Period",
+      "receipts": "Receipts",
+      "gross": "Gross",
+      "vat": "VAT",
+      "status": "Status",
+      "date": "Date"
+    },
+    "rate": "VAT {{rate}} %",
+    "state": {
+      "draft": "In preparation",
+      "submitted": "Submitted",
+      "approved": "Approved",
+      "paid": "Paid",
+      "rejected": "Rejected",
+      "appeal": "Appeal"
+    },
+    "when": {
+      "deadline": "deadline {{date}}",
+      "submitted": "submitted {{date}}",
+      "decided": "decision {{date}}",
+      "paid": "paid {{date}}"
+    },
+    "empty": "No claims match the filter.",
+    "periodLine": "{{from}} – {{to}} · VAT {{rate}} %",
+    "stepsLabel": "Claim progress",
+    "steps": {
+      "draft": "In preparation",
+      "submitted": "Submitted",
+      "decision": "Decision",
+      "rejected": "Rejected",
+      "paid": "Paid",
+      "done": "(done)",
+      "appeal": "Appeal"
+    },
+    "issueTitle": "Before you submit",
+    "rejectedTitle": "Decision",
+    "receipts_one": "{{count}} receipt",
+    "receipts_other": "{{count}} receipts",
+    "noReceipts": "No receipts yet. Add them from fuel cards.",
+    "rcols": {
+      "date": "Date",
+      "description": "Description",
+      "gross": "Gross",
+      "vat": "VAT",
+      "action": "Action"
+    },
+    "total": "Total",
+    "addFromCards": "Add receipts from cards",
+    "submit": "Submit claim",
+    "appeal": "Prepare appeal",
+    "toast": {
+      "added_one": "{{count}} receipt added from fuel cards.",
+      "added_other": "{{count}} receipts added from fuel cards.",
+      "noneNew": "No new card receipts for this period.",
+      "submitted": "Claim {{number}} is submitted.",
+      "created": "Claim {{number}} is created.",
+      "removed": "Receipt removed.",
+      "paid": "Claim {{number}} is marked as paid.",
+      "approved": "Decision saved: claim {{number}} is approved.",
+      "rejected": "Decision saved: claim {{number}} is rejected.",
+      "appeal": "Appeal for claim {{number}} is sent."
+    },
+    "form": {
+      "title": "New VAT refund claim",
+      "description": "Choose the country and the period. Receipts are added afterwards.",
+      "country": "Country",
+      "from": "Period from",
+      "to": "Period to",
+      "save": "Create claim"
+    },
+    "category": {
+      "fuel": "Fuel",
+      "toll": "Toll",
+      "service": "Service",
+      "parking": "Parking",
+      "other": "Other"
+    },
+    "recordDecision": "Record decision",
+    "markPaid": "Mark as paid",
+    "approvedTitle": "Approved",
+    "approvedVat": "Approved refund: {{amount}}",
+    "removeReceipt": "Remove receipt {{description}}",
+    "remove": "Remove",
+    "decision": {
+      "title": "Decision on claim {{number}}",
+      "outcome": "Outcome",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "amount": "Approved VAT ({{currency}})",
+      "amountInvalid": "Enter an amount no larger than the claimed VAT.",
+      "reason": "Reason for rejection",
+      "reasonRequired": "Enter the reason.",
+      "save": "Save decision"
+    },
+    "appealDialog": {
+      "title": "Appeal for claim {{number}}",
+      "hint": "Describe why the decision should be changed. The note goes into the claim’s history.",
+      "note": "Appeal note",
+      "required": "Enter the appeal note.",
+      "send": "Send appeal"
+    },
+    "appealBy": "You can appeal by {{date}}.",
+    "importCards": "Import card receipts",
+    "cardImport": {
+      "title": "Import card receipts",
+      "hint": "Upload the CSV export from your fuel or toll card provider. Rows already imported are skipped.",
+      "file": "CSV file",
+      "columns": "Columns:",
+      "result": "{{imported}} imported, {{skipped}} already there.",
+      "rowErrors_one": "{{count}} row skipped:",
+      "rowErrors_other": "{{count}} rows skipped:",
+      "done": "Done",
+      "submit": "Import"
+    }
+  },
+  "excise": {
+    "title": "Excise refund",
+    "titleQuarter": "Excise refund {{quarter}}",
+    "quarterLabel": "Quarter",
+    "none": "No quarters yet.",
+    "state": {
+      "open": "In progress",
+      "submitted": "Submitted",
+      "paid": "Paid",
+      "approved": "Approved"
+    },
+    "note": "Submit by {{due}}. Only fuel for goods vehicles of category N2 and N3 counts.",
+    "kpiLabel": "Excise refund summary",
+    "kpi": {
+      "liters": "Diesel",
+      "vehicles_one": "{{count}} vehicle",
+      "vehicles_other": "{{count}} vehicles",
+      "amount": "Refund",
+      "rate": "at {{rate}} RSD/l",
+      "toFix": "Receipts to fix",
+      "toFixSub": "vehicles with warnings",
+      "allGood": "all receipts are in order",
+      "due": "Deadline",
+      "dueSub": "for submission"
+    },
+    "liters": "{{value}} l",
+    "cols": {
+      "plate": "Plate",
+      "type": "Vehicle",
+      "liters": "Litres",
+      "receipts": "Receipts",
+      "amount": "Amount (RSD)",
+      "check": "Check"
+    },
+    "ok": "In order",
+    "total": "Total",
+    "conditions": "Conditions for submission",
+    "checkOk": "met",
+    "checkMissing": "not met yet",
+    "rateLine": "Rate for the quarter: {{rate}} RSD per litre.",
+    "submit": "Submit claim",
+    "toast": {
+      "submitted": "Excise refund for {{quarter}} is submitted.",
+      "exported": "Specification downloaded.",
+      "confirmed": "Confirmation saved.",
+      "paid": "Excise refund for {{quarter}} is marked as paid.",
+      "approved": "Decision saved: {{quarter}} is approved.",
+      "returned": "Decision saved: {{quarter}} is back in progress.",
+      "rateConfirmed": "Excise rate confirmed."
+    },
+    "noteState": {
+      "submitted": "Submitted, waiting for the decision.",
+      "approved": "Approved, waiting for payment.",
+      "paid": "Paid."
+    },
+    "rateUnconfirmed": "The rate of {{rate}} RSD per litre is a default. Ask the accountant to confirm it before you submit.",
+    "category": "category {{category}}",
+    "confirmTitle": "Confirm by hand",
+    "confirm": {
+      "mileageRecords": "Mileage records are kept for every vehicle",
+      "specificationSigned": "The specification is signed"
+    },
+    "confirmSave": "Save confirmation",
+    "conditionsNotMet": "The claim can’t be submitted yet. Not met: {{failed}}.",
+    "markPaid": "Mark as paid",
+    "exportCsv": "Download specification (CSV)",
+    "check": {
+      "receiptsWithPlate": "Every receipt has a licence plate",
+      "vehiclesN2N3": "All vehicles are category N2 or N3",
+      "mileageRecords": "Mileage records for the quarter are kept",
+      "specificationSigned": "Specification is signed"
+    },
+    "notEnded": "You can submit once the quarter has ended.",
+    "recordDecision": "Record decision",
+    "decision": {
+      "title": "Decision for {{quarter}}",
+      "outcome": "Outcome",
+      "approved": "Approved",
+      "returned": "Returned for correction",
+      "amount": "Approved amount (RSD)",
+      "amountInvalid": "Enter an amount no larger than the claimed refund.",
+      "note": "Note",
+      "save": "Save decision"
+    },
+    "confirmRate": "Confirm rate"
+  }
+}

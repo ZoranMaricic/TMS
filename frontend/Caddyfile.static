@@ -1,0 +1,27 @@
+# Static file server inside the tms-web container (plain HTTP; HTTPS is done by the shared Caddy).
+{
+	auto_https off
+	admin off
+}
+
+(spa) {
+	encode zstd gzip
+	# Hashed build assets never change: cache them for a year.
+	@assets path /assets/*
+	header @assets Cache-Control "public, max-age=31536000, immutable"
+	# The app shell and the service worker must always be fresh, or users keep an old version.
+	@shell path / /index.html /sw.js /registerSW.js /manifest.webmanifest
+	header @shell Cache-Control "no-cache"
+	try_files {path} /index.html
+	file_server
+}
+
+:8081 {
+	root * /srv/office
+	import spa
+}
+
+:8082 {
+	root * /srv/driver
+	import spa
+}

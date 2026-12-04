@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<title>Naplata</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600&amp;display=swap">
+<style>
+body{margin:0;background:#F5F6F8}
+a{color:#1F4FD1;text-decoration:none}a:hover{color:#163A9E}
+.skip{position:absolute;left:-9999px;top:12px;z-index:10;background:#fff;color:#14171C;padding:10px 14px;border-radius:8px;font-weight:600}.skip:focus{left:12px}
+:focus-visible{outline:3px solid #1F4FD1;outline-offset:2px}
+</style>
+</helmet>
+<a class="skip" href="#main">Preskoči na sadržaj</a>
+<div style="display:flex;flex-wrap:wrap;min-height:1000px;font-family:Inter,system-ui,sans-serif;color:#14171C;font-size:14px;background:#F5F6F8">
+<nav aria-label="Glavni meni" style="flex:0 0 232px;background:#14171C;color:#C9CED6;padding:20px 14px;display:flex;flex-direction:column;gap:4px;box-sizing:border-box">
+<div style="display:flex;align-items:center;gap:10px;padding:4px 10px 18px"><div style="width:30px;height:30px;border-radius:8px;background:#1F4FD1;color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk';font-weight:600;font-size:13px">TMS</div><div style="display:flex;flex-direction:column"><span style="color:#fff;font-weight:600;font-size:13px">Primer firma d.o.o.</span><span style="font-size:12px;color:#9AA3AF">firma.tms.example</span></div></div>
+<a href="Main.dc.html" style="padding:10px 12px;border-radius:8px;color:#C9CED6;display:flex;justify-content:space-between;align-items:center">Radni pregled<span style="background:#D06A00;color:#14171C;border-radius:10px;padding:1px 8px;font-size:12px;font-weight:700">7</span></a>
+<a href="Ponuda.dc.html" style="padding:10px 12px;border-radius:8px;color:#C9CED6">Prodaja</a>
+<a href="Dispec.dc.html" style="padding:10px 12px;border-radius:8px;color:#C9CED6">Dispečing</a>
+<a href="Main.dc.html" style="padding:10px 12px;border-radius:8px;color:#C9CED6">Flota</a>
+<a href="Obracun.dc.html" aria-current="page" style="padding:10px 12px;border-radius:8px;background:#262B33;color:#fff;font-weight:600">Finansije</a>
+<div style="flex:1"></div><a href="Main.dc.html" style="padding:10px 12px;border-radius:8px;color:#9AA3AF;font-size:13px">Podešavanja</a>
+<div style="padding:10px 12px;font-size:12px;color:#9AA3AF;border-top:1px solid #262B33;margin-top:6px">J. Ilić · Računovođa</div></nav>
+<main id="main" style="flex:999 1 560px;min-width:0;padding:20px 32px 40px;box-sizing:border-box;display:flex;flex-direction:column;gap:18px">
+<div style="font-size:13px;color:#5B6472"><a href="Obracun.dc.html">Finansije</a> / <a href="Naplata.dc.html">Fakture</a> / F-2026-0104</div>
+<div role="status" style="background:#E8EEFC;border:1px solid #C9D3F2;border-radius:12px;padding:16px 20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px">
+<div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:'Space Grotesk';font-size:22px;font-weight:600;color:#14171C">✓ Nalog N-2026-0184 je zatvoren</span><span style="color:#163A9E">Isporučeno, dokumentovano, fakturisano i naplaćeno. Saldo 0,00 EUR.</span></div>
+<a href="Main.dc.html" style="height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 16px;background:#fff;color:#14171C;border:1px solid #E3E6EB;border-radius:10px;font:inherit;font-weight:500">Nazad na Radni pregled</a></div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px">
+<div style="background:#fff;border:1px solid #E3E6EB;border-top:4px solid #1F4FD1;border-radius:10px;padding:12px 14px"><div style="font-size:12px;font-weight:600;letter-spacing:.04em;color:#5B6472">1 · PLAN</div><div style="font-weight:600">✓ Potvrđen</div></div>
+<div style="background:#fff;border:1px solid #E3E6EB;border-top:4px solid #1F4FD1;border-radius:10px;padding:12px 14px"><div style="font-size:12px;font-weight:600;letter-spacing:.04em;color:#5B6472">2 · IZVRŠENJE</div><div style="font-weight:600">✓ Isporučeno 1.12.</div></div>
+<div style="background:#fff;border:1px solid #E3E6EB;border-top:4px solid #1F4FD1;border-radius:10px;padding:12px 14px"><div style="font-size:12px;font-weight:600;letter-spacing:.04em;color:#5B6472">3 · DOKUMENTI</div><div style="font-weight:600">✓ 2 od 2 prihvaćeno</div></div>
+<div style="background:#fff;border:1px solid #E3E6EB;border-top:4px solid #1F4FD1;border-radius:10px;padding:12px 14px"><div style="font-size:12px;font-weight:600;letter-spacing:.04em;color:#5B6472">4 · NAPLATA</div><div style="font-weight:600">✓ 1.240,00 EUR</div></div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+<section style="flex:2 1 560px;min-width:0;background:#fff;border:1px solid #E3E6EB;border-radius:12px;padding:18px 20px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px"><h2 style="margin:0;font-size:16px;font-weight:600">Faktura F-2026-0104 · 1.240,00 EUR</h2><span style="font-size:13px;color:#5B6472">Izdata 1.12. · PDF spreman · poslata 1.12.</span></div>
+<div role="img" aria-label="Naplaćeno 1.240 od 1.240 EUR: avans 620, uplate 400 i 220" style="display:flex;height:28px;border-radius:6px;overflow:hidden;font-size:12px;font-weight:600;color:#fff">
+<span style="flex:620;background:#163A9E;display:flex;align-items:center;padding-left:8px">Avans 620</span><span style="flex:400;background:#1F4FD1;display:flex;align-items:center;padding-left:8px;border-left:2px solid #fff">400</span><span style="flex:220;background:#4D72DB;display:flex;align-items:center;padding-left:8px;border-left:2px solid #fff">220</span></div>
+<table style="width:100%;border-collapse:collapse;font-size:14px">
+<thead><tr style="text-align:left;font-size:12px;color:#5B6472"><th style="padding:8px 0;font-weight:500">Uplata</th><th style="font-weight:500">Datum</th><th style="font-weight:500;text-align:right">Primenjeno</th><th style="font-weight:500;text-align:right">Ostaje</th></tr></thead>
+<tbody>
+<tr style="border-top:1px solid #EEF0F3"><td style="padding:10px 0">Avans · preneto sa AF-0031</td><td>27.11.</td><td style="text-align:right">620,00</td><td style="text-align:right">620,00</td></tr>
+<tr style="border-top:1px solid #EEF0F3"><td style="padding:10px 0">Uplata U-0451</td><td>3.12.</td><td style="text-align:right">400,00</td><td style="text-align:right">220,00</td></tr>
+<tr style="border-top:1px solid #EEF0F3"><td style="padding:10px 0">Uplata U-0467</td><td>10.12.</td><td style="text-align:right">220,00</td><td style="text-align:right;font-weight:700">0,00 EUR</td></tr>
+</tbody></table>
+<p style="margin:0;font-size:12px;color:#5B6472">Ukupno primljeno 1.240,00 EUR. Svaka uplata je primenjena jednom; slobodan kredit klijenta: 0,00 EUR.</p>
+</section>
+<aside style="flex:1 1 300px;min-width:0;background:#fff;border:1px solid #E3E6EB;border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:10px">
+<h2 style="margin:0;font-size:16px;font-weight:600">Raspodeli novu uplatu</h2>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500">Uplata<input value="U-0467 · 220,00 EUR · [Klijent]" style="height:40px;border:1px solid #C9CED6;border-radius:8px;padding:0 10px;font:inherit;color:#14171C;background:#fff;box-sizing:border-box;width:100%"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500">Na fakturu<input value="F-2026-0104 · otvoreno 220,00" style="height:40px;border:1px solid #C9CED6;border-radius:8px;padding:0 10px;font:inherit;color:#14171C;background:#fff;box-sizing:border-box;width:100%"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500">Iznos<input value="220,00" style="height:40px;border:1px solid #C9CED6;border-radius:8px;padding:0 10px;font:inherit;color:#14171C;background:#fff;box-sizing:border-box;width:100%"></label>
+<p style="margin:0;font-size:12px;color:#5B6472">Ista valuta kao faktura. Višak ostaje slobodan kredit klijenta.</p>
+<button style="height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 16px;background:#1F4FD1;color:#fff;border:0;border-radius:10px;font:inherit;font-weight:600;justify-content:center">Primeni uplatu</button>
+</aside>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

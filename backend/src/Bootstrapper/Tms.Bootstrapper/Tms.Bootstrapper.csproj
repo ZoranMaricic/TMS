@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <RootNamespace>Tms.Bootstrapper</RootNamespace>
+    <UserSecretsId>tms-bootstrapper</UserSecretsId>
+    <OpenApiGenerateDocuments>true</OpenApiGenerateDocuments>
+    <OpenApiDocumentsDirectory>$(MSBuildThisFileDirectory)../../..</OpenApiDocumentsDirectory>
+    <OpenApiGenerateDocumentsOptions>--file-name openapi --openapi-version OpenApi3_0</OpenApiGenerateDocumentsOptions>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../Modules/Access/Tms.Modules.Access.Api/Tms.Modules.Access.Api.csproj" />
+    <ProjectReference Include="../../Modules/Parties/Tms.Modules.Parties.Api/Tms.Modules.Parties.Api.csproj" />
+    <ProjectReference Include="../../Modules/Sales/Tms.Modules.Sales.Api/Tms.Modules.Sales.Api.csproj" />
+    <ProjectReference Include="../../Modules/Transport/Tms.Modules.Transport.Api/Tms.Modules.Transport.Api.csproj" />
+    <ProjectReference Include="../../Modules/Fleet/Tms.Modules.Fleet.Api/Tms.Modules.Fleet.Api.csproj" />
+    <ProjectReference Include="../../Modules/Finance/Tms.Modules.Finance.Api/Tms.Modules.Finance.Api.csproj" />
+    <ProjectReference Include="../../Modules/Documents/Tms.Modules.Documents.Api/Tms.Modules.Documents.Api.csproj" />
+    <ProjectReference Include="../../Modules/Reporting/Tms.Modules.Reporting.Api/Tms.Modules.Reporting.Api.csproj" />
+    <ProjectReference Include="../../Shared/Tms.Shared.Infrastructure/Tms.Shared.Infrastructure.csproj" />
+    <ProjectReference Include="../../Saga/Tms.Modules.Saga/Tms.Modules.Saga.csproj" />
+    <ProjectReference Include="../../Modules/Catalog/Tms.Modules.Catalog.Api/Tms.Modules.Catalog.Api.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+    <PackageReference Include="Microsoft.OpenApi" />
+    <PackageReference Include="Microsoft.Extensions.ApiDescription.Server" PrivateAssets="all" />
+    <PackageReference Include="Swashbuckle.AspNetCore.SwaggerUI" />
+    <PackageReference Include="Swashbuckle.AspNetCore.ReDoc" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all" />
+  </ItemGroup>
+</Project>

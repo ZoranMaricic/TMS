@@ -1,0 +1,12 @@
+packages:
+  - apps/*
+  - packages/*
+allowBuilds:
+  esbuild: true
+  msw: false
+minimumReleaseAgeExclude:
+  - '@playwright/test@1.65.2'
+  - globals@17.15.0
+  - playwright-core@1.65.2
+  - playwright@1.65.2
+  - tailwind-merge@3.7.2

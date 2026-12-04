@@ -1,0 +1,9 @@
+[
+  { "id": "01937a00-0000-7000-8000-000000000101", "email": "ana.markovic@primer.example", "displayName": "Ana Marković", "password": "Demo123!", "roles": ["dispatcher"], "team": "Dispečing Beograd" },
+  { "id": "01937a00-0000-7000-8000-000000000102", "email": "stefan.jovanovic@primer.example", "displayName": "Stefan Jovanović", "password": "Demo123!", "roles": ["sales"], "team": "Prodaja" },
+  { "id": "01937a00-0000-7000-8000-000000000103", "email": "jelena.ilic@primer.example", "displayName": "Jelena Ilić", "password": "Demo123!", "roles": ["accountant"], "team": "Finansije" },
+  { "id": "01937a00-0000-7000-8000-000000000104", "email": "marko.stanic@primer.example", "displayName": "Marko Stanić", "password": "Demo123!", "roles": ["fleet"], "team": "Flota" },
+  { "id": "01937a00-0000-7000-8000-000000000105", "email": "milan.djordjevic@primer.example", "displayName": "Milan Đorđević", "password": "Demo123!", "roles": ["manager"], "team": "Uprava" },
+  { "id": "01937a00-0000-7000-8000-000000000106", "email": "milos.petrovic@primer.example", "displayName": "Miloš Petrović", "password": "Demo123!", "roles": ["driver"], "team": null },
+  { "id": "01937a00-0000-7000-8000-000000000107", "email": "dragan.nikolic@primer.example", "displayName": "Dragan Nikolić", "password": "Demo123!", "roles": ["driver"], "team": null }
+]

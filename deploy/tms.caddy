@@ -1,0 +1,26 @@
+# Caddy config for TMS. Copied to /opt/apps/caddy/sites/tms.caddy by GitHub Actions.
+# HTTPS certificates are created and renewed automatically once DNS points at the server.
+# The presentational website (svercer.com, www) is on Hetzner konsoleH, not here.
+
+(tms_api) {
+	# API on the same origin as the app: cookie login + antiforgery need that.
+	handle /api/* {
+		reverse_proxy tms-api:8080
+	}
+}
+
+app.svercer.com {
+	encode zstd gzip
+	import tms_api
+	handle {
+		reverse_proxy tms-web:8081
+	}
+}
+
+vozac.svercer.com {
+	encode zstd gzip
+	import tms_api
+	handle {
+		reverse_proxy tms-web:8082
+	}
+}

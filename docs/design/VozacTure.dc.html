@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<title>Vozač — moje ture</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1F4FD1;text-decoration:none}a:hover{color:#163A9E}
+.skip{position:absolute;left:-9999px;top:12px;z-index:10;background:#fff;color:#14171C;padding:10px 14px;border-radius:8px;font-weight:600}.skip:focus{left:12px}
+:focus-visible{outline:3px solid #1F4FD1;outline-offset:2px}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#F5F6F8;font-family:Inter,system-ui,sans-serif;color:#14171C;display:flex;flex-direction:column;overflow:hidden">
+<header style="display:flex;align-items:center;justify-content:space-between;padding:16px;background:#14171C;color:#fff">
+<div style="display:flex;flex-direction:column"><span style="font-weight:600;font-size:18px">Moje ture</span><span style="font-size:12px;color:#9AA3AF">M. Petrović · Primer firma</span></div>
+<span style="font-size:12px;color:#B9F0C9;display:flex;align-items:center;gap:6px"><span style="width:8px;height:8px;border-radius:50%;background:#3CCB6A"></span>Na mreži</span>
+</header>
+<div style="flex:1;padding:14px 16px;display:flex;flex-direction:column;gap:12px">
+<a href="Vozac.dc.html" role="alert" style="background:#FFF4E8;border:1px solid #F5C995;border-radius:10px;color:#5C2C00;padding:12px 14px;display:flex;flex-direction:column;gap:4px;color:#5C2C00"><strong>Plan ture T-0410 je izmenjen</strong><span style="font-size:13px">Verzija 4: zamenjen prevoznik za drugu etapu. Pregledaj i potvrdi.</span></a>
+<section style="background:#fff;border:2px solid #1F4FD1;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px">
+<span style="font-size:12px;font-weight:700;letter-spacing:.05em;color:#163A9E">DANAS · U TOKU</span>
+<span style="font-family:'Space Grotesk';font-size:22px;font-weight:600">T-0410 · BG-123-AA</span>
+<span style="font-size:14px">Sledeće: <strong>Niš, istovar</strong> · 14:00–16:00</span>
+<div role="img" aria-label="Stajanje 3 od 4" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px"><span style="height:6px;border-radius:3px;background:#1F4FD1"></span><span style="height:6px;border-radius:3px;background:#1F4FD1"></span><span style="height:6px;border-radius:3px;background:#D06A00"></span><span style="height:6px;border-radius:3px;background:#D5D9E0"></span></div>
+<span style="font-size:12px;color:#5B6472">Stajanje 3 od 4 · 12 paleta na vozilu</span>
+<a href="Vozac.dc.html" style="height:52px;display:flex;align-items:center;justify-content:center;background:#1F4FD1;color:#fff;border-radius:12px;font-weight:700;font-size:16px;margin-top:4px">Pregledaj i potvrdi plan</a>
+</section>
+<h2 style="margin:6px 0 0;font-size:14px;color:#5B6472">Naredne</h2>
+<div style="background:#fff;border:1px solid #E3E6EB;border-radius:12px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center"><div><div style="font-weight:600">T-0421 · sutra 07:00</div><div style="font-size:13px;color:#5B6472">Beograd → Kragujevac · 3 stajanja</div></div><span aria-hidden="true" style="color:#8C96A3">›</span></div>
+<h2 style="margin:6px 0 0;font-size:14px;color:#5B6472">Poslednjih 7 dana</h2>
+<div style="background:#fff;border:1px solid #E3E6EB;border-radius:12px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center"><div><div style="font-weight:600">T-0398 · 27.11.</div><div style="font-size:13px;color:#5B6472">Završena · 2 dokumenta poslata</div></div><span aria-hidden="true" style="color:#8C96A3">›</span></div>
+</div>
+<div style="padding:12px 16px 20px;border-top:1px solid #E3E6EB;background:#fff;display:flex;justify-content:space-between;align-items:center;font-size:13px"><span style="color:#5B6472">Pomoć: pozovi dispečera</span><button style="height:44px;padding:0 14px;border:1px solid #E3E6EB;background:#fff;border-radius:10px;font:inherit">Odjavi se</button></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

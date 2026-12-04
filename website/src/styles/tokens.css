@@ -1,0 +1,169 @@
+/*
+ * Design tokens copied from frontend/packages/ui/src/styles/tokens.css
+ * (light values from docs/design, dark values tuned for WCAG 2.2 AA).
+ * Keep in sync with the app. Plain CSS: the site does not use Tailwind.
+ */
+:root {
+  color-scheme: light;
+
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --surface-2: #f0f2f5;
+  --surface-sunken: #f5f6f8;
+  --border: #e3e6eb;
+  --border-subtle: #eef0f3;
+  --border-strong: #c9ced6;
+  --input-border: #c9ced6;
+
+  --ink: #14171c;
+  --muted: #5b6472;
+  --faint: #8c96a3;
+  --disabled-bg: #c9ced6;
+  --disabled-fg: #3d4450;
+
+  --primary: #1f4fd1;
+  --primary-hover: #163a9e;
+  --primary-fg: #ffffff;
+  --link: #1f4fd1;
+  --link-hover: #163a9e;
+  --primary-ink: #163a9e;
+  --primary-soft: #e8eefc;
+  --primary-border: #c9d3f2;
+  --focus: #1f4fd1;
+
+  /* status: flow bar, charts */
+  --status-done: #1f4fd1;
+  --status-progress: #4d72db;
+  --status-problem: #d06a00;
+  --status-neutral: #c9ced6;
+  --status-empty: #e3e6eb;
+  --status-empty-border: #87919e;
+
+  --warn: #d06a00;
+  --warn-strong: #8a4100;
+  --warn-ink: #8a4100;
+  --warn-ink-strong: #5c2c00;
+  --warn-soft: #fff4e8;
+  --warn-soft-2: #fff9f2;
+  --warn-border: #f5c995;
+
+  /* hatched "draft · not reserved" */
+  --hatch-a: #f3f6fe;
+  --hatch-b: #ffffff;
+  --hatch-border: #4d72db;
+  --hatch-bar-a: #4d72db;
+  --hatch-bar-b: #c9d3f2;
+  --hatch-mini-a: #c9d3f2;
+  --hatch-mini-b: #ffffff;
+
+  /* reservation timeline */
+  --res-busy: #8c96a3;
+  --res-absent: #c9ced6;
+
+  /* payment chart */
+  --chart-1: #163a9e;
+  --chart-2: #1f4fd1;
+  --chart-3: #476cd6;
+  --chart-fg: #ffffff;
+
+  /* app chrome (always dark) */
+  --chrome: #14171c;
+  --chrome-2: #262b33;
+  --chrome-ink: #c9ced6;
+  --chrome-muted: #9aa3af;
+  --chrome-strong: #ffffff;
+  --online: #3ccb6a;
+  --online-ink: #b9f0c9;
+  --offline: #8c96a3;
+
+  --tooltip-bg: #14171c;
+  --tooltip-fg: #ffffff;
+  --shadow-pop: 0 8px 24px rgba(20, 23, 28, 0.12);
+  --overlay: rgba(20, 23, 28, 0.45);
+}
+
+.dark {
+  color-scheme: dark;
+
+  --bg: #0e1014;
+  --surface: #171a20;
+  --surface-2: #20242c;
+  --surface-sunken: #12151a;
+  --border: #2b303a;
+  --border-subtle: #232730;
+  --border-strong: #4a5160;
+  --input-border: #5a6272;
+
+  --ink: #e7e9ed;
+  --muted: #a3abb7;
+  --faint: #8a93a0;
+  --disabled-bg: #2b303a;
+  --disabled-fg: #a3abb7;
+
+  --primary: #3d66db;
+  --primary-hover: #5079e8;
+  --primary-fg: #ffffff;
+  --link: #8eabff;
+  --link-hover: #b3c7ff;
+  --primary-ink: #b3c7ff;
+  --primary-soft: #1b2442;
+  --primary-border: #3a4b80;
+  --focus: #8eabff;
+
+  --status-done: #7d9cf8;
+  --status-progress: #4a6bd0;
+  --status-problem: #ef8f33;
+  --status-neutral: #59606d;
+  --status-empty: #2b303a;
+  --status-empty-border: #737c8a;
+
+  --warn: #ef8f33;
+  --warn-strong: #ffb366;
+  --warn-ink: #f8b26a;
+  --warn-ink-strong: #ffd6ab;
+  --warn-soft: #2d1f10;
+  --warn-soft-2: #241a0f;
+  --warn-border: #7a4f1d;
+
+  --hatch-a: #1b2442;
+  --hatch-b: #171a20;
+  --hatch-border: #6f8ff0;
+  --hatch-bar-a: #6f8ff0;
+  --hatch-bar-b: #26315a;
+  --hatch-mini-a: #4a5d99;
+  --hatch-mini-b: #171a20;
+
+  --res-busy: #737c8a;
+  --res-absent: #4a5160;
+
+  --chart-1: #2a4392;
+  --chart-2: #3352b8;
+  --chart-3: #4060c4;
+  --chart-fg: #ffffff;
+
+  --chrome: #08090c;
+  --chrome-2: #1f232b;
+  --chrome-ink: #c9ced6;
+  --chrome-muted: #9aa3af;
+  --chrome-strong: #ffffff;
+
+  --tooltip-bg: #2b303a;
+  --tooltip-fg: #e7e9ed;
+  --shadow-pop: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --overlay: rgba(0, 0, 0, 0.6);
+}
+
+:root {
+  --font-sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Space Grotesk", Inter, system-ui, sans-serif;
+  /* site-only additions */
+  --section-alt: #eceef2;
+  --hero-glow: rgba(31, 79, 209, 0.10);
+  --shot-shadow: 0 1px 2px rgba(20, 23, 28, 0.06), 0 24px 48px -12px rgba(20, 23, 28, 0.18);
+}
+
+.dark {
+  --section-alt: #12151a;
+  --hero-glow: rgba(125, 156, 248, 0.10);
+  --shot-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 24px 48px -12px rgba(0, 0, 0, 0.6);
+}

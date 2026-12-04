@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<title>Vozač — pošalji dokument</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1F4FD1;text-decoration:none}a:hover{color:#163A9E}
+.skip{position:absolute;left:-9999px;top:12px;z-index:10;background:#fff;color:#14171C;padding:10px 14px;border-radius:8px;font-weight:600}.skip:focus{left:12px}
+:focus-visible{outline:3px solid #1F4FD1;outline-offset:2px}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#F5F6F8;font-family:Inter,system-ui,sans-serif;color:#14171C;display:flex;flex-direction:column;overflow:hidden">
+<header style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:#14171C;color:#fff">
+<a href="Vozac.dc.html" aria-label="Nazad na stajanje" style="width:44px;height:44px;background:#262B33;border-radius:10px;color:#fff;font-size:18px;display:flex;align-items:center;justify-content:center">‹</a>
+<div style="display:flex;flex-direction:column;align-items:center"><span style="font-weight:600;font-size:16px">Pošalji dokument</span><span style="font-size:12px;color:#9AA3AF">T-0410 · Niš, istovar</span></div>
+<span style="width:44px"></span>
+</header>
+<div style="flex:1;padding:14px 16px;display:flex;flex-direction:column;gap:12px">
+<div role="img" aria-label="Pregled fotografije dokumenta" style="height:250px;border-radius:14px;background:repeating-linear-gradient(0deg,#E9ECF1 0 18px,#F3F5F8 18px 36px);border:1px solid #D5D9E0;display:flex;align-items:flex-end;justify-content:space-between;padding:10px;box-sizing:border-box">
+<span style="background:rgba(20,23,28,.8);color:#fff;font-size:12px;padding:4px 8px;border-radius:6px">Fotografija · 2,1 MB · čitljivo</span>
+<button style="height:40px;padding:0 12px;border:0;background:#fff;border-radius:8px;font:inherit;font-size:13px;font-weight:600">Slikaj ponovo</button></div>
+<fieldset style="border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:8px"><legend style="font-size:13px;font-weight:600;margin-bottom:8px">Vrsta dokumenta</legend>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px">
+<button style="height:48px;border:1px solid #E3E6EB;background:#fff;border-radius:10px;font:inherit;font-size:13px">CMR</button>
+<button aria-pressed="true" style="height:48px;border:2px solid #1F4FD1;background:#E8EEFC;color:#163A9E;border-radius:10px;font:inherit;font-size:13px;font-weight:700">POD</button>
+<button style="height:48px;border:1px solid #E3E6EB;background:#fff;border-radius:10px;font:inherit;font-size:13px">Račun</button>
+<button style="height:48px;border:1px solid #E3E6EB;background:#fff;border-radius:10px;font:inherit;font-size:13px">Šteta</button></div></fieldset>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500">Napomena (nije obavezno)<textarea rows="2" style="border:1px solid #C9CED6;border-radius:10px;padding:10px;font:inherit;font-size:15px;resize:none">Primalac potpisao, 12 paleta bez oštećenja.</textarea></label>
+<div style="background:#fff;border:1px solid #E3E6EB;border-radius:12px;padding:12px 14px;font-size:13px;display:flex;flex-direction:column;gap:6px">
+<span style="font-weight:600">Šta se dešava posle slanja</span>
+<span style="color:#5B6472">Šalje se… → <strong style="color:#163A9E">Primljeno</strong> tek kad server potvrdi. Ako nema veze, piše „Nije poslato“ i možeš pokušati ponovo.</span></div>
+</div>
+<div style="padding:12px 16px 24px;background:#fff;border-top:1px solid #E3E6EB"><a href="Nalog.dc.html" style="height:60px;display:flex;align-items:center;justify-content:center;background:#1F4FD1;color:#fff;border-radius:14px;font-size:18px;font-weight:700">Pošalji POD</a></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

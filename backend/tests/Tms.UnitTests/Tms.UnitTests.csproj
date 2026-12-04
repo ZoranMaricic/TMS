@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Modules/Transport/Tms.Modules.Transport.Core/Tms.Modules.Transport.Core.csproj" />
+    <ProjectReference Include="../../src/Modules/Fleet/Tms.Modules.Fleet.Core/Tms.Modules.Fleet.Core.csproj" />
+    <ProjectReference Include="../../src/Modules/Finance/Tms.Modules.Finance.Core/Tms.Modules.Finance.Core.csproj" />
+    <ProjectReference Include="../../src/Modules/Finance/Tms.Modules.Finance.Application/Tms.Modules.Finance.Application.csproj" />
+    <ProjectReference Include="../../src/Modules/Parties/Tms.Modules.Parties.Core/Tms.Modules.Parties.Core.csproj" />
+    <ProjectReference Include="../../src/Modules/Documents/Tms.Modules.Documents.Core/Tms.Modules.Documents.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+</Project>

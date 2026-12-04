@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<title>Novi nalog</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600&amp;display=swap">
+<style>
+body{margin:0;background:#F5F6F8}
+a{color:#1F4FD1;text-decoration:none}a:hover{color:#163A9E}
+.skip{position:absolute;left:-9999px;top:12px;z-index:10;background:#fff;color:#14171C;padding:10px 14px;border-radius:8px;font-weight:600}.skip:focus{left:12px}
+:focus-visible{outline:3px solid #1F4FD1;outline-offset:2px}
+</style>
+</helmet>
+<a class="skip" href="#main">Preskoči na sadržaj</a>
+<div style="display:flex;flex-wrap:wrap;min-height:1100px;font-family:Inter,system-ui,sans-serif;color:#14171C;font-size:14px;background:#F5F6F8">
+<nav aria-label="Glavni meni" style="flex:0 0 232px;background:#14171C;color:#C9CED6;padding:20px 14px;display:flex;flex-direction:column;gap:4px;box-sizing:border-box">
+<div style="display:flex;align-items:center;gap:10px;padding:4px 10px 18px"><div style="width:30px;height:30px;border-radius:8px;background:#1F4FD1;color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk';font-weight:600;font-size:13px">TMS</div><div style="display:flex;flex-direction:column"><span style="color:#fff;font-weight:600;font-size:13px">Primer firma d.o.o.</span><span style="font-size:12px;color:#9AA3AF">firma.tms.example</span></div></div>
+<a href="Main.dc.html" style="padding:10px 12px;border-radius:8px;color:#C9CED6;display:flex;justify-content:space-between;align-items:center">Radni pregled<span style="background:#D06A00;color:#14171C;border-radius:10px;padding:1px 8px;font-size:12px;font-weight:700">7</span></a>
+<a href="Ponuda.dc.html" aria-current="page" style="padding:10px 12px;border-radius:8px;background:#262B33;color:#fff;font-weight:600">Prodaja</a>
+<a href="Dispec.dc.html" style="padding:10px 12px;border-radius:8px;color:#C9CED6">Dispečing</a>
+<a href="Main.dc.html" style="padding:10px 12px;border-radius:8px;color:#C9CED6">Flota</a>
+<a href="Obracun.dc.html" style="padding:10px 12px;border-radius:8px;color:#C9CED6">Finansije</a>
+<div style="flex:1"></div><a href="Main.dc.html" style="padding:10px 12px;border-radius:8px;color:#9AA3AF;font-size:13px">Podešavanja</a>
+<div style="padding:10px 12px;font-size:12px;color:#9AA3AF;border-top:1px solid #262B33;margin-top:6px">S. Jovanović · Komercijalista</div></nav>
+<main id="main" style="flex:999 1 560px;min-width:0;padding:20px 32px 40px;box-sizing:border-box;display:flex;flex-direction:column;gap:18px">
+<div style="font-size:13px;color:#5B6472"><a href="Ponuda.dc.html">Prodaja</a> / <a href="Ponuda.dc.html">P-0211 v2</a> / Novi nalog</div>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px">
+<div><div style="display:flex;align-items:center;gap:10px"><h1 style="margin:0;font-family:'Space Grotesk';font-size:28px;font-weight:600">Novi nalog N-2026-0184</h1><span style="font-size:12px;padding:3px 9px;border-radius:12px;background:#F0F2F5;font-weight:600">Nacrt</span></div>
+<p style="margin:4px 0 0;color:#5B6472">Preneto iz prihvaćene ponude P-0211 v2 · nacrt sačuvan pre 5 s</p></div>
+<div style="display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap"><button style="height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 16px;background:#fff;color:#14171C;border:1px solid #E3E6EB;border-radius:10px;font:inherit;font-weight:500">Sačuvaj nacrt</button>
+<div style="display:flex;flex-direction:column;align-items:flex-end;gap:2px"><a href="Nalog.dc.html" aria-describedby="handover-hint" style="height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 16px;background:#1F4FD1;color:#fff;border:0;border-radius:10px;font:inherit;font-weight:600">Predaj operativi</a><span id="handover-hint" style="font-size:12px;color:#8A4100">Prvo dodaj vremenski prozor istovara</span></div></div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+<div style="flex:2 1 560px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<section style="background:#fff;border:1px solid #E3E6EB;border-radius:12px;padding:18px 20px;display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-size:16px;font-weight:600">Komercijalni podaci</h2>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500">Klijent<input value="[Klijent]" readonly style="height:40px;border:1px solid #C9CED6;border-radius:8px;padding:0 10px;font:inherit;color:#14171C;background:#fff;box-sizing:border-box;width:100%;background:#F5F6F8"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500">Referenca klijenta<input value="[REF]" style="height:40px;border:1px solid #C9CED6;border-radius:8px;padding:0 10px;font:inherit;color:#14171C;background:#fff;box-sizing:border-box;width:100%"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500">Odgovorni tim<input value="Dispečing Beograd" style="height:40px;border:1px solid #C9CED6;border-radius:8px;padding:0 10px;font:inherit;color:#14171C;background:#fff;box-sizing:border-box;width:100%"></label></div>
+<div style="font-size:13px;color:#5B6472">Prodajne stavke: Prevoz 1.200,00 + Pretovar 40,00 = <strong style="color:#14171C">1.240,00 EUR</strong> · zaključano iz ponude</div>
+</section>
+<section style="background:#fff;border:1px solid #E3E6EB;border-radius:12px;padding:18px 20px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0;font-size:16px;font-weight:600">Pošiljka 1 · roba</h2><button style="height:36px;padding:0 12px;border:1px solid #C9D3F2;background:#fff;color:#1F4FD1;border-radius:8px;font:inherit;font-size:13px;font-weight:600">Dodaj pošiljku</button></div>
+<div style="display:grid;grid-template-columns:2fr repeat(3,minmax(0,1fr));gap:12px">
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500">Opis robe<input value="Ambalaža na paletama" style="height:40px;border:1px solid #C9CED6;border-radius:8px;padding:0 10px;font:inherit;color:#14171C;background:#fff;box-sizing:border-box;width:100%"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500">Palete<input value="12" style="height:40px;border:1px solid #C9CED6;border-radius:8px;padding:0 10px;font:inherit;color:#14171C;background:#fff;box-sizing:border-box;width:100%"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500">Masa (kg)<input value="7.200" style="height:40px;border:1px solid #C9CED6;border-radius:8px;padding:0 10px;font:inherit;color:#14171C;background:#fff;box-sizing:border-box;width:100%"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500">LDM<input placeholder="nepoznato" style="height:40px;border:1px solid #C9CED6;border-radius:8px;padding:0 10px;font:inherit;color:#14171C;background:#fff;box-sizing:border-box;width:100%"></label></div>
+<p style="margin:0;font-size:12px;color:#5B6472">Prazno polje znači „nepoznato“, ne nula. Planer će ga prikazati kao problem za rešavanje.</p>
+</section>
+<section style="background:#fff;border:1px solid #E3E6EB;border-radius:12px;padding:18px 20px;display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-size:16px;font-weight:600">Krajnja stajanja</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500">Utovar · mesto<input value="Beograd, [adresa]" style="height:40px;border:1px solid #C9CED6;border-radius:8px;padding:0 10px;font:inherit;color:#14171C;background:#fff;box-sizing:border-box;width:100%"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500">Utovar · vremenski prozor<input value="30.11. 08:00 – 10:00" style="height:40px;border:1px solid #C9CED6;border-radius:8px;padding:0 10px;font:inherit;color:#14171C;background:#fff;box-sizing:border-box;width:100%"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500">Istovar · mesto<input value="Plovdiv, [adresa]" style="height:40px;border:1px solid #C9CED6;border-radius:8px;padding:0 10px;font:inherit;color:#14171C;background:#fff;box-sizing:border-box;width:100%"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500;color:#8A4100">Istovar · vremenski prozor<input aria-invalid="true" aria-describedby="err-window" placeholder="npr. 1.12. 14:00 – 18:00" style="height:40px;border:1px solid #C9CED6;border-radius:8px;padding:0 10px;font:inherit;color:#14171C;background:#fff;box-sizing:border-box;width:100%;border:2px solid #D06A00"><span id="err-window" style="font-weight:500">Unesi najranije i najkasnije vreme istovara.</span></label></div>
+<p style="margin:0;font-size:12px;color:#5B6472">Pretovar u Nišu planira dispečer; ovde se unose samo početak i kraj puta. Vozilo nije potrebno za nalog.</p>
+</section>
+</div>
+<aside aria-label="Spremnost za predaju" style="flex:1 1 280px;min-width:0;background:#fff;border:1px solid #E3E6EB;border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:10px">
+<h2 style="margin:0;font-size:16px;font-weight:600">Za predaju operativi</h2>
+<div style="height:6px;background:#EEF0F3;border-radius:3px"><div style="width:80%;height:6px;background:#1F4FD1;border-radius:3px"></div></div>
+<span style="font-size:13px;color:#5B6472">4 od 5 spremno</span>
+<ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:14px">
+<li>✓ Klijent i prodajne stavke</li><li>✓ Roba: 12 paleta, 7.200 kg</li><li>✓ Mesto utovara i istovara</li><li>✓ Odgovorni tim</li>
+<li style="color:#8A4100;font-weight:600">! Vremenski prozor istovara</li></ul>
+<p style="margin:0;font-size:12px;color:#5B6472">Nacrt može biti nepotpun. Predaja proverava samo ove stavke.</p>
+</aside>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../Tms.Modules.Documents.Core/Tms.Modules.Documents.Core.csproj" />
+    <ProjectReference Include="../../../Shared/Tms.Shared.Abstractions/Tms.Shared.Abstractions.csproj" />
+    <ProjectReference Include="../../../Shared/Tms.Shared.Infrastructure/Tms.Shared.Infrastructure.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+
+  </ItemGroup>
+</Project>

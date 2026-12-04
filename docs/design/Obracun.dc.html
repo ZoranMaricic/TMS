@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<title>Obračun ture</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600&amp;display=swap">
+<style>
+body{margin:0;background:#F5F6F8}
+a{color:#1F4FD1;text-decoration:none}a:hover{color:#163A9E}
+.skip{position:absolute;left:-9999px;top:12px;z-index:10;background:#fff;color:#14171C;padding:10px 14px;border-radius:8px;font-weight:600}.skip:focus{left:12px}
+:focus-visible{outline:3px solid #1F4FD1;outline-offset:2px}
+</style>
+</helmet>
+<a class="skip" href="#main">Preskoči na sadržaj</a>
+<div style="display:flex;flex-wrap:wrap;min-height:1000px;font-family:Inter,system-ui,sans-serif;color:#14171C;font-size:14px;background:#F5F6F8">
+<nav aria-label="Glavni meni" style="flex:0 0 232px;background:#14171C;color:#C9CED6;padding:20px 14px;display:flex;flex-direction:column;gap:4px;box-sizing:border-box">
+<div style="display:flex;align-items:center;gap:10px;padding:4px 10px 18px"><div style="width:30px;height:30px;border-radius:8px;background:#1F4FD1;color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk';font-weight:600;font-size:13px">TMS</div><div style="display:flex;flex-direction:column"><span style="color:#fff;font-weight:600;font-size:13px">Primer firma d.o.o.</span><span style="font-size:12px;color:#9AA3AF">firma.tms.example</span></div></div>
+<a href="Main.dc.html" style="padding:10px 12px;border-radius:8px;color:#C9CED6;display:flex;justify-content:space-between;align-items:center">Radni pregled<span style="background:#D06A00;color:#14171C;border-radius:10px;padding:1px 8px;font-size:12px;font-weight:700">7</span></a>
+<a href="Ponuda.dc.html" style="padding:10px 12px;border-radius:8px;color:#C9CED6">Prodaja</a>
+<a href="Dispec.dc.html" style="padding:10px 12px;border-radius:8px;color:#C9CED6">Dispečing</a>
+<a href="Main.dc.html" style="padding:10px 12px;border-radius:8px;color:#C9CED6">Flota</a>
+<a href="Obracun.dc.html" aria-current="page" style="padding:10px 12px;border-radius:8px;background:#262B33;color:#fff;font-weight:600">Finansije</a>
+<div style="flex:1"></div><a href="Main.dc.html" style="padding:10px 12px;border-radius:8px;color:#9AA3AF;font-size:13px">Podešavanja</a>
+<div style="padding:10px 12px;font-size:12px;color:#9AA3AF;border-top:1px solid #262B33;margin-top:6px">J. Ilić · Računovođa</div></nav>
+<main id="main" style="flex:999 1 560px;min-width:0;padding:20px 32px 40px;box-sizing:border-box;display:flex;flex-direction:column;gap:18px">
+<div style="font-size:13px;color:#5B6472"><a href="Obracun.dc.html">Finansije</a> / <a href="Obracun.dc.html">Obračuni tura</a> / T-0412</div>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px">
+<div><div style="display:flex;align-items:center;gap:10px"><h1 style="margin:0;font-family:'Space Grotesk';font-size:28px;font-weight:600">Obračun ture T-0412</h1><span style="font-size:12px;padding:3px 9px;border-radius:12px;background:#F0F2F5;font-weight:600">Otvoren · verzija 1</span></div>
+<p style="margin:4px 0 0;color:#5B6472">Niš → Plovdiv · angažovan [Prevoznik] · nalog N-2026-0184 · operativno završena 1.12.</p></div>
+<div style="display:flex;flex-direction:column;align-items:flex-end;gap:2px"><button style="height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 16px;background:#1F4FD1;color:#fff;border:0;border-radius:10px;font:inherit;font-weight:600">Zaključi obračun</button><span style="font-size:12px;color:#5B6472">Zaključen se ne menja; kasniji trošak ide u korektivnu verziju</span></div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">
+<div style="background:#fff;border:1px solid #E3E6EB;border-radius:12px;padding:16px"><div style="font-size:13px;color:#5B6472">Raspoređena prodaja</div><div style="font-family:'Space Grotesk';font-size:26px;font-weight:600">900,00 EUR</div><div style="font-size:12px;color:#5B6472">deo naloga 1.240 = 300 + 900 + 40</div></div>
+<div style="background:#fff;border:1px solid #E3E6EB;border-radius:12px;padding:16px"><div style="font-size:13px;color:#5B6472">Troškovna osnova</div><div style="font-family:'Space Grotesk';font-size:26px;font-weight:600">720,00 EUR</div><div style="font-size:12px;color:#8A4100">ugovoreno · ulazna faktura još nije stigla</div></div>
+<div style="background:#fff;border:1px solid #E3E6EB;border-radius:12px;padding:16px"><div style="font-size:13px;color:#5B6472">Doprinos ture</div><div style="font-family:'Space Grotesk';font-size:26px;font-weight:600">180,00 EUR</div><div style="font-size:12px;color:#5B6472">nije neto dobit firme</div></div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+<section style="flex:2 1 560px;min-width:0;background:#fff;border:1px solid #E3E6EB;border-radius:12px;padding:18px 20px;display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-size:16px;font-weight:600">Troškovi raspoređeni na turu</h2>
+<table style="width:100%;border-collapse:collapse;font-size:14px">
+<thead><tr style="text-align:left;font-size:12px;color:#5B6472"><th style="padding:8px 0;font-weight:500">Trošak</th><th style="font-weight:500">Osnova</th><th style="font-weight:500;text-align:right">Iznos troška</th><th style="font-weight:500;text-align:right">Na ovu turu</th></tr></thead>
+<tbody>
+<tr style="border-top:1px solid #EEF0F3"><td style="padding:10px 0">Prevoznik [Prevoznik] · etapa 2</td><td><span style="font-size:12px;padding:2px 8px;border-radius:10px;background:#F0F2F5;font-weight:600">Ugovoreno</span></td><td style="text-align:right">720,00</td><td style="text-align:right;font-weight:600">720,00</td></tr>
+<tr style="border-top:1px solid #EEF0F3;color:#5B6472"><td style="padding:10px 0">Pretovar Niš (direktno na nalog)</td><td><span style="font-size:12px;padding:2px 8px;border-radius:10px;background:#FFF4E8;color:#8A4100;font-weight:600">Procena</span></td><td style="text-align:right">20,00</td><td style="text-align:right">—</td></tr>
+<tr style="border-top:2px solid #14171C;font-weight:700"><td style="padding:10px 0">Ukupno na turi</td><td></td><td></td><td style="text-align:right">720,00 EUR</td></tr>
+</tbody></table>
+<p style="margin:0;font-size:12px;color:#5B6472">Neraspoređeni ostatak: 0,00 EUR. Raspodela objašnjava pripadnost; ne pravi novi trošak.</p>
+</section>
+<aside style="flex:1 1 300px;min-width:0;background:#fff;border:1px solid #E3E6EB;border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:10px">
+<h2 style="margin:0;font-size:16px;font-weight:600">Ulazna faktura prevoznika</h2>
+<div style="border:2px dashed #C9CED6;border-radius:10px;padding:16px;text-align:center;font-size:13px;color:#5B6472">Prevuci PDF ili <button style="border:0;background:none;color:#1F4FD1;font:inherit;font-weight:600;padding:0">izaberi fajl</button></div>
+<p style="margin:0;font-size:13px">Faktura se <strong>povezuje sa postojećim troškom</strong> od 720,00 EUR i menja osnovu u „Stvarno“. Ne dodaje drugi trošak.</p>
+<div style="background:#FFF4E8;border:1px solid #F5C995;border-radius:10px;color:#5C2C00;padding:10px 12px;font-size:13px">Ako iznos na fakturi odstupa, sistem traži usklađivanje uz razlog.</div>
+<a href="Faktura.dc.html" style="font-size:13px;font-weight:600">Nalog je spreman za fakturisanje →</a>
+</aside>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

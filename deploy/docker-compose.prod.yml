@@ -1,0 +1,57 @@
+# Production stack for TMS on the Hetzner server.
+# Lives on the server as /opt/apps/tms/docker-compose.yml (copied there by GitHub Actions).
+# Uses the shared Postgres and Caddy from /opt/apps (the "apps" Docker network).
+# Secrets come from /opt/apps/tms/.env on the server (see deploy/server-init.sh).
+name: tms
+
+services:
+  api:
+    image: ${IMAGE_PREFIX:?set IMAGE_PREFIX in .env}/tms-api:${TAG:-latest}
+    restart: unless-stopped
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: http://+:8080
+      # Workstation GC keeps memory low on a small server
+      DOTNET_gcServer: "0"
+      # The "tms" role may create databases and roles: one database + one restricted role per company.
+      Tenancy__AdminConnectionString: Host=postgres;Port=5432;Username=tms;Password=${POSTGRES_PASSWORD:?};Database=postgres
+      Tenancy__TenantConnectionTemplate: Host=postgres;Port=5432;Username=tms;Password=${POSTGRES_PASSWORD:?}
+      Tenancy__UseRestrictedRole: "true"
+      Tenancy__MigrateOnStartup: "true"
+      # Demo company for partner demos, reached on the app and driver hosts
+      Tenancy__EnsureDemoTenant: ${DEMO_ENABLED:-true}
+      Tenancy__DemoTenantHosts__0: app.svercer.com
+      Tenancy__DemoTenantHosts__1: vozac.svercer.com
+      Seed__DemoUsersFile: ${DEMO_USERS_FILE:-/app/seed/demo-users.json}
+      # Same-origin app (Caddy sends /api to this container), so CORS only needs the two hosts
+      Cors__Origins__0: https://app.svercer.com
+      Cors__Origins__1: https://vozac.svercer.com
+      ReverseProxy__Enabled: "true"
+      ApiDocs__Enabled: "false"
+      DataProtection__KeysPath: /keys
+      # Platform API (/platform/*) is not routed by Caddy; reach it from the server only.
+      Platform__AdminKey: ${PLATFORM_ADMIN_KEY:?}
+      Platform__AllowDemoReset: ${DEMO_RESET_ENABLED:-true}
+    volumes:
+      - keys:/keys
+    mem_limit: 768m
+    networks:
+      apps:
+        aliases: [tms-api]
+
+  web:
+    image: ${IMAGE_PREFIX:?set IMAGE_PREFIX in .env}/tms-web:${TAG:-latest}
+    restart: unless-stopped
+    depends_on: [api]
+    mem_limit: 64m
+    networks:
+      apps:
+        aliases: [tms-web]
+
+volumes:
+  # Login cookie keys: keep them, or every user is signed out on each deploy
+  keys:
+
+networks:
+  apps:
+    external: true

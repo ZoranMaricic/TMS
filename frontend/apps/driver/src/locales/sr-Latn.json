@@ -1,0 +1,150 @@
+{
+  "online": "Na mreži",
+  "offline": {
+    "short": "Bez mreže",
+    "banner": "Nema interneta — radnje se ne šalju",
+    "actionsDisabled": "Nema interneta. Dugme radi čim se veza vrati; ništa se ne šalje samo."
+  },
+  "stopOf": "Stajanje {{index}} od {{count}}",
+  "backToTrips": "Nazad na moje ture",
+  "help": "Pomoć: pozovi dispečera",
+  "settings": "Podešavanja",
+  "logout": "Odjavi se",
+  "loggedOut": "Odjavljeno",
+  "pallets_one": "{{count}} paleta",
+  "pallets_few": "{{count}} palete",
+  "pallets_other": "{{count}} paleta",
+  "day": {
+    "today": "Danas",
+    "tomorrow": "sutra"
+  },
+  "kind": {
+    "loading": "Utovar",
+    "unloading": "Istovar",
+    "transshipment": "Pretovar",
+    "other": "Stajanje"
+  },
+  "reasons": {
+    "carrierReplaced": "zamenjen prevoznik za drugu etapu",
+    "stopAdded": "dodato stajanje",
+    "timeChanged": "promenjeno vreme"
+  },
+  "stopStatus": {
+    "done": "završeno",
+    "current": "sada",
+    "pending": "sledi"
+  },
+  "docTypes": {
+    "CMR": "CMR",
+    "POD": "POD",
+    "receipt": "Račun",
+    "damage": "Šteta"
+  },
+  "trips": {
+    "title": "Moje ture",
+    "planChanged": "Plan ture {{trip}} je izmenjen",
+    "planChangedBody": "Verzija {{version}}: {{reason}}. Pregledaj i potvrdi.",
+    "todayInProgress": "DANAS · U TOKU",
+    "next": "Sledeće:",
+    "onBoard_one": "{{count}} paleta na vozilu",
+    "onBoard_few": "{{count}} palete na vozilu",
+    "onBoard_other": "{{count}} paleta na vozilu",
+    "reviewPlan": "Pregledaj i potvrdi plan",
+    "openNextStop": "Otvori sledeće stajanje",
+    "noCurrent": "Danas nemaš turu u toku",
+    "noCurrentBody": "Nova tura se pojavljuje ovde čim je dispečer potvrdi.",
+    "upcoming": "Naredne",
+    "noUpcoming": "Nema narednih tura.",
+    "recent": "Poslednjih 7 dana",
+    "completed": "Završena",
+    "documentsSent_one": "{{count}} dokument poslat",
+    "documentsSent_few": "{{count}} dokumenta poslata",
+    "documentsSent_other": "{{count}} dokumenata poslato",
+    "stops_one": "{{count}} stajanje",
+    "stops_few": "{{count}} stajanja",
+    "stops_other": "{{count}} stajanja"
+  },
+  "trip": {
+    "title": "Tura {{trip}}",
+    "stopsLabel": "Stajanja na turi",
+    "acknowledge": "Potvrdi pregled ture",
+    "acknowledgeHint": "Potvrđuješ da si video verziju {{version}}.",
+    "acknowledged": "Pregled potvrđen · verzija {{version}}",
+    "allDone": "Sva stajanja su završena."
+  },
+  "send": {
+    "sending": "Šalje se…",
+    "retry": "Pokušaj ponovo",
+    "retryAction": "Pokušaj ponovo: {{action}}",
+    "received": "Primljeno",
+    "notSentTitle": "Nije poslato",
+    "notSentBody": "Nema veze sa serverom. Pokušaj ponovo — isti zahtev se neće upisati dvaput.",
+    "notSentInline": "Nije poslato — nema veze. Pokušaj ponovo."
+  },
+  "events": {
+    "arrived": {
+      "action": "Prijavi dolazak",
+      "done": "Dolazak prijavljen",
+      "step": "prijavi dolazak"
+    },
+    "loadingCompleted": {
+      "action": "Prijavi završen utovar",
+      "done": "Utovar prijavljen",
+      "step": "prijavi završen utovar"
+    },
+    "unloadingCompleted": {
+      "action": "Prijavi završen istovar",
+      "done": "Istovar prijavljen",
+      "step": "prijavi završen istovar"
+    },
+    "departed": {
+      "action": "Prijavi polazak",
+      "done": "Polazak prijavljen",
+      "step": "prijavi polazak"
+    }
+  },
+  "stop": {
+    "contact": "Kontakt: {{name}} · rampa {{ramp}}",
+    "navigate": "Navigacija",
+    "callDispatcher": "Pozovi dispečera",
+    "cargo": "Roba",
+    "weightUnknown": "masa nepoznata",
+    "order": "Nalog {{order}}",
+    "handover": "predati za turu {{trip}}",
+    "instructions": "Instrukcije",
+    "reportLabel": "Pošalji dokument ili prijavi problem",
+    "document": "Dokument",
+    "documentHint": "CMR, POD",
+    "docSent": "{{type}} poslat ✓",
+    "problem": "Problem",
+    "problemHint": "manjak, šteta",
+    "receipt": "Račun",
+    "receiptHint": "gorivo, putarina",
+    "nextStep": "Sledeći korak: {{step}}",
+    "lastStep": "Poslednji korak na ovom stajanju",
+    "completed": "Stajanje završeno · nazad na turu",
+    "backToTrip": "Nazad na turu"
+  },
+  "doc": {
+    "title": "Pošalji dokument",
+    "takePhoto": "Slikaj dokument",
+    "takePhotoHint": "Otvara kameru telefona",
+    "retake": "Slikaj ponovo",
+    "previewAlt": "Pregled fotografije: {{type}}",
+    "photoMeta": "Fotografija · {{size}} MB",
+    "photoFirst": "Prvo slikaj dokument.",
+    "type": "Vrsta dokumenta",
+    "note": "Napomena (nije obavezno)",
+    "notePlaceholder": "npr. Primalac potpisao, bez oštećenja",
+    "afterTitle": "Šta se dešava posle slanja",
+    "afterBefore": "Šalje se… →",
+    "afterReceived": "Primljeno",
+    "afterAfter": "tek kad server potvrdi. Ako nema veze, piše „Nije poslato“ i možeš pokušati ponovo.",
+    "send": "Pošalji {{type}}",
+    "sendHint": "Proveri da je dokument čitljiv pre slanja.",
+    "sendingHint": "Ne zatvaraj aplikaciju dok ne piše „Primljeno“.",
+    "received": "{{type}} primljen",
+    "receivedBody": "Server je potvrdio prijem. Dispečer će dokument pregledati.",
+    "backToStop": "Nazad na stajanje"
+  }
+}

@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../../../Shared/Tms.Shared.Abstractions/Tms.Shared.Abstractions.csproj" />
+    <ProjectReference Include="../../../Shared/Tms.Shared.Infrastructure/Tms.Shared.Infrastructure.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all" />
+    <PackageReference Include="QuestPDF" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Pdf/Labels/*.json" WithCulture="false" />
+  </ItemGroup>
+</Project>

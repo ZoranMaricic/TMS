@@ -1,0 +1,2082 @@
+{
+  "yes": "da",
+  "no": "ne",
+  "layout": {
+    "mainLabel": "Sadržaj",
+    "breadcrumb": "Putanja",
+    "backToOverview": "Nazad na Radni pregled"
+  },
+  "nav": {
+    "label": "Glavni meni",
+    "dispatch": "Dispečing",
+    "fleet": "Vozila i vozači",
+    "finance": "Obračuni i fakture",
+    "settings": "Podešavanja",
+    "rail": "Navigacija aplikacije",
+    "product": "Transport",
+    "menu": "Meni",
+    "searchJump": "Pretraga i skok…",
+    "groups": {
+      "operations": "Operativa",
+      "sales": "Prodaja",
+      "execution": "Realizacija",
+      "finance": "Finansije",
+      "partners": "Partneri"
+    },
+    "today": "Danas",
+    "inquiries": "Upiti",
+    "orders": "Nalozi",
+    "trips": "Ture",
+    "todayBadge_one": "{{count}} stavka traži radnju, hitnih {{urgent}}",
+    "todayBadge_few": "{{count}} stavke traže radnju, hitnih {{urgent}}",
+    "todayBadge_other": "{{count}} stavki traži radnju, hitnih {{urgent}}",
+    "tripsBadge_one": "{{count}} tura sa konfliktom plana",
+    "tripsBadge_few": "{{count}} ture sa konfliktom plana",
+    "tripsBadge_other": "{{count}} tura sa konfliktom plana",
+    "collapse": "Skupi meni",
+    "expand": "Proširi meni",
+    "profile": "Profil: {{name}}, {{role}}",
+    "carriers": "Partnerska mreža",
+    "codeLists": "Šifarnici",
+    "banks": "Banke",
+    "payroll": "Plate",
+    "vatRefunds": "Povraćaj stranog PDV-a",
+    "excise": "Refakcija akcize"
+  },
+  "roles": {
+    "dispatcher": "Dispečer",
+    "sales": "Komercijalista",
+    "accountant": "Računovođa",
+    "fleet": "Flota",
+    "manager": "Menadžer"
+  },
+  "permissions": {
+    "fleetRead": "Flota · pregled",
+    "unknown": "nepoznato"
+  },
+  "search": {
+    "title": "Globalna pretraga",
+    "label": "Globalna pretraga",
+    "placeholder": "Pretraži nalog, turu, registraciju, partnera ili fakturu",
+    "hint": "Upiši bar 2 znaka: broj naloga, turu, registraciju, partnera ili broj fakture.",
+    "searching": "Tražim…",
+    "noResults": "Nema rezultata za „{{q}}“.",
+    "results": "Rezultati pretrage",
+    "types": {
+      "order": "Nalozi",
+      "trip": "Ture",
+      "vehicle": "Vozila",
+      "party": "Partneri",
+      "invoice": "Fakture"
+    }
+  },
+  "units": {
+    "pallet_one": "{{count}} paleta",
+    "pallet_few": "{{count}} palete",
+    "pallet_other": "{{count}} paleta",
+    "piece_one": "{{count}}",
+    "piece_few": "{{count}}",
+    "piece_other": "{{count}}"
+  },
+  "lines": {
+    "transport": "Prevoz {{from}} → {{to}}",
+    "transshipment": "Pretovar · {{place}}",
+    "waiting": "Čekanje",
+    "other": "Ostalo"
+  },
+  "linesShort": {
+    "transport": "Prevoz",
+    "transshipment": "Pretovar",
+    "waiting": "Čekanje",
+    "other": "Ostalo"
+  },
+  "glossary": {
+    "contribution": "Doprinos = raspoređena prodaja minus definisana troškovna osnova. Nije neto dobit firme."
+  },
+  "overview": {
+    "title": "Danas",
+    "newOrder": "Novi nalog",
+    "kpi": {
+      "unplanned": "Roba za planiranje",
+      "loadingTomorrow": "{{count}} sa utovarom sutra",
+      "missingDocs": "Nedostaju dokumenti",
+      "blockInvoicing": "blokiraju fakturisanje",
+      "overdue": "Dospele fakture",
+      "activeTrips": "Aktivne ture",
+      "activeTripsSub_one": "u realizaciji · {{count}} planirana",
+      "activeTripsSub_few": "u realizaciji · {{count}} planirane",
+      "activeTripsSub_other": "u realizaciji · {{count}} planiranih",
+      "revenue": "Prihod na turama",
+      "revenueSub_one": "ovaj mesec · {{count}} obračun zaključen",
+      "revenueSub_few": "ovaj mesec · {{count}} obračuna zaključena",
+      "revenueSub_other": "ovaj mesec · {{count}} obračuna zaključeno",
+      "result": "Očekivani rezultat",
+      "resultSub": "marža {{margin}} %",
+      "resultNoMargin": "marža još nije poznata",
+      "receivables": "Otvorena potraživanja",
+      "receivablesSub_one": "{{overdue}} dospelo · {{count}} faktura",
+      "receivablesSub_few": "{{overdue}} dospelo · {{count}} fakture",
+      "receivablesSub_other": "{{overdue}} dospelo · {{count}} faktura",
+      "overdueSub_one": "{{count}} dospela faktura",
+      "overdueSub_few": "{{count}} dospele fakture",
+      "overdueSub_other": "{{count}} dospelih faktura"
+    },
+    "needsAction": "Zahteva tvoju pažnju",
+    "filterLabel": "Filtriraj po vrsti",
+    "filters": {
+      "all": "Sve",
+      "plan": "Plan",
+      "documents": "Dokumenti",
+      "money": "Novac",
+      "fleet": "Flota"
+    },
+    "emptyExceptions": "Ništa ne traži radnju — sve je pod kontrolom.",
+    "urgency": {
+      "urgent": "Hitno",
+      "today": "Danas",
+      "watch": "Praćenje"
+    },
+    "subtitle": "{{day}} · stanje u {{time}} · tim {{team}}",
+    "shownOf": "{{shown}} od {{count}}",
+    "showAll": "Prikaži sve ({{count}})",
+    "showFewer": "Prikaži manje",
+    "kpiLabel": "Ključni pokazatelji",
+    "tripsToday": "Ture danas",
+    "allTrips": "Sve ture",
+    "noTripsToday": "Danas nema tura.",
+    "weeks": {
+      "title": "Nedelja {{range}} nosi {{share}} % prihoda",
+      "titleEmpty": "Prihod i troškovi po nedeljama",
+      "subtitle": "Raspoređeni prihod i troškovi tura po nedelji početka ture",
+      "unavailable": "Nedeljni rezultati još nisu dostupni. Pojaviće se kad ih server bude davao.",
+      "caption": "Prihod i troškovi po nedeljama",
+      "week": "Nedelja",
+      "revenue": "Prihod",
+      "cost": "Troškovi",
+      "costLegend": "Troškovi (stvarni, inače planirani — šrafirano)",
+      "planned": "planirano"
+    }
+  },
+  "inquiry": {
+    "crumb": "Upiti",
+    "title": "Upit {{number}} · {{client}}",
+    "subtitle": "Primljen {{date}} · komercijalista {{person}} · {{route}}",
+    "createOrder": "Kreiraj nalog iz ponude v{{version}}",
+    "creatingOrder": "Kreiram nalog…",
+    "noAccepted": "Prvo klijent mora da prihvati jednu verziju ponude",
+    "whatClientWants": "Šta klijent traži",
+    "client": "Klijent",
+    "loading": "Utovar",
+    "unloading": "Istovar",
+    "cargo": "Roba",
+    "weight": "Masa (kg)",
+    "loadingWindow": "Utovar od–do",
+    "unloadingBy": "Istovar do",
+    "special": "Posebni zahtevi (ADR, temperatura, oprema)",
+    "noneSpecified": "Nijedan nije naveden.",
+    "clientNote": "Napomena klijenta",
+    "quote": "Ponuda {{number}}",
+    "versions": "Verzije ponude",
+    "status": {
+      "draft": "nacrt",
+      "sent": "poslata",
+      "rejected": "odbijena",
+      "accepted": "prihvaćena"
+    },
+    "acceptedLocked": "Verzija {{version}} prihvaćena {{date}} i zaključana.",
+    "acceptedHint": "Nova promena pravi verziju {{next}}; v{{version}} ostaje sačuvana.",
+    "rejectedInfo": "Verzija {{version}} odbijena {{date}}. Ostaje sačuvana radi istorije.",
+    "draftInfo": "Verzija {{version}} je nacrt i još nije poslata klijentu.",
+    "linesCaption": "Stavke ponude, verzija {{version}}",
+    "service": "Usluga",
+    "quantity": "Količina",
+    "price": "Cena",
+    "totalNet": "Ukupno (neto)",
+    "currency": "Valuta",
+    "validUntil": "Važi do",
+    "advance": "Avans",
+    "advanceDue": {
+      "beforeLoading": "{{percent}}% pre utovara",
+      "onInvoice": "{{percent}}% uz fakturu"
+    },
+    "noAdvance": "bez avansa",
+    "taxNote": "Porez se obračunava na fakturi prema pravilu koje potvrđuje računovodstvo.",
+    "makeVersion": "Napravi verziju {{version}}",
+    "creatingVersion": "Pravim verziju…",
+    "versionCreated": "Verzija {{version}} napravljena kao nacrt",
+    "draftExists": "Nacrt nove verzije već postoji.",
+    "downloadPdf": "Preuzmi PDF ponude",
+    "openOrder": "Otvori nalog {{number}}",
+    "sendVersion": "Pošalji klijentu",
+    "acceptVersion": "Evidentiraj prihvatanje",
+    "sent": "Verzija {{version}} poslata klijentu",
+    "accepted": "Verzija {{version}} prihvaćena"
+  },
+  "draft": {
+    "crumb": "Novi nalog",
+    "title": "Novi nalog {{number}}",
+    "fromQuote": "Preneto iz prihvaćene ponude {{quote}}",
+    "savedAgo": "nacrt sačuvan {{relative}}",
+    "unsaved": "ima nesačuvanih izmena",
+    "saveDraft": "Sačuvaj nacrt",
+    "saving": "Čuvam…",
+    "saved": "Nacrt sačuvan",
+    "handover": "Predaj operativi",
+    "handingOver": "Predajem…",
+    "handedOver": "Nalog {{number}} predat operativi",
+    "handoverFailed": "Nalog nije predat",
+    "firstAdd": {
+      "client": "Prvo dodaj klijenta",
+      "cargo": "Prvo dodaj broj paleta i masu",
+      "places": "Prvo dodaj mesto utovara i istovara",
+      "team": "Prvo dodaj odgovorni tim",
+      "loadingWindow": "Prvo dodaj vremenski prozor utovara",
+      "unloadingWindow": "Prvo dodaj vremenski prozor istovara"
+    },
+    "commercial": "Komercijalni podaci",
+    "salesLines": "Prodajne stavke",
+    "lockedFromQuote": "zaključano iz ponude",
+    "shipment": "Pošiljka {{n}} · roba",
+    "addShipment": "Dodaj pošiljku",
+    "addShipmentHint": "Više pošiljki po nalogu stiže u fazi 3.",
+    "emptyMeansUnknown": "Prazno polje znači „nepoznato“, ne nula. Planer će ga prikazati kao problem za rešavanje.",
+    "unknown": "nepoznato",
+    "endStops": "Krajnja stajanja",
+    "transshipmentNote": "Pretovar planira dispečer; ovde se unose samo početak i kraj puta. Vozilo nije potrebno za nalog.",
+    "from": "od",
+    "to": "do",
+    "fields": {
+      "client": "Klijent",
+      "clientReference": "Referenca klijenta",
+      "team": "Odgovorni tim",
+      "description": "Opis robe",
+      "pallets": "Palete",
+      "weightKg": "Masa (kg)",
+      "ldm": "LDM",
+      "loadingPlace": "Utovar · mesto",
+      "loadingWindow": "Utovar · vremenski prozor",
+      "loadingFrom": "Utovar od",
+      "loadingTo": "Utovar do",
+      "unloadingPlace": "Istovar · mesto",
+      "unloadingWindow": "Istovar · vremenski prozor",
+      "unloadingFrom": "Istovar od",
+      "unloadingTo": "Istovar do",
+      "currency": "Valuta",
+      "clientId": "Klijent",
+      "lines": "Prodajne stavke"
+    },
+    "errors": {
+      "teamRequired": "Unesi odgovorni tim.",
+      "palletsRequired": "Unesi broj paleta.",
+      "weightRequired": "Unesi masu ili potvrdi da je nepoznata kod dispečera.",
+      "placeRequired": "Unesi mesto.",
+      "loadingWindowRequired": "Unesi najranije i najkasnije vreme utovara.",
+      "unloadingWindowRequired": "Unesi najranije i najkasnije vreme istovara.",
+      "windowOrder": "Kraj prozora mora biti posle početka.",
+      "clientRequired": "Izaberi klijenta."
+    },
+    "readyTitle": "Za predaju operativi",
+    "readyProgress": "{{done}} od {{total}} spremno",
+    "itemOk": "spremno",
+    "itemMissing": "nedostaje",
+    "ready": {
+      "client": "Klijent i prodajne stavke",
+      "cargo": "Roba: {{pallets}} paleta, {{weight}} kg",
+      "places": "Mesto utovara i istovara",
+      "team": "Odgovorni tim",
+      "loadingWindow": "Vremenski prozor utovara",
+      "unloadingWindow": "Vremenski prozor istovara"
+    },
+    "readyNote": "Nacrt može biti nepotpun. Predaja proverava samo ove stavke.",
+    "conflictTitle": "{{name}} je u međuvremenu sačuvao noviju verziju nacrta",
+    "compareTitle": "Poređenje sa verzijom {{version}}",
+    "compareField": "Polje",
+    "compareTheirs": "Nova verzija",
+    "compareMine": "Moj unos",
+    "noDiff": "Nema razlike u poljima koja menjaš.",
+    "keepMine": "Zadrži moj unos na novoj verziji",
+    "takeTheirs": "Uzmi novu verziju",
+    "rebased": "Tvoj unos je sada na verziji {{version}}. Sačuvaj kad proveriš.",
+    "chooseClient": "Izaberi klijenta",
+    "clientBlocked": "blokiran",
+    "lineDescription": "Stavka {{n}} · opis",
+    "lineAmount": "Iznos",
+    "removeLine": "Ukloni stavku {{n}}",
+    "addLine": "Dodaj stavku"
+  },
+  "order": {
+    "crumb": "Nalozi",
+    "subtitle": "{{client}} · {{route}} · {{pallets}} paleta, {{weight}} kg · prihvaćena ponuda {{quote}}",
+    "status": {
+      "draft": "Nacrt",
+      "active": "Aktivan",
+      "closed": "Zatvoren"
+    },
+    "addDocument": "Dodaj dokument",
+    "issueFinalInvoice": "Izdaj konačnu fakturu",
+    "blockers": {
+      "missingPod": "Nedostaje POD za etapu {{leg}}",
+      "deliveryNotCompleted": "Isporuka još nije završena"
+    },
+    "flow": {
+      "plan": {
+        "confirmed": "Potvrđen",
+        "draft": "Nacrt · nije rezervisano",
+        "none": "Nije planirano"
+      },
+      "planDetail": "{{trips}} ture, {{legs}} etape · verzija {{version}}",
+      "execution": {
+        "delivered": "Isporučeno",
+        "onTheWay": "Na putu",
+        "notStarted": "Nije počelo"
+      },
+      "executionDetail": "Etapa {{done}} završena · etapa {{active}} u toku",
+      "legsDone": "{{done}} od {{total}} etapa završeno",
+      "documentsLabel": "{{accepted}} od {{required}} prihvaćeno",
+      "documentsMissing": "{{accepted}} prihvaćen · {{missing}} nedostaje",
+      "documentsNone": "Nema dokumenata koji nedostaju",
+      "billing": {
+        "none": "Nije fakturisano",
+        "advance": "Avans primljen",
+        "invoiced": "Fakturisano",
+        "paid": "Naplaćeno"
+      },
+      "billingDetail": "{{paid}} od {{total}}",
+      "planShort": "{{trips}} ture, {{legs}} etape"
+    },
+    "tabsLabel": "Delovi naloga",
+    "tabs": {
+      "overview": "Pregled",
+      "cargo": "Roba i etape",
+      "trips": "Ture {{count}}",
+      "documents": "Dokumenti {{count}}",
+      "finance": "Finansije"
+    },
+    "route": {
+      "title": "Put robe",
+      "lot_one": "Lot {{lot}} · {{pallets}} paleta · {{weight}} kg · jedna etapa",
+      "lot_few": "Lot {{lot}} · {{pallets}} paleta · {{weight}} kg · {{count}} etape nose istu robu",
+      "lot_other": "Lot {{lot}} · {{pallets}} paleta · {{weight}} kg · {{count}} etapa nosi istu robu",
+      "loading": "utovar {{at}}",
+      "transshipment": "pretovar {{at}}",
+      "unloading": "istovar {{at}}",
+      "eta": "ETA {{at}}",
+      "leg": "Etapa {{n}} · {{trip}}",
+      "legDone": "završena",
+      "legInProgress": "u toku",
+      "own": "Sopstvena · {{vehicle}} · {{driver}}",
+      "subcontracted": "Angažovan {{name}} · potvrdio"
+    },
+    "finance": {
+      "title": "Finansijski sažetak",
+      "visibility": "vidljivo sa pravom Finansije · pregled",
+      "sales": "Prodaja",
+      "costs": "Troškovi",
+      "contribution": "Doprinos",
+      "whatIsContribution": "Šta je doprinos",
+      "includesEstimate": "uključuje procenu {{amount}}",
+      "billing": "Naplata",
+      "date": "Datum",
+      "amount": "Iznos",
+      "open": "Otvoreno",
+      "notIncreasingSales": "ne uvećava prodaju",
+      "rows": {
+        "proforma": "Profaktura {{number}}",
+        "advanceReceived": "Avans primljen · avansna faktura {{number}}"
+      }
+    },
+    "legsTable": {
+      "leg": "Etapa",
+      "trip": "Tura",
+      "carrier": "Prevoznik / vozilo",
+      "status": "Status",
+      "distance": "Kilometraža"
+    },
+    "legStatus": {
+      "done": "Završena",
+      "inProgress": "U toku",
+      "planned": "Planirana"
+    },
+    "documents": {
+      "title": "Dokumenti naloga",
+      "accepted": "prihvaćen",
+      "missing": "nedostaje",
+      "driverHint": "Vozač šalje CMR i POD iz vozačke aplikacije; dokument postaje „prihvaćen“ tek posle pregleda.",
+      "meta": "Tura {{trip}} · {{by}} · {{at}}",
+      "rejectedBecause": "Odbijeno: {{reason}}",
+      "status": {
+        "submitted": "čeka pregled",
+        "accepted": "prihvaćen",
+        "rejected": "odbijen"
+      },
+      "accept": "Prihvati {{kind}}",
+      "reject": "Odbij {{kind}}",
+      "reason": "Razlog odbijanja",
+      "acceptedToast": "{{kind}} prihvaćen",
+      "rejectedToast": "{{kind}} odbijen; vozač dobija zadatak ponovo",
+      "none": "Još nema dokumenata.",
+      "perLeg": "CMR i POD po etapi",
+      "legLabel": "Etapa {{n}} · {{lot}}",
+      "notDelivered": "nije isporučeno",
+      "cell": {
+        "accepted": "prihvaćen",
+        "submitted": "čeka pregled",
+        "rejected": "odbijen",
+        "missing": "nedostaje"
+      }
+    },
+    "distanceSaved": "Kilometraža etape {{leg}} sačuvana",
+    "distanceFor": "Kilometraža etape {{leg}}"
+  },
+  "history": {
+    "title": "Istorija",
+    "subtitle": "događaji + izmene",
+    "reportedReceived": "prijavljeno {{reported}} · primljeno {{received}}",
+    "reason": "razlog: {{reason}}"
+  },
+  "dispatch": {
+    "crumb": "Planer",
+    "title": "Plan za {{date}}",
+    "prevDay": "Prethodni dan, {{date}}",
+    "nextDay": "Sledeći dan, {{date}}",
+    "draftBody": "Roba i vozila se blokiraju tek posle potvrde. Server ponovo proverava sve pri potvrdi.",
+    "problemsToResolve_one": "{{count}} problem za rešavanje",
+    "problemsToResolve_few": "{{count}} problema za rešavanje",
+    "problemsToResolve_other": "{{count}} problema za rešavanje",
+    "problemsCount_one": "{{count}} problem",
+    "problemsCount_few": "{{count}} problema",
+    "problemsCount_other": "{{count}} problema",
+    "noProblems": "Nema problema · spremno za potvrdu",
+    "allConfirmed": "Svi planovi za ovaj dan su potvrđeni.",
+    "confirm": {
+      "button": "Proveri i potvrdi plan",
+      "checking": "Proveravam…",
+      "slow": "Proveravam… (traje duže)",
+      "checkResult": "Proveri rezultat",
+      "rejectedTitle": "Server nije potvrdio plan",
+      "rejectedBody_one": "Pronađen je {{count}} problem. Nacrt je sačuvan — reši ga na turi i pokušaj ponovo.",
+      "rejectedBody_few": "Pronađena su {{count}} problema. Nacrt je sačuvan — reši ih na turi i pokušaj ponovo.",
+      "rejectedBody_other": "Pronađeno je {{count}} problema. Nacrt je sačuvan — reši ih na turi i pokušaj ponovo."
+    },
+    "lots": {
+      "title": "Roba za planiranje",
+      "count_one": "{{count}} lot",
+      "count_few": "{{count}} lota",
+      "count_other": "{{count}} lotova",
+      "hint": "Prevuci lot na turu ili izaberi „Dodeli turi“.",
+      "emptyTitle": "Nema neplanirane robe",
+      "emptyBody": "Sve je raspoređeno za ovaj dan."
+    },
+    "lot": {
+      "aria": "Lot naloga {{order}}, {{pallets}} paleta",
+      "weightUnknown": "masa nepoznata",
+      "weightUnknownHint": "Nepoznata masa ne znači 0 kg — dopuni pre potvrde",
+      "splitFrom": "Podeljeno iz lota od {{count}}",
+      "loading": "Utovar {{date}} {{range}}",
+      "inDraft": "U nacrtu ture {{trip}} · nije rezervisano",
+      "assign": "Dodeli turi",
+      "assignAria": "Dodeli lot naloga {{order}} turi",
+      "assignTo": "Dodeli turi",
+      "current": "trenutna",
+      "tripFree": "{{vehicle}} · slobodno {{free}} pal",
+      "newTrip": "Nova tura",
+      "openOrder": "Otvori nalog",
+      "split": "Podeli lot",
+      "splitTitle": "Podeli lot naloga {{order}}",
+      "splitBody_one": "Lot ima {{count}} paletu. Unesi koliko paleta ide u novi lot.",
+      "splitBody_few": "Lot ima {{count}} palete. Unesi koliko paleta ide u novi lot.",
+      "splitBody_other": "Lot ima {{count}} paleta. Unesi koliko paleta ide u novi lot.",
+      "splitPallets": "Palete u novom lotu",
+      "splitMass": "Masa novog lota (kg)",
+      "splitMassHint": "Prazno = računa se srazmerno ili ostaje nepoznato.",
+      "splitInvalid": "Unesi ceo broj od 1 do {{max}}.",
+      "splitSubmit": "Podeli lot"
+    },
+    "trips": "Ture",
+    "trip": {
+      "noVehicle": "vozilo nije dodeljeno",
+      "capacity": "kapacitet {{count}} paleta",
+      "emptyDraft": "Prazan nacrt. Prevuci lot ovde ili ga dodeli iz menija „Dodeli turi“.",
+      "confirmed": "Potvrđena",
+      "carrier": "angažovan {{name}}",
+      "onTheWay": "Na putu · ETA {{eta}}",
+      "driverSaw": "vozač video plan",
+      "awaitingDriver": "čeka potvrdu vozača"
+    },
+    "stop": {
+      "loading": "Utovar",
+      "unloading": "Istovar",
+      "pallets_one": "{{count}} pal",
+      "pallets_few": "{{count}} pal",
+      "pallets_other": "{{count}} pal"
+    },
+    "capacity": {
+      "caption": "Zauzeće po segmentu (palete, limit {{limit}})",
+      "limit": "limit {{limit}}",
+      "segment": "Segment",
+      "pallets": "Palete",
+      "state": "Stanje",
+      "over": "prekoračeno",
+      "ok": "u redu"
+    },
+    "problem": {
+      "capacityHint": "Prebaci lot {{order}} na drugu turu ili promeni redosled stajanja.",
+      "reorder": "Promeni redosled",
+      "moveTo": "Prebaci na {{trip}}",
+      "resourceHint": "Zameni vozilo ili pomeri vreme ture."
+    },
+    "vehicle": {
+      "replace": "Zameni vozilo",
+      "assign": "Dodeli vozilo",
+      "busy": "zauzeto u tom periodu",
+      "free": "slobodno"
+    },
+    "dropNewTrip": "Prevuci lot ovde za novu turu",
+    "resources": {
+      "title": "Resursi {{date}}",
+      "hours": "{{from}}–{{to}}h",
+      "empty": "Nema resursa za ovaj dan.",
+      "capacity": "{{pallets}} paleta · {{tons}} t",
+      "freeAllDay": "slobodno ceo dan",
+      "status": {
+        "conflict": "konflikt",
+        "free": "slobodno",
+        "busy": "zauzeto",
+        "absent": "odsustvo",
+        "driver": "vozač"
+      },
+      "block": {
+        "confirmed": "{{trip}} {{range}}",
+        "draft": "nacrt {{trip}} {{range}}",
+        "service": "Servis {{range}}",
+        "absence": "Odsustvo {{range}}"
+      },
+      "legend": "Legenda",
+      "legendConfirmed": "potvrđeno",
+      "legendDraft": "nacrt (ne blokira)",
+      "legendBusy": "servis/odsustvo",
+      "allDay": "ceo dan"
+    },
+    "toast": {
+      "assigned": "Lot dodat u nacrt ture",
+      "moved": "Lot prebačen na {{trip}}",
+      "reordered": "Redosled stajanja promenjen",
+      "vehicleReplaced": "Vozilo zamenjeno",
+      "confirmed": "Plan potvrđen · {{trip}} · verzija {{version}}",
+      "split": "Lot naloga {{order}} podeljen"
+    }
+  },
+  "settlement": {
+    "crumb": "Obračuni tura",
+    "title": "Obračun ture {{trip}}",
+    "status": {
+      "open": "Otvoren · verzija {{version}}",
+      "closed": "Zaključen · verzija {{version}}"
+    },
+    "subtitle": "{{route}} · {{carrier}} · nalog {{order}} · operativno završena {{date}}",
+    "close": "Zaključi obračun",
+    "closing": "Zaključujem…",
+    "closedButton": "Obračun zaključen",
+    "closedToast": "Obračun ture {{trip}} zaključen",
+    "closeHint": "Zaključen se ne menja; kasniji trošak ide u korektivnu verziju",
+    "allocatedSales": "Raspoređena prodaja",
+    "orderShare": "deo naloga {{total}} = {{parts}}",
+    "costBasis": "Troškovna osnova",
+    "invoicePending": "ulazna faktura još nije stigla",
+    "invoiceLinkedShort": "ulazna faktura povezana",
+    "contribution": "Doprinos ture",
+    "notNetProfit": "nije neto dobit firme",
+    "costsTitle": "Troškovi raspoređeni na turu",
+    "cols": {
+      "cost": "Trošak",
+      "basis": "Osnova",
+      "amount": "Iznos troška",
+      "onTrip": "Na ovu turu"
+    },
+    "totalOnTrip": "Ukupno na turi",
+    "unallocated": "Neraspoređeni ostatak: {{amount}}. Raspodela objašnjava pripadnost; ne pravi novi trošak.",
+    "incomingTitle": "Ulazna faktura prevoznika",
+    "dropPdf": "Prevuci PDF ili",
+    "pickFile": "izaberi fajl",
+    "uploading": "Šalje se…",
+    "incomingLinked": "Faktura „{{file}}“ povezana sa troškom; osnova je sada „Stvarno“.",
+    "invoiceLinked": "Ulazna faktura povezana sa troškom od {{amount}}",
+    "linkExplain": "Faktura se povezuje sa postojećim troškom od {{amount}} i menja osnovu u „Stvarno“. Ne dodaje drugi trošak.",
+    "mismatch": "Ako iznos na fakturi odstupa, sistem traži usklađivanje uz razlog.",
+    "readyForInvoice": "Nalog je spreman za fakturisanje",
+    "addCost": "Dodaj trošak",
+    "saveCost": "Sačuvaj trošak",
+    "costAdded": "Trošak dodat",
+    "costErrors": {
+      "description": "Unesi opis troška.",
+      "amount": "Unesi iznos veći od nule."
+    },
+    "invoiceNumber": "Broj fakture",
+    "linkInvoice": "Poveži fakturu",
+    "linkLater": "Fajl možeš poslati odmah, a broj i iznos uneti kasnije.",
+    "fileChosen": "Izabran fajl: {{file}}",
+    "fileStored": "Sačuvan fajl: {{file}}",
+    "incomingLinkedFull": "Faktura {{number}} na {{amount}} povezana sa troškom; osnova je „Stvarno“.",
+    "invoiceStored": "Fajl sačuvan; unesi broj i iznos kad stignu",
+    "invoiceAmount": "Iznos fakture",
+    "forCost": "Za trošak",
+    "differenceReason": "Razlog razlike u iznosu",
+    "differenceHint": "Iznos se razlikuje od troška ({{cost}}); upiši razlog za usklađivanje."
+  },
+  "invoiceDraft": {
+    "crumbInvoices": "Fakture",
+    "crumb": "Nacrt za {{order}}",
+    "title": "Konačna faktura · nacrt",
+    "numberOnIssue": "Broj se dodeljuje pri izdavanju",
+    "subtitle": "{{client}} · nalog {{order}} · valuta {{currency}}",
+    "preview": "Pregled fakture",
+    "issuer": "Izdavalac",
+    "buyer": "Kupac · snapshot pri izdavanju",
+    "supplyDate": "Datum prometa",
+    "cols": {
+      "item": "Stavka",
+      "order": "Nalog",
+      "net": "Neto"
+    },
+    "tax": "Porez",
+    "taxRule": "prema pravilu računovodstva",
+    "total": "Ukupna vrednost",
+    "advanceApplied": "Primenjen avans · {{number}}, uplata {{date}}",
+    "amountDue": "Za uplatu",
+    "advanceOnce": "Avans se prikazuje jednom: ista uplata od {{amount}} prelazi sa avansne na konačnu fakturu, ne oduzima se dvaput.",
+    "prerequisites": "Preduslovi",
+    "confirmTitle": "Izdati fakturu na {{amount}}?",
+    "confirmBodyBefore": "Dodeljuje se broj",
+    "confirmBodyAfter": "Posle izdavanja faktura se ne menja; ispravka ide kroz korektivni dokument.",
+    "issue": "Izdaj fakturu",
+    "issuing": "Izdajem…",
+    "issued": "Faktura {{number}} izdata",
+    "reviewAndIssue": "Pregledaj i izdaj fakturu",
+    "pipeline": "Tok izdavanja",
+    "steps": {
+      "issued": "Izdato",
+      "pdf": "PDF",
+      "sent": "Poslato"
+    },
+    "waiting": "čeka",
+    "inProgress": "u toku…",
+    "done": "gotovo",
+    "netTotal": "Osnovica (neto)",
+    "taxBase": "osnovica {{amount}}",
+    "taxRate": "Poreska stopa",
+    "taxAuto": "Automatski (prema ruti)"
+  },
+  "invoice": {
+    "title": "Faktura {{number}}",
+    "openSubtitle": "{{client}} · nalog {{order}} · otvoreno {{amount}}",
+    "orderClosed": "Nalog {{order}} je zatvoren",
+    "orderClosedBody": "Isporučeno, dokumentovano, fakturisano i naplaćeno. Saldo {{amount}}.",
+    "backToOverview": "Nazad na Radni pregled",
+    "flow": {
+      "delivered": "Isporučeno {{date}}"
+    },
+    "heading": "Faktura {{number}} · {{amount}}",
+    "meta": "Izdata {{issued}}",
+    "pdfReady": "PDF spreman",
+    "sent": "poslata {{date}}",
+    "advance": "Avans",
+    "barAria": "Naplaćeno {{received}} od {{total}}: {{parts}}",
+    "cols": {
+      "payment": "Uplata",
+      "date": "Datum",
+      "applied": "Primenjeno",
+      "remaining": "Ostaje"
+    },
+    "advanceFrom": "Avans · preneto sa {{number}}",
+    "paymentRef": "Uplata {{number}}",
+    "summary": "Ukupno primljeno {{received}}. Svaka uplata je primenjena jednom; slobodan kredit klijenta: {{credit}}.",
+    "allocateTitle": "Raspodeli novu uplatu",
+    "payment": "Uplata",
+    "toInvoice": "Na fakturu",
+    "openShort": "otvoreno {{amount}}",
+    "amount": "Iznos",
+    "sameCurrency": "Ista valuta kao faktura. Višak ostaje slobodan kredit klijenta.",
+    "apply": "Primeni uplatu",
+    "applying": "Primenjujem…",
+    "appliedToast": "Uplata primenjena",
+    "closedToast": "Uplata primenjena · nalog {{order}} zatvoren",
+    "noUnallocated": "Nema neraspoređenih uplata ovog klijenta.",
+    "alreadyAllocated": "Ova uplata je u međuvremenu raspoređena. Osveži stranicu da vidiš novo stanje.",
+    "errors": {
+      "amountRequired": "Unesi iznos veći od nule.",
+      "exceedsPayment": "Iznos ne može biti veći od uplate ({{amount}})."
+    },
+    "recordPayment": "Evidentiraj uplatu",
+    "receivedOn": "Datum uplate",
+    "reference": "Poziv na broj / opis (nije obavezno)",
+    "paymentRecorded": "Uplata evidentirana; raspodeli je na fakturu",
+    "downloadPdf": "Preuzmi fakturu",
+    "pdfLanguage": {
+      "sr": "srpski",
+      "en": "engleski"
+    }
+  },
+  "fleet": {
+    "subtitle": "Kalendar resursa i rokovi vozila",
+    "emptyTitle": "Nema rokova koji ističu",
+    "emptyBody": "Sva vozila imaju važeće dokumente."
+  },
+  "settings": {
+    "shortcuts": "Prečice na tastaturi",
+    "keys": {
+      "search": "Ctrl K  /",
+      "newOrder": "N",
+      "confirmPlan": "P"
+    },
+    "actions": {
+      "search": "Globalna pretraga",
+      "newOrder": "Novi nalog",
+      "confirmPlan": "Proveri i potvrdi plan (na planeru)"
+    }
+  },
+  "work": {
+    "unknown": {
+      "title": "Stavka traži radnju",
+      "detail": ""
+    },
+    "segment_capacity_exceeded": {
+      "title": "Kapacitet prekoračen na segmentu {{segment}}",
+      "detail": "Tura {{trip}} · posle stajanja {{afterStop}}: {{load}} od {{limit}} {{unit}}"
+    },
+    "segment_mass_exceeded": {
+      "title": "Masa prekoračena na segmentu {{segment}}",
+      "detail": "Tura {{trip}} · posle stajanja {{afterStop}}: {{load}} od {{limit}} {{unit}}"
+    },
+    "resource_conflict": {
+      "title": "{{resourceType}} {{resource}} nije slobodno",
+      "detail": "Tura {{trip}} · {{conflictKind}} {{range}}"
+    },
+    "trip_plan_problems": {
+      "title_one": "Plan ture {{trip}}: {{count}} problem za rešavanje",
+      "title_few": "Plan ture {{trip}}: {{count}} problema za rešavanje",
+      "title_other": "Plan ture {{trip}}: {{count}} problema za rešavanje",
+      "detail": "{{problems}}"
+    },
+    "trip_plan_conflict": {
+      "title": "Plan ture {{trip}} je u konfliktu",
+      "detail": "{{problems}}"
+    },
+    "goods_awaiting_planning": {
+      "title": "Roba čeka planiranje",
+      "detail": "Nalog {{order}} · lot {{lot}} · {{pallets}} pal · {{from}} → {{to}}"
+    },
+    "driver_plan_not_acknowledged": {
+      "title": "Vozač nije potvrdio izmenjen plan",
+      "detail": "Tura {{trip}} · {{driver}} · video verziju {{seenVersion}}, aktuelna je {{currentVersion}}"
+    },
+    "invoice_overdue": {
+      "title": "Faktura {{invoice}} dospela",
+      "detail": "{{client}} · otvoreno {{open}} od {{total}}"
+    },
+    "documents_missing": {
+      "title": "Nedostaje dokument: {{kinds}} · etapa {{legs}}",
+      "detail": "Nalog {{order}} · isporučeno {{deliveredAt}} · blokira konačnu fakturu"
+    },
+    "document_pending_review": {
+      "title": "Dokument čeka pregled: {{kind}}",
+      "detail": "{{order}} {{trip}} · poslao/la {{uploadedBy}}"
+    },
+    "resource_document_expiring": {
+      "title": "{{document}} ističe",
+      "detail": "{{resource}} · važi do {{validUntil}}"
+    },
+    "resource_document_expired": {
+      "title": "{{document}} je istekao",
+      "detail": "{{resource}} · važio do {{validUntil}}"
+    },
+    "carrier_not_assigned": {
+      "title": "Turi {{trip}} nije dodeljen prevoznik",
+      "detail": "Dodeli prevoznika pre utovara."
+    }
+  },
+  "due": {
+    "unknown": "",
+    "due_loading_at": "Utovar {{at}}",
+    "due_loading_window": "Utovar {{range}}",
+    "due_loading_not_scheduled": "Utovar nije zakazan",
+    "due_confirm_before_loading": "Potvrda pre utovara",
+    "due_changed_at": "Izmena {{ago}}",
+    "due_overdue_days_one": "Dospela pre {{count}} dan",
+    "due_overdue_days_few": "Dospela pre {{count}} dana",
+    "due_overdue_days_other": "Dospela pre {{count}} dana",
+    "due_days_since_delivery_one": "{{count}} dan od isporuke",
+    "due_days_since_delivery_few": "{{count}} dana od isporuke",
+    "due_days_since_delivery_other": "{{count}} dana od isporuke",
+    "due_uploaded_at": "Poslato {{at}}",
+    "due_valid_until_one": "Za {{count}} dan",
+    "due_valid_until_few": "Za {{count}} dana",
+    "due_valid_until_other": "Za {{count}} dana"
+  },
+  "action": {
+    "open_plan": "Otvori plan",
+    "replace_vehicle": "Zameni vozilo",
+    "replace_driver": "Zameni vozača",
+    "plan": "Planiraj",
+    "call_driver": "Pozovi vozača",
+    "request_document": "Zatraži dokument",
+    "review_document": "Pregledaj dokument",
+    "record_payment": "Evidentiraj uplatu",
+    "schedule_service": "Zakaži servis",
+    "open_driver": "Otvori vozača"
+  },
+  "flowmsg": {
+    "unknown": "—",
+    "plan_confirmed": "Potvrđen · verzija {{version}}",
+    "plan_partial": "Planirano {{planned}} od {{total}}",
+    "plan_draft_unreserved": "Nacrt · nije rezervisano",
+    "plan_conflict": "Konflikt u planu",
+    "plan_not_started": "Nije planirano",
+    "order_draft": "Nalog u nacrtu",
+    "execution_delivered": "Isporučeno {{at}}",
+    "execution_in_transit": "Na putu, etapa {{leg}} od {{legs}}",
+    "execution_not_started": "Nije počelo",
+    "documents_complete": "{{accepted}} od {{required}} prihvaćeno",
+    "documents_partial": "{{accepted}} od {{required}} prihvaćeno · nedostaje {{missing}} (etapa {{legs}})",
+    "documents_pending_review": "{{accepted}} od {{required}} · čeka pregled: {{kinds}} (etapa {{legs}})",
+    "documents_missing": "{{accepted}} od {{required}} · nedostaje {{kinds}} (etapa {{legs}})",
+    "documents_rejected": "{{accepted}} od {{required}} · odbijeno: {{kinds}} (etapa {{legs}})",
+    "documents_not_started": "{{accepted}} od {{required}} prihvaćeno",
+    "billing_paid": "Naplaćeno {{total}}",
+    "billing_invoiced": "Fakturisano · {{received}} od {{total}}",
+    "billing_advance_received": "Avans primljen · {{received}} od {{total}}",
+    "billing_advance_invoiced": "Avans fakturisan · {{received}} od {{total}}",
+    "billing_overdue": "Dospelo · {{received}} od {{total}}",
+    "billing_not_invoiced": "Nije fakturisano · {{total}}",
+    "order_closed": "Nalog zatvoren",
+    "order_delivered_documents_missing": "Isporučeno · nedostaje {{kinds}} (etapa {{legs}})"
+  },
+  "historymsg": {
+    "unknown": "Događaj",
+    "order_created": "Nalog {{order}} kreiran",
+    "order_created_from_quote": "Nalog {{order}} kreiran iz ponude {{quote}} v{{version}}",
+    "order_handed_over": "Nalog predat operativi",
+    "lot_split": "Lot {{lot}} podeljen: {{remainingPallets}} + {{newPallets}} pal ({{newLot}})",
+    "leg_split": "Etapa lota {{lot}} podeljena preko {{via}}",
+    "trip_created": "Tura {{trip}} kreirana",
+    "load_removed": "Etapa {{leg}} uklonjena sa ture {{trip}}",
+    "plan_confirmed": "Plan potvrđen · {{trip}} verzija {{version}}",
+    "plan_conflict": "Plan ture {{trip}} u konfliktu: {{problems}}",
+    "plan_acknowledged": "Pregled plana potvrđen · {{trip}} v{{version}} · {{driver}}",
+    "stop_arrived": "Dolazak · {{city}} · etapa {{leg}} ({{trip}})",
+    "stop_work_done": "{{stopKind}} završen · {{city}} · etapa {{leg}} ({{trip}})",
+    "stop_departed": "Polazak · {{city}} · etapa {{leg}} ({{trip}})",
+    "order_delivered": "Nalog {{order}} isporučen",
+    "trip_completed": "Tura {{trip}} završena",
+    "document_uploaded": "Dokument poslat: {{kind}}",
+    "document_accepted": "Dokument prihvaćen: {{kind}}",
+    "document_rejected": "Dokument odbijen: {{kind}}",
+    "invoice_issued": "{{invoiceKind}} {{invoice}} izdata · {{total}}",
+    "order_cancelled": "Nalog {{order}} otkazan · uklonjeno etapa {{removedLegs}}, u toku {{legsInTransit}}",
+    "owner_changed": "Zadužena osoba promenjena: {{owner}}"
+  },
+  "actor": {
+    "user": "{{name}}",
+    "driver": "Vozač {{name}}",
+    "dispatcherManual": "{{name}} (ručno, umesto vozača)",
+    "system": "Sistem"
+  },
+  "problem": {
+    "unknown": "Problem u planu",
+    "empty_plan": "Plan je prazan.",
+    "vehicle_missing": "Turi nije dodeljeno vozilo.",
+    "driver_missing": "Turi nije dodeljen vozač.",
+    "carrier_missing": "Nije izabran prevoznik.",
+    "segment_capacity_exceeded": "Segment {{segment}}: {{load}} od {{limit}} {{unit}}.",
+    "segment_mass_exceeded": "Segment {{segment}}: {{load}} od {{limit}} {{unit}}.",
+    "mass_unknown": "{{order}} · lot {{lot}}: nepoznata masa ne znači 0 kg — dopuni pre potvrde.",
+    "pallets_unknown": "{{order}} · lot {{lot}}: nepoznat broj paleta — dopuni pre potvrde.",
+    "stop_order_invalid": "{{order}}: istovar je pre utovara.",
+    "times_missing": "Nedostaju vremena stajanja.",
+    "resource_conflict": "{{resource}}: {{conflictKind}} {{range}}.",
+    "leg_taken": "{{order}} · lot {{lot}} je već na turi {{trip}}."
+  },
+  "precondition": {
+    "delivered": {
+      "ok": "Isporuka završena",
+      "failed": "Isporuka nije završena"
+    },
+    "documents": {
+      "ok": "CMR i POD prihvaćeni",
+      "failed": "Nedostaju dokumenti: {{missing}} {{pending}} (etapa {{legs}})"
+    },
+    "not_finalized": {
+      "ok": "Nalog nije na drugoj konačnoj fakturi",
+      "failed": "Nalog je već na konačnoj fakturi"
+    },
+    "sales_lines": {
+      "ok": "Prodajne stavke postoje ({{count}})",
+      "failed": "Nema prodajnih stavki"
+    }
+  },
+  "line": {
+    "unknown": "Stavka",
+    "advance_for_order": "Avans {{percent}}% za nalog {{order}} · {{route}}",
+    "proforma_for_order": "Profaktura za nalog {{order}} · {{route}}"
+  },
+  "taxRule": {
+    "pendingAccountingRule": "prema pravilu računovodstva (još nije obračunat)",
+    "vat": "PDV"
+  },
+  "enum": {
+    "unit": {
+      "pallets": "paleta",
+      "kg": "kg"
+    },
+    "resourceType": {
+      "vehicle": "Vozilo",
+      "trailer": "Prikolica",
+      "driver": "Vozač"
+    },
+    "conflictKind": {
+      "service": "servis",
+      "absence": "odsustvo",
+      "trip": "druga tura {{conflictTrip}}"
+    },
+    "document": {
+      "technicalInspection": "Tehnički pregled",
+      "registration": "Registracija",
+      "drivingLicence": "Vozačka dozvola",
+      "cmrInsurance": "CMR polisa",
+      "license": "Licenca za prevoz",
+      "frameworkContract": "Okvirni ugovor",
+      "atpCertificate": "ATP sertifikat"
+    },
+    "stopKind": {
+      "loading": "Utovar",
+      "unloading": "Istovar",
+      "transshipment": "Pretovar",
+      "other": "Stajanje"
+    },
+    "docKind": {
+      "cmr": "CMR",
+      "pod": "POD",
+      "receipt": "Račun",
+      "damage": "Šteta",
+      "incomingInvoice": "Ulazna faktura",
+      "other": "Ostalo",
+      "invoicePdf": "PDF fakture"
+    },
+    "invoiceKind": {
+      "final": "Konačna faktura",
+      "advance": "Avansna faktura",
+      "proforma": "Profaktura"
+    },
+    "problem": {
+      "empty_plan": "prazan plan",
+      "vehicle_missing": "nema vozila",
+      "driver_missing": "nema vozača",
+      "carrier_missing": "nema prevoznika",
+      "segment_capacity_exceeded": "kapacitet",
+      "segment_mass_exceeded": "masa",
+      "mass_unknown": "nepoznata masa",
+      "pallets_unknown": "nepoznate palete",
+      "stop_order_invalid": "redosled stajanja",
+      "times_missing": "nedostaju vremena",
+      "resource_conflict": "resurs zauzet",
+      "leg_taken": "etapa zauzeta"
+    },
+    "precondition": {
+      "delivered": "isporuka",
+      "documents": "dokumenti",
+      "not_finalized": "već fakturisano",
+      "sales_lines": "prodajne stavke"
+    },
+    "entity": {
+      "order": "nalog",
+      "trip": "tura",
+      "invoice": "faktura",
+      "payment": "uplata",
+      "settlement": "obračun",
+      "quote": "ponuda",
+      "inquiry": "upit"
+    },
+    "blockReason": {
+      "expired_cmr_insurance": "istekla CMR polisa",
+      "cargo_damage": "oštećenje robe",
+      "manual": "ručna blokada"
+    },
+    "documentType": {
+      "D10": "CMR polisa",
+      "D11": "Licenca za prevoz",
+      "D12": "Saobraćajna dozvola",
+      "D13": "Okvirni ugovor",
+      "D14": "ATP sertifikat"
+    }
+  },
+  "settlementCarrier": {
+    "own": "sopstveno · {{name}}",
+    "subcontracted": "angažovan {{name}}"
+  },
+  "tax": {
+    "kind": {
+      "standard": "PDV {{percent}} %",
+      "reduced": "PDV {{percent}} % (posebna stopa)",
+      "exempt": "Oslobođeno PDV-a"
+    },
+    "kindName": {
+      "standard": "opšta stopa",
+      "reduced": "posebna stopa",
+      "exempt": "oslobođeno"
+    },
+    "basis": {
+      "rs_vat_act_art_24_1_7": "Zakon o PDV-u, čl. 24 st. 1 tač. 7 (međunarodni prevoz)"
+    },
+    "basisCode": "Pravni osnov: {{code}}"
+  },
+  "process": {
+    "title": "Tok naloga (od predaje do naplate)",
+    "state": {
+      "started": "Predat operativi",
+      "planned": "Planiran",
+      "delivered": "Isporučen",
+      "documented": "Dokumentovan",
+      "invoiced": "Fakturisan",
+      "paid": "Naplaćen",
+      "cancelled": "Otkazan",
+      "cancellationFailed": "Otkazivanje nije uspelo"
+    },
+    "step": {
+      "unknown": "Korak",
+      "order_handed_over": "Nalog predat operativi",
+      "plan_confirmed": "Plan potvrđen · {{trip}} v{{version}}",
+      "order_delivered": "Roba isporučena {{at}}",
+      "documents_complete": "Dokumenti kompletni ({{accepted}})",
+      "invoice_issued": "Faktura {{invoice}} izdata · {{total}}",
+      "order_paid": "Nalog naplaćen",
+      "cancel_requested": "Zatraženo otkazivanje",
+      "transport_released": "Prevoz oslobođen: uklonjeno etapa {{removedLegs}}, u toku {{legsInTransit}}, isporučeno {{deliveredLegs}}",
+      "finance_compensated": "Finansije poravnate: stornirano faktura {{cancelledInvoices}}, oslobođeno uplata {{releasedPayments}}, nastali troškovi {{costsIncurred}}",
+      "cancel_compensated": "Otkazivanje vraćeno ({{error}}); stanje: {{restoredState}}"
+    },
+    "stepStatus": {
+      "done": "urađeno",
+      "compensated": "poništeno",
+      "failed": "nije uspelo"
+    },
+    "cancel": "Otkaži nalog",
+    "cancelTitle": "Otkazati nalog {{order}}?",
+    "cancelBody": "Neplanirane etape se uklanjaju, potvrđene ture se menjaju, a fakture i uplate se poravnavaju. Etape koje su već na putu ostaju i biće prikazane u rezultatu.",
+    "reason": "Razlog (nije obavezno)",
+    "cancelling": "Otkazujem…",
+    "confirmCancel": "Otkaži nalog",
+    "cancelled": "Nalog {{order}} otkazan",
+    "cancelFailed": "Otkazivanje nije uspelo; stanje je vraćeno"
+  },
+  "revenue": {
+    "title": "Raspodela prodaje po turama",
+    "cols": {
+      "trip": "Tura",
+      "current": "Sada",
+      "preview": "Predlog"
+    },
+    "direct": "Direktno na nalog",
+    "amountFor": "Iznos za {{trip}}",
+    "rule": "Pravilo",
+    "rules": {
+      "equalPerTrip": "Jednako po turi",
+      "proportionalToCost": "Srazmerno trošku",
+      "palletKm": "Paleta-km"
+    },
+    "ruleHint": {
+      "equalPerTrip": "Svaka tura dobija isti deo; direktni iznos ostaje na nalogu.",
+      "proportionalToCost": "Deo prati trošak ture.",
+      "palletKm": "Deo prati palete × kilometre etape; unesi kilometražu etapa u „Roba i etape“."
+    },
+    "directAmount": "Direktno na nalog",
+    "preview": "Prikaži predlog",
+    "apply": "Primeni pravilo",
+    "applied": "Raspodela primenjena",
+    "editManual": "Izmeni ručno",
+    "saveManual": "Sačuvaj raspodelu",
+    "saved": "Raspodela sačuvana"
+  },
+  "company": {
+    "title": "Podaci firme na dokumentima",
+    "name": "Naziv",
+    "taxId": "PIB",
+    "address": "Adresa",
+    "registrationNumber": "Matični broj",
+    "bankAccount": "Tekući račun",
+    "documentLanguage": "Podrazumevani jezik PDF-a",
+    "documentLanguageHint": "Faktura se uvek može preuzeti i na drugom jeziku.",
+    "save": "Sačuvaj podatke",
+    "saved": "Podaci firme sačuvani",
+    "taxRates": "Poreske stope",
+    "taxRatesHint": "Podrazumevane stope mora da potvrdi računovođa firme.",
+    "taxCode": "Šifra",
+    "taxKind": "Vrsta",
+    "taxPercent": "Stopa (%)",
+    "legalBasis": "Pravni osnov (za oslobođenje)",
+    "international": "Za međunarodni prevoz",
+    "domesticDefault": "Podrazumevana za domaći promet",
+    "active": "Aktivna",
+    "inactive": "neaktivna",
+    "saveTax": "Sačuvaj stopu",
+    "taxSaved": "Stopa {{code}} sačuvana",
+    "edit": "Izmeni",
+    "addTax": "Dodaj stopu"
+  },
+  "platform": {
+    "title": "Administracija platforme",
+    "subtitle": "Firme na platformi i otvaranje nove firme",
+    "signIn": "Pristup platformi",
+    "key": "Ključ platforme",
+    "keyHint": "Ključ čuva administrator platforme; ne deli se sa firmama.",
+    "continue": "Nastavi",
+    "companies": "Firme",
+    "tenantMeta": "Baza {{db}} · adrese {{hosts}}",
+    "create": "Nova firma",
+    "fields": {
+      "key": "Oznaka firme",
+      "keyHint": "mala slova, brojevi i donja crta; npr. prevoz_nis",
+      "name": "Naziv firme",
+      "hosts": "Adrese (domeni)",
+      "hostsHint": "Odvoj razmakom ili zarezom; npr. prevoz-nis.tms.example",
+      "adminEmail": "E-pošta prvog administratora",
+      "adminName": "Ime i prezime administratora",
+      "adminPassword": "Početna lozinka",
+      "passwordHint": "Administrator je menja pri prvoj prijavi."
+    },
+    "createButton": "Otvori firmu",
+    "creating": "Otvaram firmu…",
+    "created": "Firma {{name}} otvorena",
+    "signOut": "Zaboravi ključ",
+    "link": "Administracija platforme"
+  },
+  "tripnow": {
+    "unknown": "",
+    "trip_now_not_started": "Nije počela",
+    "trip_now_at_stop": "{{stopKind}} · {{place}}",
+    "trip_now_driving": "U vožnji ka: {{to}}",
+    "trip_now_driving_from": "Krenula iz: {{from}}",
+    "trip_now_completed": "Izvršena {{at}}",
+    "trip_next_stop": "Sledeće: {{stopKind}} · {{place}} · {{at}}",
+    "trip_next_stop_eta": "Sledeće: {{stopKind}} · {{place}} · ETA {{at}}",
+    "trip_next_stop_untimed": "Sledeće: {{stopKind}} · {{place}}"
+  },
+  "notify": {
+    "unknown": "Obaveštenje",
+    "notify_plan_confirmed": "Plan ture {{trip}} je potvrđen (v{{version}})",
+    "notify_plan_rejected": "Plan ture {{trip}} je odbijen: {{problems}}",
+    "notify_driver_acknowledged": "{{driver}} je potvrdio plan v{{version}} za {{trip}}",
+    "notify_document_submitted": "Poslat dokument {{kind}} za {{order}} ({{uploadedBy}})",
+    "notify_document_submitted_noorder": "Poslat dokument {{kind}} ({{uploadedBy}})",
+    "notify_payment_received": "Primljena uplata {{amount}} za {{invoice}}",
+    "notify_invoice_overdue": "Faktura {{invoice}} ({{client}}) je dospela, otvoreno {{open}}",
+    "notify_order_cancelled": "Nalog {{order}} je otkazan"
+  },
+  "notifications": {
+    "title": "Obaveštenja",
+    "open": "Obaveštenja",
+    "openUnread_one": "Obaveštenja, {{count}} nepročitano",
+    "openUnread_few": "Obaveštenja, {{count}} nepročitana",
+    "openUnread_other": "Obaveštenja, {{count}} nepročitanih",
+    "markAll": "Označi sve kao pročitano",
+    "show": "Prikaz obaveštenja",
+    "all": "Sva {{count}}",
+    "unread": "Nepročitana {{count}}",
+    "groups": {
+      "today": "Danas",
+      "earlier": "Ranije"
+    },
+    "empty": "Nema obaveštenja",
+    "emptyUnread": "Nema nepročitanih",
+    "emptyHint": "Ovde se pojavljuju promene na tvojim nalozima i turama.",
+    "unreadMark": "nepročitano",
+    "category": {
+      "plan": "Plan",
+      "documents": "Dokumenti",
+      "money": "Novac",
+      "fleet": "Flota",
+      "sales": "Prodaja"
+    },
+    "derivedNote": "Sastavljeno iz tvojih otvorenih stavki; status pročitanog čuva se u ovom pregledaču dok server ne bude davao obaveštenja."
+  },
+  "list": {
+    "selectAll": "Izaberi sve redove",
+    "selectRow": "Izaberi {{name}}",
+    "openDetail": "Otvori detalj: {{name}}",
+    "resize": "Promeni širinu kolone {{name}}",
+    "columns": "Kolone",
+    "columnsTitle": "Vidljive kolone",
+    "moveUp": "Pomeri {{name}} gore",
+    "moveDown": "Pomeri {{name}} dole",
+    "resizeHint": "Prevuci ivicu zaglavlja za širinu (ili ←/→)",
+    "reset": "Vrati podrazumevano",
+    "views": {
+      "label": "Prikaz:",
+      "title": "Prikazi",
+      "default": "Podrazumevani",
+      "mine": "Moji prikazi",
+      "team": "Deljeno u timu",
+      "sharedMine": "deljen",
+      "saveCurrent": "Sačuvaj trenutni prikaz…",
+      "update": "Ažuriraj „{{name}}“",
+      "delete": "Obriši „{{name}}“",
+      "updated": "Prikaz „{{name}}“ je ažuriran",
+      "deleted": "Prikaz „{{name}}“ je obrisan",
+      "saved": "Prikaz „{{name}}“ je sačuvan",
+      "saveTitle": "Sačuvaj trenutni prikaz",
+      "saveHint": "Čuva pretragu, filtere, brzi prikaz i kolone.",
+      "name": "Naziv prikaza",
+      "nameRequired": "Unesi naziv prikaza.",
+      "share": "Podeli sa timom",
+      "shareHint": "Članovi tima ga vide pod „Deljeno u timu“ i mogu da ga koriste, ali ne i da ga menjaju.",
+      "shareUnavailable": "Deljenje postaje dostupno kad se prikazi budu čuvali na serveru; za sada se prikaz čuva u ovom pregledaču.",
+      "save": "Sačuvaj prikaz"
+    }
+  },
+  "orders": {
+    "title": "Nalozi",
+    "subtitle_one": "{{count}} nalog · ugovoreno {{total}}",
+    "subtitle_few": "{{count}} naloga · ugovoreno {{total}}",
+    "subtitle_other": "{{count}} naloga · ugovoreno {{total}}",
+    "new": "Novi nalog",
+    "quickLabel": "Brzi prikazi",
+    "quick": {
+      "all": "Svi",
+      "problem": "Sa problemom",
+      "planning": "Čeka planiranje",
+      "progress": "U realizaciji",
+      "done": "Završeni"
+    },
+    "filtersLabel": "Filteri naloga",
+    "searchLabel": "Pretraga naloga",
+    "searchPlaceholder": "Nalog, klijent, grad, tura…",
+    "dateField": "Datum po kojem se filtrira",
+    "byDate": {
+      "loading": "Po utovaru",
+      "unloading": "Po istovaru",
+      "created": "Po kreiranju"
+    },
+    "period": "Period",
+    "periods": {
+      "all": "Svi periodi",
+      "today": "Danas",
+      "week": "Ova nedelja",
+      "month": "Ovaj mesec",
+      "lastMonth": "Prošli mesec"
+    },
+    "filters": "Filteri",
+    "filtersCount_one": "Filteri · {{count}}",
+    "filtersCount_few": "Filteri · {{count}}",
+    "filtersCount_other": "Filteri · {{count}}",
+    "any": "Svi",
+    "clearFilters": "Očisti filtere",
+    "done": "Gotovo",
+    "adv": {
+      "status": "Status",
+      "clientId": "Klijent",
+      "ownerId": "Zadužena osoba",
+      "transportMode": "Režim transporta",
+      "realization": "Realizacija",
+      "invoicing": "Fakturisanje",
+      "payment": "Naplata"
+    },
+    "cols": {
+      "order": "Nalog · klijent",
+      "route": "Relacija",
+      "dates": "Utovar → istovar",
+      "status": "Status",
+      "execution": "Izvršenje",
+      "problem": "Problem",
+      "owner": "Zadužena osoba",
+      "mode": "Režim · realizacija",
+      "billing": "Fakturisanje · naplata",
+      "cargo": "Teret",
+      "created": "Kreiran",
+      "sales": "Prodaja"
+    },
+    "status": {
+      "draft": "Nacrt",
+      "active": "Aktivan",
+      "completed": "Završen",
+      "cancelled": "Otkazan"
+    },
+    "phase": {
+      "plan": "Plan",
+      "execution": "Transport",
+      "documents": "Dokumenta",
+      "billing": "Naplata",
+      "done": "Zatvoren",
+      "cancelled": "Otkazan"
+    },
+    "phaseAria": "Faza: {{phase}} (završeno {{done}} od {{total}})",
+    "phaseDone": "završeno",
+    "phaseCurrent": "trenutno",
+    "phaseTodo": "predstoji",
+    "mode": {
+      "domestic": "Domaći",
+      "export": "Izvoz",
+      "import": "Uvoz",
+      "transit": "Tranzit"
+    },
+    "realization": {
+      "own": "Sopstvena",
+      "subcontracted": "Angažovani prevoznik",
+      "mixed": "Kombinovana"
+    },
+    "invoicing": {
+      "notReady": "Nije spremno",
+      "awaitingDocuments": "Čeka dokumentaciju",
+      "ready": "Spremno za fakturu",
+      "invoiced": "Fakturisano"
+    },
+    "payment": {
+      "notDue": "Nije dospelo",
+      "partiallyPaid": "Delimično plaćeno",
+      "paid": "Plaćeno",
+      "overdue": "Dospelo, neplaćeno"
+    },
+    "via": "preko: {{places}}",
+    "notPlanned": "Nije planiran",
+    "notHandedOver": "Nije predat",
+    "documents": "Dokumenta {{done}}/{{total}}",
+    "noProblem": "Nema problema",
+    "pallets_one": "{{count}} paleta",
+    "pallets_few": "{{count}} palete",
+    "pallets_other": "{{count}} paleta",
+    "unknown": "nepoznato",
+    "noPrice": "Cena još nije uneta",
+    "caption": "Nalozi",
+    "empty": "Nema naloga za ovu pretragu",
+    "emptyHint": "Proveri naziv ili pretraži po broju naloga, gradu ili turi.",
+    "footer_one": "{{count}} prikazan · prodaja {{total}} · klik na red otvara detalj",
+    "footer_few": "{{count}} prikazana · prodaja {{total}} · klik na red otvara detalj",
+    "footer_other": "{{count}} prikazano · prodaja {{total}} · klik na red otvara detalj",
+    "limitedNote": "Kolone izvršenja, problema, zadužene osobe i fakturisanja pojaviće se kad ih server bude davao.",
+    "nextStep": {
+      "plan": "Pridruži nalog turi.",
+      "execution": "Prati turu do isporuke.",
+      "documents": "Prikupi i pregledaj CMR/POD.",
+      "billing": "Izdaj fakturu i evidentiraj uplatu.",
+      "done": "Nema radnji — nalog je zatvoren.",
+      "cancelled": "Nalog je otkazan."
+    },
+    "drawer": {
+      "title": "Nalog {{number}}",
+      "openOrder": "Otvori nalog",
+      "openTrip": "Otvori turu {{trip}}",
+      "next": "Sledeći korak:",
+      "route": "Ruta",
+      "loading": "Utovar · {{place}}",
+      "unloading": "Istovar · {{place}}",
+      "execution": "Izvršenje",
+      "trips": "Ture",
+      "owner": "Zadužena osoba",
+      "phase": "Faza",
+      "documents": "Dokumenta",
+      "cargo": "Teret",
+      "pallets": "Palete",
+      "weight": "Težina",
+      "sales": "Prodaja",
+      "total": "Ukupno"
+    },
+    "bulk": {
+      "label": "Grupne radnje",
+      "selected_one": "Izabran {{count}} nalog",
+      "selected_few": "Izabrana {{count}} naloga",
+      "selected_other": "Izabrano {{count}} naloga",
+      "export": "Izvezi CSV",
+      "changeOwner": "Promeni zaduženu osobu",
+      "clear": "Poništi izbor",
+      "ownerTitle_one": "Promena zadužene osobe za {{count}} nalog",
+      "ownerTitle_few": "Promena zadužene osobe za {{count}} naloga",
+      "ownerTitle_other": "Promena zadužene osobe za {{count}} naloga",
+      "ownerHint": "Nova osoba postaje odgovorna za izabrane naloge.",
+      "ownerRequired": "Izaberi osobu.",
+      "choose": "Izaberi…",
+      "apply": "Promeni",
+      "ownerDone_one": "Zadužena osoba promenjena na {{count}} nalogu",
+      "ownerDone_few": "Zadužena osoba promenjena na {{count}} naloga",
+      "ownerDone_other": "Zadužena osoba promenjena na {{count}} naloga",
+      "ownerPartial": "Promenjeno {{updated}}, nije moglo {{failed}}"
+    }
+  },
+  "trips": {
+    "title": "Ture",
+    "subtitle": "{{period}} · po početku ture",
+    "kindLabel": "Vrsta ture",
+    "kinds": {
+      "all": "Sve",
+      "own": "Sopstvene",
+      "subcontracted": "Angažovane"
+    },
+    "kind": {
+      "own": "sopstvena",
+      "subcontracted": "angažovana"
+    },
+    "openDispatch": "Otvori dispečing",
+    "quickLabel": "Brzi prikazi",
+    "quick": {
+      "all": "Sve",
+      "problem": "Sa problemom",
+      "progress": "U realizaciji",
+      "planned": "Planirane",
+      "done": "Izvršene"
+    },
+    "period": "Period",
+    "periods": {
+      "today": "Danas",
+      "week": "Ova nedelja",
+      "month": "Ovaj mesec",
+      "all": "Svi periodi"
+    },
+    "cols": {
+      "trip": "Tura",
+      "status": "Status",
+      "now": "Sada · sledeće",
+      "route": "Ruta · plan",
+      "executor": "Vozilo · prevoznik",
+      "orders": "Nalozi",
+      "problem": "Problem",
+      "load": "Popunjenost"
+    },
+    "status": {
+      "draft": "Nacrt",
+      "validated": "Proverena",
+      "conflict": "Konflikt",
+      "planned": "Planirana",
+      "inProgress": "U realizaciji",
+      "completed": "Izvršena"
+    },
+    "noVehicle": "Vozilo nije dodeljeno",
+    "noCarrier": "Prevoznik nije dodeljen",
+    "caption": "Ture",
+    "empty": "Nema tura u ovom periodu",
+    "limitedNote": "Kolone „Sada · sledeće“ i nalozi pojaviće se kad ih server bude davao.",
+    "drawer": {
+      "title": "Tura {{number}}",
+      "openPlan": "Otvori u dispečingu",
+      "next": "Sledeće",
+      "plan": "Plan",
+      "driver": "Vozač",
+      "ackMissing": "Nije potvrdio izmenjeni plan"
+    }
+  },
+  "modules": {
+    "missingTitle": "Ovaj modul još nije dostupan na serveru",
+    "missingBody": "Ekran je spreman, ali server još ne nudi ove podatke. Pokušaj ponovo posle sledećeg ažuriranja servera."
+  },
+  "modmsg": {
+    "unknown": "",
+    "payroll_open_trips": "{{driver}}: ture {{trips}} još nisu zatvorene, pa dnevnica može da se promeni.",
+    "vat_partly_rejected": "Delimično odbijeno: {{reason}} Rok za žalbu: {{appealDeadline}}",
+    "payroll_deduction_unconfirmed": "{{driver}}: odbitak od {{amount}} još nije potvrđen ({{note}}).",
+    "payroll_rates_unconfirmed": "Knjigovođa još nije potvrdio dnevnicu i kurs evra.",
+    "excise_receipts_without_plate_one": "{{count}} račun bez registarske oznake",
+    "excise_receipts_without_plate_few": "{{count}} računa bez registarske oznake",
+    "excise_receipts_without_plate_other": "{{count}} računa bez registarske oznake",
+    "payroll_base_pay_missing": "{{driver}}: osnovna zarada nije uneta.",
+    "payroll_days_adjusted": "{{driver}}: dani u inostranstvu su ručno promenjeni sa {{computed}} na {{days}}.",
+    "excise_vehicle_not_eligible": "{{vehicle}} je kategorije {{category}}, pa se gorivo ne računa",
+    "excise_vehicle_unknown": "Nepoznato vozilo {{vehicle}}",
+    "csv_invalid_value": "Red {{row}}: neispravna vrednost u koloni „{{column}}“."
+  },
+  "partners": {
+    "title": "Partnerska mreža",
+    "subtitle": "Podizvođači: dokumenti, relacije i pouzdanost na jednom mestu.",
+    "invite": "Pozovi prevoznika",
+    "kpiLabel": "Pregled partnerske mreže",
+    "kpi": {
+      "active": "Aktivni",
+      "activeSub_one": "od {{count}} prevoznika",
+      "activeSub_few": "od {{count}} prevoznika",
+      "activeSub_other": "od {{count}} prevoznika",
+      "pending": "Čekaju odobrenje",
+      "pendingSub": "nedostaju dokumenti ili ugovor",
+      "cmrExpiring": "CMR ističe",
+      "cmrExpiringSub": "u narednih 30 dana",
+      "onTime": "Tačnost",
+      "onTimeSub": "ponderisano turama, 90 dana",
+      "trips": "Ture",
+      "tripsSub": "poslednjih 90 dana"
+    },
+    "filterLabel": "Filtriraj po statusu",
+    "filters": {
+      "all": "Svi",
+      "active": "Aktivni",
+      "pending": "Na čekanju",
+      "blocked": "Blokirani"
+    },
+    "searchLabel": "Pretraži prevoznike",
+    "searchPlaceholder": "Naziv, grad ili relacija…",
+    "cols": {
+      "partner": "Prevoznik",
+      "country": "Država",
+      "fleet": "Vozni park",
+      "lane": "Glavna relacija",
+      "onTime": "Tačnost",
+      "trips": "Ture (90 d)",
+      "cmr": "CMR polisa",
+      "status": "Status"
+    },
+    "status": {
+      "active": "Aktivan",
+      "pending": "Na čekanju",
+      "blocked": "Blokiran"
+    },
+    "doc": {
+      "expired": "istekla",
+      "expiring": "uskoro ističe"
+    },
+    "docPill": {
+      "missing": "Nedostaje",
+      "expired": "Isteklo",
+      "valid": "Važi",
+      "expiring": "Uskoro ističe"
+    },
+    "domestic": "Domaći ({{country}})",
+    "moreLanes_one": "još {{count}} relacija",
+    "moreLanes_few": "još {{count}} relacije",
+    "moreLanes_other": "još {{count}} relacija",
+    "tripsCount_one": "{{count}} tura",
+    "tripsCount_few": "{{count}} ture",
+    "tripsCount_other": "{{count}} tura",
+    "pricePerKm": "{{min}}–{{max}} {{currency}}/km",
+    "validTo": "važi do {{date}}",
+    "notDelivered": "nije dostavljen",
+    "empty": "Nijedan prevoznik ne odgovara filteru.",
+    "drawer": {
+      "sub": "{{city}}, {{country}} · partner od {{year}}.",
+      "contact": "Kontakt",
+      "phone": "Telefon",
+      "email": "Imejl",
+      "lanes": "Relacije",
+      "rating": "Ocena",
+      "documents": "Dokumenti",
+      "lastTrips": "Poslednje ture",
+      "noLanes": "Još nema vožnji sa ovim prevoznikom.",
+      "offers": "Ponude za ture"
+    },
+    "actions": {
+      "approve": "Odobri",
+      "block": "Blokiraj",
+      "returnToCheck": "Vrati na proveru",
+      "requestDocs": "Zatraži dokumente",
+      "offerTrip": "Ponudi turu",
+      "edit": "Izmeni"
+    },
+    "toast": {
+      "approve": "{{name}} je odobren.",
+      "block": "{{name}} je blokiran.",
+      "docsRequested": "Zahtev za dokumente poslat na {{email}}.",
+      "offered": "Tura {{trip}} ponuđena prevozniku {{name}}.",
+      "send-to-check": "{{name}} je vraćen na proveru.",
+      "offerAccepted": "Tura {{trip}} je dodeljena prevozniku {{name}}.",
+      "offerDeclined": "Ponuda za turu {{trip}} je zatvorena.",
+      "saved": "{{name}} je sačuvan."
+    },
+    "docsDialog": {
+      "title": "Zatraži dokumente",
+      "which": "Koje dokumente?",
+      "hint": "Zahtev šaljemo na {{email}}.",
+      "none": "Izaberi bar jedan dokument.",
+      "send": "Pošalji zahtev"
+    },
+    "offerDialog": {
+      "title": "Ponudi turu: {{name}}",
+      "trip": "Tura",
+      "choose": "Izaberi turu…",
+      "hint": "Prikazane su samo ture za podizvođača bez prevoznika.",
+      "noTrips": "Nema tura za podizvođača koje čekaju prevoznika.",
+      "required": "Izaberi turu.",
+      "send": "Pošalji ponudu",
+      "price": "Cena",
+      "priceRequired": "Upišite cenu veću od nule."
+    },
+    "inviteDialog": {
+      "title": "Pozovi prevoznika",
+      "email": "Imejl prevoznika",
+      "emailInvalid": "Unesi ispravnu imejl adresu.",
+      "hint": "Prevoznik dobija link da popuni podatke i otpremi dokumente.",
+      "send": "Pošalji poziv",
+      "sent": "Pozivnica je poslata na {{email}}.",
+      "name": "Naziv firme",
+      "nameRequired": "Upišite naziv firme.",
+      "country": "Država",
+      "city": "Grad"
+    },
+    "onTime": "na vreme",
+    "late": "kasni",
+    "offerState": {
+      "offered": "Čeka odgovor",
+      "accepted": "Prihvaćeno",
+      "declined": "Odbijeno"
+    },
+    "reasonDialog": {
+      "blockTitle": "Blokiraj: {{name}}",
+      "blockHint": "Prevoznik neće dobijati nove ture. Razlog se čuva u istoriji.",
+      "sendToCheckTitle": "Vrati na proveru: {{name}}",
+      "sendToCheckHint": "Prevoznik ne dobija nove ture dok ga ponovo ne odobrite.",
+      "reason": "Razlog",
+      "required": "Upišite razlog."
+    },
+    "rating": {
+      "onTime": "Isporuka na vreme",
+      "documents": "Dokumenta na vreme",
+      "trips90": "Ture (90 d)",
+      "validDocuments": "Važeća dokumenta"
+    },
+    "offer": {
+      "accept": "Označi kao prihvaćeno",
+      "decline": "Označi kao odbijeno",
+      "acceptFor": "Upiši da je prevoznik prihvatio turu {{trip}}",
+      "declineFor": "Upiši da je prevoznik odbio turu {{trip}}",
+      "declineTitle": "Prevoznik je odbio turu {{trip}}",
+      "declineHint": "Upišite odgovor prevoznika {{name}}. Tura ostaje bez prevoznika.",
+      "reason": "Razlog"
+    },
+    "editDialog": {
+      "title": "Izmeni: {{name}}",
+      "cmrValidTo": "CMR polisa važi do",
+      "licenceValidTo": "Licenca važi do",
+      "cmrNote": "Napomena uz CMR polisu",
+      "cmrDateRequired": "Upišite datum do kog polisa važi.",
+      "save": "Sačuvaj"
+    }
+  },
+  "codeLists": {
+    "title": "Šifarnici",
+    "subtitle": "Zajedničke vrednosti za naloge, ture i finansije.",
+    "lists": {
+      "goodsTypes": "Vrste robe",
+      "vehicleBodies": "Tipovi nadogradnje",
+      "costTypes": "Vrste troškova",
+      "delayReasons": "Razlozi kašnjenja",
+      "documentTypes": "Vrste dokumenata",
+      "units": "Jedinice mere",
+      "borderCrossings": "Granični prelazi",
+      "currencies": "Valute",
+      "packaging": "Ambalaža",
+      "equipment": "Oprema"
+    },
+    "extra": {
+      "handling": "Rukovanje",
+      "capacity": "Kapacitet",
+      "ledgerAccount": "Konto",
+      "responsibility": "Odgovornost",
+      "requiredFor": "Obavezno za",
+      "symbol": "Oznaka",
+      "border": "Granica",
+      "exchangeRate": "Kurs"
+    },
+    "cols": {
+      "code": "Šifra",
+      "name": "Naziv",
+      "usage": "Upotreba",
+      "status": "Status"
+    },
+    "count_one": "{{count}} stavka",
+    "count_few": "{{count}} stavke",
+    "count_other": "{{count}} stavki",
+    "used_one": "korišćeno {{n}} put",
+    "used_few": "korišćeno {{n}} puta",
+    "used_other": "korišćeno {{n}} puta",
+    "unused": "još nije korišćeno",
+    "active": "Aktivno",
+    "inactive": "Neaktivno",
+    "activate": "Aktiviraj: {{name}}",
+    "deactivate": "Deaktiviraj: {{name}}",
+    "searchLabel": "Pretraži šifarnik",
+    "searchPlaceholder": "Šifra ili naziv…",
+    "empty": "Nijedna stavka ne odgovara pretrazi.",
+    "add": "Nova stavka",
+    "toast": {
+      "added": "{{name}} dodato u šifarnik {{list}}.",
+      "activated": "{{name}} je aktivno.",
+      "deactivated": "{{name}} je neaktivno."
+    },
+    "form": {
+      "title": "Nova stavka: {{list}}",
+      "codeRequired": "Unesi šifru.",
+      "nameRequired": "Unesi naziv.",
+      "codeTaken": "Šifra {{code}} je već u upotrebi.",
+      "codePlaceholder": "npr. R09",
+      "optional": "Nije obavezno",
+      "save": "Dodaj stavku",
+      "codeInvalid": "Koristi slova, cifre, crticu, tačku ili donju crtu (najviše 20)."
+    }
+  },
+  "banks": {
+    "title": "Banke",
+    "subtitle": "Izvodi sa računa, povezani sa fakturama i troškovima.",
+    "import": "Uvezi izvod",
+    "primary": "glavni",
+    "statement": "Izvod {{number}} · {{date}}",
+    "accountAll": "Prikazani su svi računi. Izaberi račun za filter.",
+    "accountFiltered": "Prikazan je jedan račun. Izaberi ga ponovo za sve.",
+    "kpiLabel": "Pregled banaka",
+    "kpi": {
+      "open": "Za uparivanje",
+      "lastStatement": "Poslednji izvod",
+      "lastStatementSub": "{{number}} · račun u {{currency}}",
+      "openSplit": "{{incoming}} dolaznih · {{outgoing}} odlaznih",
+      "suggested": "Sa predlogom",
+      "suggestedSub": "spremno za uparivanje",
+      "matchedMonth": "Upareno ovog meseca",
+      "matchedMonthSub": "upareno ili proknjiženo kao trošak"
+    },
+    "tabsLabel": "Stavke izvoda",
+    "tabs": {
+      "open": "Za povezivanje",
+      "matched": "Povezano",
+      "all": "Sve"
+    },
+    "tableCaption": "Stavke izvoda",
+    "cols": {
+      "date": "Datum",
+      "counterparty": "Nalogodavac / primalac",
+      "reference": "Poziv na broj",
+      "amount": "Iznos",
+      "suggestion": "Predlog povezivanja",
+      "action": "Radnja"
+    },
+    "incoming": "priliv",
+    "outgoing": "odliv",
+    "match": "Poveži",
+    "matchAria": "Poveži {{counterparty}} sa {{document}}",
+    "matched": "Povezano",
+    "unmatched": "Nije povezano",
+    "matchWith": "Poveži sa {{document}}",
+    "recordCost": "Proknjiži kao trošak",
+    "empty": "Nema stavki izvoda.",
+    "emptyOpen": "Sve je povezano.",
+    "drawer": {
+      "account": "Račun",
+      "statement": "Izvod",
+      "matchedTo": "Povezano sa",
+      "cost": "Proknjiženo kao trošak: {{type}}",
+      "suggestion": "Predlog povezivanja",
+      "noSuggestion": "Nema predloga za uparivanje. Proverite poziv na broj ili uparite sa fakture.",
+      "costType": "Vrsta troška",
+      "description": "Opis",
+      "counterpartyAccount": "Račun komitenta",
+      "matchElsewhere": "Da biste ga uparili sa drugim dokumentom, otvorite dokument i tamo evidentirajte uplatu.",
+      "noSuggestionCost": "Nema ulazne fakture za uparivanje. Proknjižite kao trošak.",
+      "costDescription": "Opis"
+    },
+    "toast": {
+      "imported_few": "Uvezene {{count}} stavke, preskočeno duplikata: {{duplicates}}.",
+      "matched": "{{amount}} povezano sa {{document}}.",
+      "recordedCost": "Proknjiženo kao trošak: {{type}}.",
+      "imported": "Izvod {{number}} je uvezen: {{count}} stavki, {{matched}} sa predlogom za uparivanje."
+    },
+    "recorded": "Proknjiženo kao trošak",
+    "noSuggestion": "Nema predloga",
+    "confidence": {
+      "high": "Sigurno uparivanje",
+      "medium": "Moguće uparivanje",
+      "low": "Slabo uparivanje"
+    },
+    "reason": {
+      "referenceMatches": "Poziv na broj se poklapa",
+      "amountEqualsOpen": "Iznos je jednak otvorenom iznosu",
+      "partialPayment": "Delimična uplata",
+      "partyMatches": "Komitent se poklapa",
+      "amountMatches": "Iznos se poklapa"
+    }
+  },
+  "payroll": {
+    "title": "Plate",
+    "titleMonth": "Plate za {{month}}",
+    "monthLabel": "Mesec",
+    "none": "Još nema obračuna plata.",
+    "state": {
+      "draft": "U pripremi",
+      "approved": "Odobreno za isplatu",
+      "paid": "Isplaćeno",
+      "paidOn": "Isplaćeno {{date}}"
+    },
+    "note": "Rok {{due}} · dnevnica {{rate}} po danu u inostranstvu · kurs NBS {{fx}} RSD/EUR",
+    "kpiLabel": "Pregled plata",
+    "kpi": {
+      "total": "Ukupno za isplatu",
+      "drivers_one": "{{count}} vozač",
+      "drivers_few": "{{count}} vozača",
+      "drivers_other": "{{count}} vozača",
+      "perDiem": "Dnevnice",
+      "days_one": "{{count}} dan u inostranstvu",
+      "days_few": "{{count}} dana u inostranstvu",
+      "days_other": "{{count}} dana u inostranstvu",
+      "overtime": "Prekovremeni rad",
+      "overtimeSub": "iz tahografa",
+      "deductions": "Odbici",
+      "deductionsPending": "čekaju odobrenje",
+      "none": "nema"
+    },
+    "checkBefore": "Pre odobravanja proveri",
+    "cols": {
+      "driver": "Vozač",
+      "vehicle": "Vozilo",
+      "base": "Osnovna plata",
+      "days": "Dani u inostranstvu",
+      "perDiem": "Dnevnice (RSD)",
+      "overtime": "Prekovremeno",
+      "deductions": "Odbici",
+      "total": "Ukupno"
+    },
+    "daysShort_one": "{{count}} dan",
+    "daysShort_few": "{{count}} dana",
+    "daysShort_other": "{{count}} dana",
+    "total": "Ukupno",
+    "export": "Izvoz za knjigovodstvo",
+    "approve": "Odobri plate",
+    "paymentOrder": "Preuzmi zbirni nalog",
+    "toast": {
+      "exported": "Izvoz je preuzet.",
+      "approved": "Plate za {{month}} su odobrene.",
+      "paymentOrder": "Zbirni nalog je preuzet.",
+      "paid": "Obračun za {{month}} je označen kao isplaćen.",
+      "ratesConfirmed": "Iznosi su potvrđeni i obračun je ponovo izračunat.",
+      "deductionConfirmed": "Odbitak za {{driver}} je potvrđen."
+    },
+    "noteDue": "Rok {{due}}",
+    "notePaid": "Isplaćeno {{date}}",
+    "markPaid": "Označi kao isplaćeno",
+    "ratesUnconfirmed": "Dnevnica i kurs evra su podrazumevane vrednosti. Neka ih knjigovođa potvrdi pre odobravanja.",
+    "deductionUnconfirmed": "nije potvrđeno",
+    "confirmRates": "Potvrdi iznose",
+    "blocking": "(blokira odobravanje)",
+    "confirmDeduction": "Potvrdi",
+    "confirmDeductionFor": "Potvrdi odbitak za: {{driver}}",
+    "resolveFirst": "Prvo rešite upozorenja koja blokiraju odobravanje."
+  },
+  "vatRefund": {
+    "title": "Povraćaj stranog PDV-a",
+    "subtitle": "Zahtevi za PDV plaćen u inostranstvu na gorivo, putarine i usluge.",
+    "new": "Novi zahtev",
+    "kpiLabel": "Pregled povraćaja PDV-a",
+    "kpi": {
+      "approved": "Odobreno",
+      "awaitingPayment": "čeka isplatu",
+      "inProgress": "U toku",
+      "drafts_one": "{{count}} u pripremi",
+      "drafts_few": "{{count}} u pripremi",
+      "drafts_other": "{{count}} u pripremi",
+      "refunded": "Vraćeno ove godine",
+      "refundedSub": "isplaćeno",
+      "available": "Računi sa kartica za zahtev",
+      "availableSub": "još nisu u zahtevu",
+      "nextDeadline": "sledeći rok {{date}}"
+    },
+    "filterLabel": "Filtriraj zahteve",
+    "filter": {
+      "all": "Svi",
+      "open": "Otvoreni",
+      "closed": "Zatvoreni"
+    },
+    "cols": {
+      "number": "Zahtev",
+      "country": "Država",
+      "period": "Period",
+      "receipts": "Računi",
+      "gross": "Bruto",
+      "vat": "PDV",
+      "status": "Status",
+      "date": "Datum"
+    },
+    "rate": "PDV {{rate}} %",
+    "state": {
+      "draft": "U pripremi",
+      "submitted": "Podnet",
+      "approved": "Odobren",
+      "paid": "Isplaćen",
+      "rejected": "Odbijeno",
+      "appeal": "Žalba"
+    },
+    "when": {
+      "deadline": "rok {{date}}",
+      "submitted": "podnet {{date}}",
+      "decided": "rešenje {{date}}",
+      "paid": "isplaćeno {{date}}"
+    },
+    "empty": "Nijedan zahtev ne odgovara filteru.",
+    "periodLine": "{{from}} – {{to}} · PDV {{rate}} %",
+    "stepsLabel": "Tok zahteva",
+    "steps": {
+      "draft": "U pripremi",
+      "submitted": "Podnet",
+      "decision": "Rešenje",
+      "rejected": "Odbijen",
+      "paid": "Isplaćen",
+      "done": "(završeno)",
+      "appeal": "Žalba"
+    },
+    "issueTitle": "Pre podnošenja",
+    "rejectedTitle": "Rešenje",
+    "receipts_one": "{{count}} račun",
+    "receipts_few": "{{count}} računa",
+    "receipts_other": "{{count}} računa",
+    "noReceipts": "Još nema računa. Dodaj ih sa kartica za gorivo.",
+    "rcols": {
+      "date": "Datum",
+      "description": "Opis",
+      "gross": "Bruto",
+      "vat": "PDV",
+      "action": "Akcija"
+    },
+    "total": "Ukupno",
+    "addFromCards": "Dodaj račune sa kartica",
+    "submit": "Podnesi zahtev",
+    "appeal": "Pripremi žalbu",
+    "toast": {
+      "added_one": "Dodat {{count}} račun sa kartica.",
+      "added_few": "Dodata {{count}} računa sa kartica.",
+      "added_other": "Dodato {{count}} računa sa kartica.",
+      "noneNew": "Nema novih računa sa kartica za ovaj period.",
+      "submitted": "Zahtev {{number}} je podnet.",
+      "created": "Zahtev {{number}} je napravljen.",
+      "removed": "Račun je uklonjen.",
+      "paid": "Zahtev {{number}} je označen kao isplaćen.",
+      "approved": "Rešenje je sačuvano: zahtev {{number}} je odobren.",
+      "rejected": "Rešenje je sačuvano: zahtev {{number}} je odbijen.",
+      "appeal": "Žalba za zahtev {{number}} je poslata."
+    },
+    "form": {
+      "title": "Novi zahtev za povraćaj PDV-a",
+      "description": "Izaberi državu i period. Računi se dodaju posle.",
+      "country": "Država",
+      "from": "Period od",
+      "to": "Period do",
+      "save": "Napravi zahtev"
+    },
+    "category": {
+      "fuel": "Gorivo",
+      "toll": "Putarina",
+      "service": "Usluga",
+      "parking": "Parking",
+      "other": "Ostalo"
+    },
+    "recordDecision": "Upiši rešenje",
+    "markPaid": "Označi kao isplaćeno",
+    "approvedTitle": "Odobreno",
+    "approvedVat": "Odobren povraćaj: {{amount}}",
+    "removeReceipt": "Ukloni račun {{description}}",
+    "remove": "Ukloni",
+    "decision": {
+      "title": "Rešenje za zahtev {{number}}",
+      "outcome": "Ishod",
+      "approved": "Odobreno",
+      "rejected": "Odbijeno",
+      "amount": "Odobren PDV ({{currency}})",
+      "amountInvalid": "Upišite iznos koji nije veći od traženog PDV-a.",
+      "reason": "Razlog odbijanja",
+      "reasonRequired": "Upišite razlog.",
+      "save": "Sačuvaj rešenje"
+    },
+    "appealDialog": {
+      "title": "Žalba za zahtev {{number}}",
+      "hint": "Opišite zašto rešenje treba promeniti. Napomena ide u istoriju zahteva.",
+      "note": "Napomena uz žalbu",
+      "required": "Upišite napomenu uz žalbu.",
+      "send": "Pošalji žalbu"
+    },
+    "appealBy": "Žalbu možete podneti do {{date}}",
+    "importCards": "Uvezi račune sa kartica",
+    "cardImport": {
+      "title": "Uvoz računa sa kartica",
+      "hint": "Otpremite CSV izvoz od izdavaoca kartice za gorivo ili putarinu. Već uvezene stavke se preskaču.",
+      "file": "CSV fajl",
+      "columns": "Kolone:",
+      "result": "Uvezeno: {{imported}}, već postoji: {{skipped}}.",
+      "rowErrors_one": "{{count}} red je preskočen:",
+      "rowErrors_few": "{{count}} reda su preskočena:",
+      "rowErrors_other": "{{count}} redova je preskočeno:",
+      "done": "Gotovo",
+      "submit": "Uvezi"
+    }
+  },
+  "excise": {
+    "title": "Refakcija akcize",
+    "titleQuarter": "Refakcija akcize {{quarter}}",
+    "quarterLabel": "Kvartal",
+    "none": "Još nema kvartala.",
+    "state": {
+      "open": "U pripremi",
+      "submitted": "Predato",
+      "paid": "Isplaćeno",
+      "approved": "Odobreno"
+    },
+    "note": "Rok za predaju je {{due}} Računa se samo gorivo za teretna vozila kategorije N2 i N3.",
+    "kpiLabel": "Pregled refakcije akcize",
+    "kpi": {
+      "liters": "Dizel",
+      "vehicles_one": "{{count}} vozilo",
+      "vehicles_few": "{{count}} vozila",
+      "vehicles_other": "{{count}} vozila",
+      "amount": "Refakcija",
+      "rate": "po {{rate}} RSD/l",
+      "toFix": "Računi za ispravku",
+      "toFixSub": "vozila sa upozorenjima",
+      "allGood": "svi računi su u redu",
+      "due": "Rok",
+      "dueSub": "za podnošenje"
+    },
+    "liters": "{{value}} l",
+    "cols": {
+      "plate": "Reg. oznaka",
+      "type": "Vozilo",
+      "liters": "Litara",
+      "receipts": "Računi",
+      "amount": "Iznos (RSD)",
+      "check": "Provera"
+    },
+    "ok": "U redu",
+    "total": "Ukupno",
+    "conditions": "Uslovi za podnošenje",
+    "checkOk": "ispunjeno",
+    "checkMissing": "još nije ispunjeno",
+    "rateLine": "Iznos refakcije za kvartal: {{rate}} RSD po litru.",
+    "submit": "Podnesi zahtev",
+    "toast": {
+      "submitted": "Refakcija za {{quarter}} je podneta.",
+      "exported": "Specifikacija je preuzeta.",
+      "confirmed": "Potvrda je sačuvana.",
+      "paid": "Povraćaj akcize za {{quarter}} je označen kao isplaćen.",
+      "approved": "Rešenje je sačuvano: {{quarter}} je odobren.",
+      "returned": "Rešenje je sačuvano: {{quarter}} je vraćen u pripremu.",
+      "rateConfirmed": "Iznos akcize je potvrđen."
+    },
+    "noteState": {
+      "submitted": "Predato, čeka se rešenje.",
+      "approved": "Odobreno, čeka se isplata.",
+      "paid": "Isplaćeno."
+    },
+    "rateUnconfirmed": "Iznos od {{rate}} RSD po litru je podrazumevan. Neka ga knjigovođa potvrdi pre predaje.",
+    "category": "kategorija {{category}}",
+    "confirmTitle": "Ručna potvrda",
+    "confirm": {
+      "mileageRecords": "Evidencija kilometara se vodi za svako vozilo",
+      "specificationSigned": "Specifikacija je potpisana"
+    },
+    "confirmSave": "Sačuvaj potvrdu",
+    "conditionsNotMet": "Zahtev još ne može da se preda. Nije ispunjeno: {{failed}}.",
+    "markPaid": "Označi kao isplaćeno",
+    "exportCsv": "Preuzmi specifikaciju (CSV)",
+    "check": {
+      "receiptsWithPlate": "Svaki račun ima registarsku oznaku",
+      "vehiclesN2N3": "Sva vozila su kategorije N2 ili N3",
+      "mileageRecords": "Vodi se evidencija pređenih kilometara za kvartal",
+      "specificationSigned": "Specifikacija je potpisana"
+    },
+    "notEnded": "Zahtev možete predati kada se kvartal završi.",
+    "recordDecision": "Upiši rešenje",
+    "decision": {
+      "title": "Rešenje za {{quarter}}",
+      "outcome": "Ishod",
+      "approved": "Odobreno",
+      "returned": "Vraćeno na ispravku",
+      "amount": "Odobren iznos (RSD)",
+      "amountInvalid": "Upišite iznos koji nije veći od traženog povraćaja.",
+      "note": "Napomena",
+      "save": "Sačuvaj rešenje"
+    },
+    "confirmRate": "Potvrdi iznos"
+  }
+}
