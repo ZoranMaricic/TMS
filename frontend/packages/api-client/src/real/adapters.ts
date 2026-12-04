@@ -28,6 +28,8 @@ import type {
   StopKind,
 } from '../types';
 
+import { request } from '../http';
+
 const idem = (key: string) => ({ headers: { 'Idempotency-Key': key } });
 
 // ---------------------------------------------------------------- auth
@@ -37,6 +39,19 @@ export async function ensureAntiforgery() {
 export async function login(email: string, password: string) {
   await loginEndpoint({ email, password });
   await ensureAntiforgery(); // token rotates after login
+}
+/** Device-local state that belongs to the signed-in person; removed on sign-out. */
+const PER_USER_KEYS = { local: ['tms-notifications-read'], session: ['tms-platform-key'] };
+/** POST /api/auth/logout (antiforgery header added by `request`), then forget per-user browser state. */
+export async function logout() {
+  await request<void>('/api/auth/logout', { method: 'POST' });
+  try {
+    PER_USER_KEYS.local.forEach((k) => localStorage.removeItem(k));
+    PER_USER_KEYS.session.forEach((k) => sessionStorage.removeItem(k));
+  } catch {
+    /* storage unavailable: nothing to forget */
+  }
+  await ensureAntiforgery().catch(() => undefined); // fresh token for the next sign-in
 }
 
 const roles = ['dispatcher', 'sales', 'accountant', 'fleet', 'manager'] as const;

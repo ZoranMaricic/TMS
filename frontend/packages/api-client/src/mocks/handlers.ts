@@ -219,9 +219,20 @@ export const handlers = [
   // ---- office
   http.get('/api/auth/me', async () => {
     await wait();
+    if (db.signedOut) return problem(401, { title: 'Not signed in', code: 'unauthorized' });
     return ok(db.me);
   }),
-  http.post('/api/auth/logout', () => new HttpResponse(null, { status: 204 })),
+  http.get('/api/auth/antiforgery', () => new HttpResponse(null, { status: 204 })),
+  http.post('/api/auth/login', async ({ request }) => {
+    const b = (await request.json().catch(() => ({}))) as { email?: string; password?: string };
+    if (!b.email || !b.password) return problem(401, { title: 'Invalid credentials', code: 'invalid_credentials' });
+    db.signedOut = false;
+    return new HttpResponse(null, { status: 204 });
+  }),
+  http.post('/api/auth/logout', () => {
+    db.signedOut = true;
+    return new HttpResponse(null, { status: 204 });
+  }),
 
   http.get('/api/workspace/overview', async () => {
     await wait();

@@ -585,6 +585,8 @@ export interface MockState {
   driverStops: Record<string, DriverStop>;
   idempotency: Map<string, { status: number; body: unknown }>;
   issuedFinal: boolean;
+  /** Set by POST /api/auth/logout; /api/auth/me answers 401 until the next sign-in. */
+  signedOut: boolean;
 }
 
 function initial(): MockState {
@@ -632,6 +634,7 @@ function initial(): MockState {
     driverStops: stops,
     idempotency: new Map(),
     issuedFinal: false,
+    signedOut: false,
   };
 }
 

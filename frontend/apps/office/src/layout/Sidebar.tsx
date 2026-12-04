@@ -1,5 +1,6 @@
-import { useMe, useNotifications, useOverview, type Permission } from '@tms/api-client';
-import { cn, LanguageSwitcher, ThemeToggle } from '@tms/ui';
+import { logout, useMe, useNotifications, useOverview, type Permission } from '@tms/api-client';
+import { Button, cn, LanguageSwitcher, ThemeToggle, useToast } from '@tms/ui';
+import { useQueryClient } from '@tanstack/react-query';
 import { Popover } from 'radix-ui';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -45,6 +46,22 @@ export function Sidebar() {
   const { pathname } = useLocation();
   const [collapsed, setCollapsed] = useState(readCollapsed);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const qc = useQueryClient();
+  const toast = useToast();
+  const [signingOut, setSigningOut] = useState(false);
+  /** Ends the session, drops every cached response, and lets AuthGate show the sign-in form (me → 401). */
+  const signOut = async () => {
+    if (signingOut) return;
+    setSigningOut(true);
+    try {
+      await logout();
+      qc.removeQueries({ type: 'inactive' });
+      await qc.resetQueries();
+    } catch {
+      setSigningOut(false);
+      toast(t('nav.signOutFailed'), 'error');
+    }
+  };
 
   const urgent = overview.data?.exceptions.filter((x) => x.urgency === 'urgent').length ?? 0;
   const conflicts = overview.data?.kpis.planConflicts.count ?? 0;
@@ -250,15 +267,19 @@ export function Sidebar() {
             </Popover.Trigger>
             <Popover.Portal>
               <Popover.Content side="top" align="start" sideOffset={8} className="z-50 flex w-[280px] flex-col gap-3 rounded-xl bg-surface p-3 text-ink shadow-pop">
-                <div>
+                <div data-testid="profile-menu">
                   <div className="font-semibold">{name}</div>
-                  <div className="text-xs text-muted">
-                    {me.data ? `${t(`roles.${me.data.user.role}`)} · ${me.data.team}` : ''}
-                  </div>
-                  <div className="text-xs text-muted">{me.data?.tenant.name}</div>
+                  <div className="text-xs text-muted">{me.data ? [t(`roles.${me.data.user.role}`), me.data.team].filter(Boolean).join(' · ') : ''}</div>
+                  <div className="text-xs text-muted">{me.data ? t('nav.profileScope', { scope: me.data.tenant.name }) : ''}</div>
                 </div>
+                <div className="h-px bg-border-subtle" />
                 <LanguageSwitcher />
                 <ThemeToggle />
+                <div className="h-px bg-border-subtle" />
+                <Button type="button" variant="secondary" size="sm" className="justify-start" aria-disabled={signingOut || undefined} onClick={() => void signOut()}>
+                  <Icon d={ICON.signOut} className="text-muted" />
+                  {signingOut ? t('nav.signingOut') : t('nav.signOut')}
+                </Button>
               </Popover.Content>
             </Popover.Portal>
           </Popover.Root>

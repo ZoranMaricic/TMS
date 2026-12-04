@@ -8,6 +8,6 @@ export * from './queries/office';
 export * from './queries/lists';
 export * from './queries/driver';
 export { isRealApi, workToday } from './mode';
-export { ensureAntiforgery, login } from './real/adapters';
+export { ensureAntiforgery, login, logout } from './real/adapters';
 export { loadPreference, storePreference } from './prefs';
 export * from './queries/modules';

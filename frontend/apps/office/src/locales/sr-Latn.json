@@ -41,7 +41,11 @@
     "banks": "Banke",
     "payroll": "Plate",
     "vatRefunds": "Povraćaj stranog PDV-a",
-    "excise": "Refakcija akcize"
+    "excise": "Refakcija akcize",
+    "profileScope": "Opseg podataka: {{scope}}",
+    "signOut": "Odjavi se",
+    "signingOut": "Odjavljivanje…",
+    "signOutFailed": "Odjava nije uspela. Pokušaj ponovo."
   },
   "roles": {
     "dispatcher": "Dispečer",

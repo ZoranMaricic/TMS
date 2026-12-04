@@ -79,6 +79,7 @@ To support a new code: add it to both locale files under the matching group.
 | Screen / feature | Backend operations | Live e2e |
 | --- | --- | --- |
 | Sign-in, me | `getAntiforgeryToken`, `login`, `getMe` (+ token refresh/retry on `antiforgery_invalid`; 423 `account_locked` / 429 `too_many_requests` explained) | yes |
+| Sign-out (office) | `POST /api/auth/logout` from the profile menu (click the user card at the bottom of the sidebar; works collapsed and by keyboard). Clears the query cache, the notification read-state and the platform key, then the sign-in form shows (also in mock mode) | yes |
 | Danas (Today) | `getWorkOverview`, `listTrips` (date), `getWeeklyResults`, `getMonthSummary` | read |
 | Nalozi (Orders list) | `listOrders` (enriched fields + filters, `pageSize`), `listAssignableUsers`, `bulkChangeOrderOwner` | filters, bulk owner |
 | Ture (Trips list) | `listTrips` (`now`/`next`, `orderNumbers`, `problem`, `carrierType`) | read |

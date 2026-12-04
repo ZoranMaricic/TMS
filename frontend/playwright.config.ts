@@ -12,7 +12,7 @@ export default defineConfig({
   reporter: [['list'], ['html', { open: 'never' }]],
   use: { trace: 'retain-on-failure' },
   projects: [
-    { name: 'office', testMatch: /(office|modules)\.spec\.ts/, use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 1000 }, baseURL: `http://localhost:${OFFICE}` } },
+    { name: 'office', testMatch: /(office|modules|signout)\.spec\.ts/, use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 1000 }, baseURL: `http://localhost:${OFFICE}` } },
     { name: 'driver', testMatch: /driver\.spec\.ts/, use: { ...devices['Pixel 7'], viewport: { width: 390, height: 844 }, baseURL: `http://localhost:${DRIVER}` } },
   ],
   webServer: [
